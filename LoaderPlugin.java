@@ -45,6 +45,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.hls.HlsMediaSource;
 import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.source.MergingMediaSource;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
@@ -757,6 +758,136 @@ public class LoaderPlugin extends Plugin {
         });
     }
 
+    // ---------------- Seite unsichtbar oeffnen und nach Videos durchsuchen ----------------
+    // Fuer Seiten, die sich erst mit JavaScript aufbauen: liefert das fertige HTML,
+    // eingebettete Player (iframes), Video-Elemente und Video-Adressen, die die Seite laedt.
+
+    private static final String SCAN_PAGE_JS = "(function(){try{var o={u:location.href,t:document.title||'',f:[],v:[]};"
+            + "var fr=document.querySelectorAll('iframe');for(var i=0;i<fr.length;i++){var s=fr[i].src||fr[i].getAttribute('data-src')||'';if(s)o.f.push(s);}"
+            + "var vs=document.querySelectorAll('video,source');for(var j=0;j<vs.length;j++){var e=vs[j],s2=e.currentSrc||e.src||'';if(s2&&s2.indexOf('blob:')!==0)o.v.push(s2);}"
+            + "var h=document.documentElement.outerHTML||'';o.h=h.length>1500000?h.slice(0,1500000):h;return JSON.stringify(o);}catch(x){return '{}';}})()";
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @PluginMethod
+    public void scanPage(final PluginCall call) {
+        final String url = call.getString("url", "");
+        final int waitMs = Math.max(1500, Math.min(15000, call.getInt("wait", 5000)));
+        final Activity act = getActivity();
+        if (act == null || url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
+            call.reject("Ungueltige Adresse");
+            return;
+        }
+        loadAdList();
+        act.runOnUiThread(() -> {
+            try {
+                final WebView w = new WebView(act);
+                WebSettings st = w.getSettings();
+                st.setJavaScriptEnabled(true);
+                st.setDomStorageEnabled(true);
+                st.setUserAgentString(UA);
+                st.setMediaPlaybackRequiresUserGesture(true);
+                st.setLoadsImagesAutomatically(false);
+                CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+                final String pageHost = hostOf(url);
+                final org.json.JSONArray net = new org.json.JSONArray();
+                final HashSet<String> seen = new HashSet<>();
+                final boolean[] done = {false};
+                final Runnable[] collect = new Runnable[1];
+                collect[0] = () -> {
+                    if (done[0]) {
+                        return;
+                    }
+                    done[0] = true;
+                    w.evaluateJavascript(SCAN_PAGE_JS, value -> {
+                        JSObject o = new JSObject();
+                        try {
+                            Object v = new org.json.JSONTokener(value == null ? "null" : value).nextValue();
+                            if (v instanceof String) {
+                                JSONObject r = new JSONObject((String) v);
+                                o.put("url", r.optString("u", url));
+                                o.put("title", r.optString("t", ""));
+                                o.put("html", r.optString("h", ""));
+                                org.json.JSONArray f = r.optJSONArray("f");
+                                o.put("frames", f == null ? new org.json.JSONArray() : f);
+                                org.json.JSONArray vv = r.optJSONArray("v");
+                                o.put("videos", vv == null ? new org.json.JSONArray() : vv);
+                            }
+                        } catch (Exception ignored) {
+                            // Seite gibt nichts her
+                        }
+                        try {
+                            synchronized (net) {
+                                o.put("net", new org.json.JSONArray(net.toString()));
+                            }
+                        } catch (Exception ignored) {
+                            // egal
+                        }
+                        try {
+                            w.stopLoading();
+                            if (w.getParent() != null) {
+                                ((ViewGroup) w.getParent()).removeView(w);
+                            }
+                            w.destroy();
+                        } catch (Exception ignored) {
+                            // egal
+                        }
+                        call.resolve(o);
+                    });
+                };
+                w.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest req) {
+                        if (req.isForMainFrame()) {
+                            return null;
+                        }
+                        String host = req.getUrl().getHost();
+                        if (isAd(host, pageHost)) {
+                            return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
+                        }
+                        String u = req.getUrl().toString();
+                        String path = req.getUrl().getPath() == null ? "" : req.getUrl().getPath();
+                        boolean hls = path.toLowerCase(java.util.Locale.ROOT).endsWith(".m3u8");
+                        if (MEDIA_EXT.matcher(path).find() && (hls || !SEGMENT.matcher(path).find())) {
+                            synchronized (net) {
+                                if (seen.add(u) && net.length() < 40) {
+                                    try {
+                                        JSONObject x = new JSONObject();
+                                        x.put("url", u);
+                                        x.put("ref", reqHeader(req, "Referer"));
+                                        net.put(x);
+                                    } catch (Exception ignored) {
+                                        // egal
+                                    }
+                                }
+                            }
+                        }
+                        return null;
+                    }
+
+                    @Override
+                    public void onPageFinished(WebView view, String u) {
+                        if (!done[0]) {
+                            view.postDelayed(collect[0], waitMs);
+                        }
+                    }
+
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest req) {
+                        String s = req.getUrl().toString();
+                        return !(s.startsWith("https://") || s.startsWith("http://"));
+                    }
+                });
+                // hinter der App-Oberflaeche einhaengen, damit die Seite eine echte Groesse hat
+                ViewGroup content = act.findViewById(android.R.id.content);
+                content.addView(w, 0, new ViewGroup.LayoutParams(dp(act, 400), dp(act, 820)));
+                w.loadUrl(url);
+                w.postDelayed(collect[0], 22000); // Notbremse, falls die Seite nie fertig wird
+            } catch (Throwable e) {
+                call.reject(String.valueOf(e.getMessage()));
+            }
+        });
+    }
+
     // ---------------- Browser in der App (Seite durchsuchen, dann "Laden") ----------------
 
     private WebView bv = null;
@@ -769,6 +900,10 @@ public class LoaderPlugin extends Plugin {
     // Medien-Erkennung (wie bei 1DM): Video-/Ton-Adressen, die eine Seite laedt
     private static final Pattern MEDIA_EXT = Pattern.compile("(?i)\\.(mp4|m4v|webm|mkv|mov|flv|3gp|avi|wmv|m3u8|mp3|m4a|aac|ogg|oga|opus|wav|flac)$");
     private static final Pattern SEGMENT = Pattern.compile("(?i)(seg|segment|chunk|frag|fragment|part)[-_]?\\d+|/\\d+\\.(mp4|m4s)$|/init[^/]*$|\\.m4s$");
+    // eingebettete Video-Player (Bunny.net Stream), deren Video Fox Loader selbst aufloesen kann
+    private static final Pattern EMBED = Pattern.compile("(?i)^https?://((iframe|player)\\.mediadelivery\\.net|video\\.bunnycdn\\.com)/(embed|play)/\\d+/[0-9a-f-]{36}");
+    // von welcher Seite eine Adresse angefragt wurde (manche Server liefern nur mit passendem Referer)
+    private final Map<String, String> bvRefs = Collections.synchronizedMap(new HashMap<String, String>());
 
     public class SniffBridge {
         @JavascriptInterface
@@ -781,6 +916,10 @@ public class LoaderPlugin extends Plugin {
     }
 
     private void sniff(String u, String how) {
+        sniff(u, how, null);
+    }
+
+    private void sniff(String u, String how, String ref) {
         try {
             if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) {
                 return;
@@ -791,26 +930,61 @@ public class LoaderPlugin extends Plugin {
             if (host.contains("googlevideo.com") || host.contains("doubleclick") || isAd(host, bvHost)) {
                 return;
             }
+            boolean player = EMBED.matcher(u).find();
             boolean hls = path.toLowerCase().endsWith(".m3u8");
-            if (!MEDIA_EXT.matcher(path).find()) {
-                return;
-            }
-            if (!hls && SEGMENT.matcher(path).find()) {
-                return;
+            if (!player) {
+                if (!MEDIA_EXT.matcher(path).find()) {
+                    return;
+                }
+                if (!hls && SEGMENT.matcher(path).find()) {
+                    return;
+                }
             }
             boolean added;
             synchronized (bvMedia) {
                 if (bvMedia.containsKey(u) || bvMedia.size() >= 40) {
                     return;
                 }
-                bvMedia.put(u, how);
+                bvMedia.put(u, player ? "player" : how);
                 added = true;
+            }
+            if (ref != null && !ref.isEmpty()) {
+                bvRefs.put(u, ref);
             }
             if (added) {
                 updateFab();
             }
         } catch (Exception ignored) {
             // egal
+        }
+    }
+
+    private static String reqHeader(android.webkit.WebResourceRequest req, String name) {
+        try {
+            Map<String, String> h = req.getRequestHeaders();
+            if (h == null) {
+                return "";
+            }
+            for (Map.Entry<String, String> e : h.entrySet()) {
+                if (e.getKey() != null && e.getKey().equalsIgnoreCase(name)) {
+                    return e.getValue() == null ? "" : e.getValue();
+                }
+            }
+        } catch (Exception ignored) {
+            // egal
+        }
+        return "";
+    }
+
+    private static String originOf(String u) {
+        try {
+            Uri p = Uri.parse(u);
+            if (p.getScheme() == null || p.getHost() == null) {
+                return "";
+            }
+            return p.getScheme() + "://" + p.getHost() + (p.getPort() > 0 ? ":" + p.getPort() : "");
+        } catch (Exception e) {
+            return "";
         }
     }
 
@@ -856,7 +1030,15 @@ public class LoaderPlugin extends Plugin {
             spec.put("kind", hls ? "video" : (kind == null ? "auto" : kind));
             JSONObject h = new JSONObject();
             h.put("User-Agent", ua == null || ua.isEmpty() ? UA : ua);
-            if (!bvPage.isEmpty()) {
+            String ref = bvRefs.get(u);
+            if (ref != null && !ref.isEmpty()) {
+                // so, wie der Player der Seite die Adresse selbst abgefragt hat
+                h.put("Referer", ref);
+                String org = originOf(ref);
+                if (!org.isEmpty()) {
+                    h.put("Origin", org);
+                }
+            } else if (!bvPage.isEmpty()) {
                 h.put("Referer", bvPage);
             }
             spec.put("headers", h);
@@ -1104,6 +1286,7 @@ public class LoaderPlugin extends Plugin {
                 bvFab = fab;
                 updateFab();
                 final String[] outUrl = {null};
+                final String[] outRef = {null};
 
                 fab.setOnClickListener(v -> {
                     final List<String> keys;
@@ -1114,17 +1297,33 @@ public class LoaderPlugin extends Plugin {
                         return;
                     }
                     String[] labels = new String[keys.size()];
+                    final boolean[] isPlayer = new boolean[keys.size()];
                     for (int i = 0; i < keys.size(); i++) {
                         String u = keys.get(i);
                         String lp = u.toLowerCase();
                         boolean hlsU = lp.contains(".m3u8");
                         boolean aud = lp.matches(".*\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)(\\?.*)?$");
                         String host = Uri.parse(u).getHost();
-                        labels[i] = (hlsU ? "\uD83D\uDCFA Stream (HLS)" : aud ? "\uD83C\uDFB5 " + shortName(u) : "\uD83C\uDFAC " + shortName(u)) + "  \u00B7  " + (host == null ? "" : host);
+                        String how;
+                        synchronized (bvMedia) {
+                            how = bvMedia.get(u);
+                        }
+                        isPlayer[i] = "player".equals(how);
+                        labels[i] = (isPlayer[i] ? "\u25B6 Eingebetteter Video-Player" : hlsU ? "\uD83D\uDCFA Stream (HLS)" : aud ? "\uD83C\uDFB5 " + shortName(u) : "\uD83C\uDFAC " + shortName(u)) + "  \u00B7  " + (host == null ? "" : host);
                     }
                     new android.app.AlertDialog.Builder(act)
                             .setTitle("Gefundene Medien (" + keys.size() + ") \u2013 antippen zum Laden")
-                            .setItems(labels, (dlg, which) -> grabFromPage(act, keys.get(which), "auto"))
+                            .setItems(labels, (dlg, which) -> {
+                                if (isPlayer[which]) {
+                                    // Player-Seite in Fox Loader aufloesen (Qualitaeten, Titel, Vorschau)
+                                    outUrl[0] = keys.get(which);
+                                    outRef[0] = bvPage;
+                                    action[0] = "load";
+                                    ((Dialog) bv.getTag()).dismiss();
+                                } else {
+                                    grabFromPage(act, keys.get(which), "auto");
+                                }
+                            })
                             .setNegativeButton("Schlie\u00DFen", null)
                             .show();
                 });
@@ -1173,6 +1372,7 @@ public class LoaderPlugin extends Plugin {
                                     grabFromPage(act, ex, "image");
                                 } else if (which == 0 || (which == 1 && img)) {
                                     outUrl[0] = ex;
+                                    outRef[0] = bvPage;
                                     action[0] = "load";
                                     ((Dialog) bv.getTag()).dismiss();
                                 } else if (which == 1) {
@@ -1197,6 +1397,7 @@ public class LoaderPlugin extends Plugin {
                         synchronized (bvMedia) {
                             bvMedia.clear();
                         }
+                        bvRefs.clear();
                         updateFab();
                     }
 
@@ -1208,7 +1409,7 @@ public class LoaderPlugin extends Plugin {
                             return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
                         }
                         if (!req.isForMainFrame()) {
-                            sniff(req.getUrl().toString(), "netz");
+                            sniff(req.getUrl().toString(), "netz", reqHeader(req, "Referer"));
                         }
                         return null;
                     }
@@ -1219,6 +1420,8 @@ public class LoaderPlugin extends Plugin {
                         view.evaluateJavascript("(function(){if(window.__foxSniff)return;window.__foxSniff=1;var seen={};"
                                 + "function chk(){try{var els=document.querySelectorAll('video,audio,source');for(var i=0;i<els.length;i++){var e=els[i];"
                                 + "var u=e.currentSrc||e.src||'';if(u&&u.indexOf('blob:')!==0&&u.indexOf('data:')!==0&&!seen[u]){seen[u]=1;FoxSniff.found(u,document.title||'');}}"
+                                + "var fr=document.querySelectorAll('iframe');for(var k=0;k<fr.length;k++){var s=fr[k].src||fr[k].getAttribute('data-src')||'';"
+                                + "if(/mediadelivery\\.net\\/(embed|play)\\/|video\\.bunnycdn\\.com\\/(embed|play)\\//.test(s)&&!seen[s]){seen[s]=1;FoxSniff.found(s,document.title||'');}}"
                                 + "if(document.title)FoxSniff.found('',document.title);}catch(x){}}chk();setInterval(chk,2500);})();", null);
                         if (adblock) {
                             // uebliche Werbeflaechen ausblenden
@@ -1285,6 +1488,7 @@ public class LoaderPlugin extends Plugin {
                     JSObject o = new JSObject();
                     o.put("action", action[0]);
                     o.put("url", cu == null ? "" : cu);
+                    o.put("ref", outRef[0] == null ? "" : outRef[0]);
                     call.resolve(o);
                 });
                 bv.onResume();
@@ -1551,7 +1755,11 @@ public class LoaderPlugin extends Plugin {
                                 .setReadTimeoutMs(30000)
                                 .setDefaultRequestProperties(hdr);
                         ProgressiveMediaSource.Factory pf = new ProgressiveMediaSource.Factory(hf);
-                        MediaSource src = pf.createMediaSource(MediaItem.fromUri(url));
+                        String upath = Uri.parse(url).getPath();
+                        boolean isHls = it.optBoolean("hls", false) || (upath != null && upath.toLowerCase(java.util.Locale.ROOT).endsWith(".m3u8"));
+                        MediaSource src = isHls
+                                ? new HlsMediaSource.Factory(hf).createMediaSource(MediaItem.fromUri(url))
+                                : pf.createMediaSource(MediaItem.fromUri(url));
                         String audio = it.isNull("audio") ? "" : it.optString("audio", "");
                         if (audio.startsWith("https://")) {
                             src = new MergingMediaSource(src, pf.createMediaSource(MediaItem.fromUri(audio)));

@@ -134,6 +134,7 @@ if (!g.includes('media3-exoplayer')) {
     'dependencies {\n' +
     "    implementation 'androidx.media3:media3-exoplayer:1.4.1'\n" +
     "    implementation 'androidx.media3:media3-ui:1.4.1'\n" +
+    "    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'\n" +
     "    implementation 'androidx.webkit:webkit:1.11.0'\n");
   if (g2 === g) fail('dependencies { } in build.gradle nicht gefunden');
   g = g2;
