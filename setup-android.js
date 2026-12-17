@@ -23,7 +23,7 @@ const pkg = (fs.readFileSync(generated, 'utf8').match(/^\s*package\s+([\w.]+)\s*
 if (!pkg) fail('Paketname nicht lesbar');
 console.log('Android-Paket: ' + pkg);
 
-for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java', 'DownloadEngine.java', 'DownloadService.java']) {
+for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java', 'DownloadEngine.java', 'DownloadService.java', 'TorrentHub.java']) {
   const src = fs.readFileSync(f, 'utf8').replace(/^\s*package\s+[\w.]+\s*;/m, 'package ' + pkg + ';');
   fs.writeFileSync(path.join(dir, f), src);
   console.log('kopiert: ' + f);
@@ -78,6 +78,31 @@ if (!xml.includes('android.intent.action.SEND')) {
   if (xml2 === xml) fail('MainActivity im Manifest nicht gefunden');
   xml = xml2;
   console.log('Teilen-Ziel eingetragen');
+}
+// Torrents: Magnet-Links und .torrent-Dateien mit Fox Loader oeffnen
+if (!xml.includes('android:scheme="magnet"')) {
+  const xml3 = xml.replace(/(<activity[^>]*?android:name="\.MainActivity"[\s\S]*?)(<\/activity>)/,
+    '$1    <intent-filter>\n' +
+    '                <action android:name="android.intent.action.VIEW" />\n' +
+    '                <category android:name="android.intent.category.DEFAULT" />\n' +
+    '                <category android:name="android.intent.category.BROWSABLE" />\n' +
+    '                <data android:scheme="magnet" />\n' +
+    '            </intent-filter>\n' +
+    '            <intent-filter>\n' +
+    '                <action android:name="android.intent.action.VIEW" />\n' +
+    '                <category android:name="android.intent.category.DEFAULT" />\n' +
+    '                <data android:scheme="content" />\n' +
+    '                <data android:scheme="file" />\n' +
+    '                <data android:mimeType="application/x-bittorrent" />\n' +
+    '            </intent-filter>\n' +
+    '            <intent-filter>\n' +
+    '                <action android:name="android.intent.action.SEND" />\n' +
+    '                <category android:name="android.intent.category.DEFAULT" />\n' +
+    '                <data android:mimeType="application/x-bittorrent" />\n' +
+    '            </intent-filter>\n        $2');
+  if (xml3 === xml) fail('MainActivity im Manifest nicht gefunden (Torrent)');
+  xml = xml3;
+  console.log('Torrent-Links eingetragen');
 }
 if (!xml.includes('foxupdate')) {
   xml = xml.replace('</application>',
@@ -135,6 +160,9 @@ if (!g.includes('media3-exoplayer')) {
     "    implementation 'androidx.media3:media3-exoplayer:1.4.1'\n" +
     "    implementation 'androidx.media3:media3-ui:1.4.1'\n" +
     "    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'\n" +
+    "    implementation 'org.libtorrent4j:libtorrent4j:2.1.0-39'\n" +
+    "    implementation 'org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-39'\n" +
+    "    implementation 'org.libtorrent4j:libtorrent4j-android-arm:2.1.0-39'\n" +
     "    implementation 'androidx.webkit:webkit:1.11.0'\n");
   if (g2 === g) fail('dependencies { } in build.gradle nicht gefunden');
   g = g2;

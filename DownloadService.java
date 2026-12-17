@@ -159,7 +159,9 @@ public class DownloadService extends Service {
             }
             b.setSmallIcon(android.R.drawable.stat_sys_download_done)
                     .setContentTitle("✓ " + name)
-                    .setContentText("Gespeichert in " + where + "/Fox Loader · " + mb(j.doneBytes()))
+                    .setContentText(("torrent".equals(j.type) && j.outs != null && j.outs.length() > 1
+                            ? j.outs.length() + " Dateien in " + j.path
+                            : "Gespeichert in " + where + "/Fox Loader") + " · " + mb(j.doneBytes()))
                     .setAutoCancel(true)
                     .setContentIntent(tap);
             nm.notify(doneSeq++, b.build());

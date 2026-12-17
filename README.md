@@ -39,3 +39,4 @@ Nur für den privaten Gebrauch: Videos anderer nicht als eigene wieder hochladen
 - **Hintergrund**: läuft mit Benachrichtigung weiter, „Alle pausieren“, Meldung wenn fertig
 - **Browser**: Datei-Downloads der Seite werden übernommen, 🎬-Knopf zeigt erkannte Videos/Streams, lange drücken auf Links/Bilder
 - **Eingebettete Player** (z. B. Bunny.net Stream auf Kurs- und Verkaufsseiten) werden erkannt, mit Titel und allen Qualitäten; Seiten, die sich erst mit JavaScript aufbauen, öffnet Fox Loader unsichtbar und sucht dort weiter
+- **Torrents**: Magnet-Links (Browser, Teilen, Einfügen) und .torrent-Dateien; Dateien einzeln auswählen, Pause/Fortsetzen, Quellen und Tempo; fertige Dateien landen im Download-Ordner bzw. in der Galerie

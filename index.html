@@ -209,6 +209,14 @@ img.gone{visibility:hidden}
 .dmrow .acts{display:flex;gap:2px;flex:none}
 .dmrow.st-error .tx small{color:var(--bad);white-space:normal}
 .dmrow.st-pause .prog i{opacity:.45}
+.dmrow .tx[data-act]{cursor:pointer}
+.dmrow .tfn{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
+.tflist{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto;margin:2px 0}
+.tf{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:9px 10px}
+.tf input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+.tf span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tf b{font-size:14px;word-break:break-word}
+.tf small{color:var(--muted);font-size:12px;word-break:break-word}
 .prog i.ind{animation:foxind 1.2s ease-in-out infinite}
 @keyframes foxind{0%{margin-left:0}50%{margin-left:65%}100%{margin-left:0}}
 .pill{position:relative}
@@ -233,6 +241,7 @@ img.gone{visibility:hidden}
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M10 3v8a2 2 0 0 0 4 0V3"/><path d="M6 7h4M14 7h4"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
@@ -306,7 +315,7 @@ function pLabel(w,h){w=+w||0;h=+h||0;if(!w||!h)return '';return Math.min(w,h)+'p
 function uniq(list,key){var s={};return list.filter(function(x){var k=key(x);if(!k||s[k])return false;s[k]=1;return true;});}
 
 var SITES=[['X','https://x.com/'],['TikTok','https://www.tiktok.com/'],['Instagram','https://www.instagram.com/'],['Facebook','https://m.facebook.com/'],['Reddit','https://www.reddit.com/'],['YouTube','https://m.youtube.com/'],['Telegram','https://t.me/s/telegram'],['XNXX','https://www.xnxx.com/'],['XVideos','https://www.xvideos.com/']];
-var PLAT={x:'X',tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',reddit:'Reddit',youtube:'YouTube',telegram:'Telegram',tgpriv:'Telegram',xnxx:'XNXX',xvideos:'XVideos',bunny:'Bunny Stream',web:'Webseite'};
+var PLAT={x:'X',tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',reddit:'Reddit',youtube:'YouTube',telegram:'Telegram',tgpriv:'Telegram',xnxx:'XNXX',xvideos:'XVideos',bunny:'Bunny Stream',torrent:'Torrent',web:'Webseite'};
 var DESK='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 var L=plug('Loader');
 if(L){try{L.addListener('progress',window.__foxProg=function(e){
@@ -2144,8 +2153,24 @@ function dmPct(j){if(j.type==='hls'&&j.segs>0)return Math.floor(j.segsDone*100/j
 function dmEta(j){if(!(j.speed>0)||!(j.total>0))return '';var s=(j.total-j.done)/j.speed;return s>0&&s<360000?'noch '+tm(s):'';}
 function dmName(j){return (j.name||'Download')+(j.ext?'.'+j.ext:'');}
 function dmByTag(tag){for(var k in dmJobs){if(dmJobs[k].tag===tag&&dmJobs[k].state!=='done')return dmJobs[k];}return null;}
+function torStatus(j,p){
+  var src=j.peers?' · '+j.peers+(j.peers===1?' Quelle':' Quellen')+(j.seeds?' ('+j.seeds+' komplett)':''):'';
+  if(j.state==='run'){
+    if(j.phase==='file')return 'Lade Torrent-Datei …';
+    if(j.phase==='meta'||(!j.nfiles&&!(j.total>0)))return 'Suche Torrent-Infos …'+src+(j.note?' · '+j.note:'');
+    if(j.phase==='check')return 'Prüfe vorhandene Daten …'+(p>=0?' '+p+' %':'');
+    return (p>=0?p+' % · ':'')+(mb(j.done)||'0 MB')+(j.total>0?' von '+mb(j.total):'')+(j.speed>0?' · ↓ '+mb(j.speed)+'/s':'')+(j.up>0?' ↑ '+mb(j.up)+'/s':'')+(dmEta(j)?' · '+dmEta(j):'')+(src||' · suche Quellen …');
+  }
+  if(j.state==='merge')return 'Wird in den Speicher kopiert …'+(p>=0?' '+p+' %':'');
+  if(j.state==='wait')return j.note||'Wartet in der Warteschlange …';
+  if(j.state==='pause')return 'Pausiert'+(j.done?' · '+mb(j.done)+(j.total>0?' von '+mb(j.total):''):'');
+  if(j.state==='error')return 'Fehler: '+(j.error||'unbekannt');
+  if(j.state==='done')return 'Fertig · '+mb(j.done)+(j.nouts>1?' · '+j.nouts+' Dateien':'');
+  return '';
+}
 function dmStatus(j){
   var p=dmPct(j);
+  if(j.type==='torrent')return torStatus(j,p);
   var parts=j.type==='hls'?'':(j.partsN>1?' · '+(j.state==='run'&&j.active?j.active+' von '+j.partsN+' Teilen':j.partsN+' Teile'):'');
   if(j.state==='run'){
     if(j.type==='hls')return 'Stream · '+j.segsDone+' von '+j.segs+' Stücken · '+mb(j.done)+(j.speed>0?' · '+mb(j.speed)+'/s':'');
@@ -2164,8 +2189,9 @@ function dmRow(j){
   var btn=j.state==='run'||j.state==='wait'?'<button class="ib sm" data-act="dmpause" data-k="'+j.id+'" aria-label="Pausieren">'+ic('pause')+'</button>':
     j.state==='pause'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Fortsetzen">'+ic('play')+'</button>':
     j.state==='error'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Neu versuchen">'+ic('retry')+'</button>':'';
-  return '<div class="dmrow st-'+j.state+'" id="dm-'+j.id+'"><div class="dmic">'+ic(dmKindIcon(j.kind))+'</div>'+
-    '<div class="tx"><b>'+esc(dmName(j))+'</b><div class="prog"><i style="width:'+(p>=0?p:(run?35:0))+'%"'+(p<0&&run?' class="ind"':'')+'></i></div>'+
+  var tor=j.type==='torrent';
+  return '<div class="dmrow st-'+j.state+'" id="dm-'+j.id+'"><div class="dmic">'+ic(tor?'magnet':dmKindIcon(j.kind))+'</div>'+
+    '<div class="tx"'+(tor?' data-act="dmtor" data-k="'+j.id+'" role="button" aria-label="Torrent-Details"':'')+'><b>'+esc(dmName(j))+(tor&&j.nfiles>1?' <span class="tfn">'+j.nfiles+' Dateien</span>':'')+'</b><div class="prog"><i style="width:'+(p>=0?p:(run?35:0))+'%"'+(p<0&&run?' class="ind"':'')+'></i></div>'+
     '<small>'+esc(dmStatus(j))+'</small></div>'+
     '<div class="acts">'+btn+(j.state==='merge'?'':'<button class="ib sm" data-act="dmcancel" data-k="'+j.id+'" aria-label="Abbrechen">'+ic('x')+'</button>')+'</div></div>';
 }
@@ -2188,6 +2214,7 @@ function onDm(j){
     else if(j.state==='error'){var er=new Error(j.error||'Fehler');er.jid=j.id;dmSettle(j.id,false,er);}
   }
   dmBadge();
+  if(torOpen===j.id)torUpdate(j);
   if(tab==='list'){
     var el=document.getElementById('dm-'+j.id);
     if(j.state==='removed'||j.state==='done'||!el)renderList();
@@ -2197,6 +2224,7 @@ function onDm(j){
 function dmFinish(j){
   if(dmSeen[j.id])return;dmSeen[j.id]=1;
   var meta={};try{meta=JSON.parse(j.meta||'{}');}catch(e){}
+  if(j.type==='torrent'){meta.p='torrent';meta.text=j.nouts>1?j.nouts+' Dateien':'';}
   var e={t:Date.now(),jid:j.id,p:meta.p||'web',uri:j.uri,mime:j.mime,size:j.done,thumb:'',kind:j.kind||'file',q:meta.q||'',
     name:meta.name||dmName(j),handle:meta.handle||'',text:meta.text||(meta.name?dmName(j):''),link:meta.link||meta.page||''};
   hist.unshift(e);saveHist();
@@ -2232,7 +2260,9 @@ async function dmNewSheet(pre){
   if(!u&&L){try{var c=await L.clip(),t=String(c.text||'').trim();if(/^(https?:\/\/|magnet:)/i.test(t))u=t;}catch(e){}}
   openSheet('<h3>Datei laden</h3><small class="hint">Link zu einer Datei einfügen, zum Beispiel ZIP, APK, PDF, MP4, MP3 oder einen Magnet-Link. Fox Loader lädt sie in mehreren Teilen gleichzeitig.</small>'+
     '<input type="text" id="dmurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…" value="'+esc(u)+'">'+
-    '<button class="btn pri wide" data-act="dmprobe">Prüfen</button><div id="dmres" class="dmres"></div><button class="btn wide" data-act="close">Abbrechen</button>');
+    '<button class="btn pri wide" data-act="dmprobe">Prüfen</button><div id="dmres" class="dmres"></div>'+
+    '<button class="btn wide" data-act="torpick">'+ic('magnet')+'Torrent-Datei öffnen</button><input type="file" id="torfile" accept=".torrent,application/x-bittorrent" style="display:none">'+
+    '<button class="btn wide" data-act="close">Abbrechen</button>');
   if(u)dmProbe();
 }
 async function dmProbe(){
@@ -2269,8 +2299,101 @@ async function dmGo(){
     closeSheet();toast('Download gestartet');go('list');
   }catch(e){var m=errText(e);toast(m==='storage'?'Erlaube Fox Loader den Speicher und tippe nochmal auf Laden.':m,6000);}
 }
-// Torrents: kommen in der nächsten Etappe (wird dort ersetzt)
-function addTorrent(m){toast('Torrents kommen mit dem nächsten Update.',5000);}
+/* ================= Torrents ================= */
+var torOpen='',torFiles=null,torTimer=null,torBusy=false;
+// m: Magnet-Link, Adresse einer .torrent-Datei, "foxtorrent:<Pfad>" (geteilt/geöffnet) oder {b64,name}
+async function addTorrent(m){
+  if(!L)return;
+  var spec={type:'torrent',kind:'file',meta:JSON.stringify({src:'torrent',p:'torrent'})};
+  if(typeof m==='string'){
+    m=m.trim();
+    if(/^magnet:/i.test(m))spec.url=m;
+    else if(/^foxtorrent:/.test(m))spec.file=m.slice(11);
+    else if(/^https?:\/\//i.test(m)){spec.url=m;spec.cookies=true;}
+    else{toast('Das ist kein Torrent.');return;}
+  }else if(m&&m.b64){spec.b64=m.b64;spec.name=String(m.name||'').replace(/\.torrent$/i,'');}
+  else return;
+  try{
+    var r=await L.dmAdd(spec);
+    go('list');
+    toast(r.dup?'Dieser Torrent ist schon in der Liste.':'🧲 Torrent hinzugefügt');
+    setTimeout(function(){torSheet(r.id);},250);
+  }catch(e){var t=errText(e);toast(t==='storage'?'Erlaube Fox Loader den Speicher und versuche es nochmal.':t,6000);}
+}
+function readTorrentFile(f){
+  if(!f)return;
+  if(f.size>30*1048576){toast('Die Datei ist zu groß für eine Torrent-Datei.');return;}
+  var rd=new FileReader();
+  rd.onload=function(){var d=String(rd.result||''),k=d.indexOf(',');closeSheet();addTorrent({b64:k>=0?d.slice(k+1):d,name:f.name});};
+  rd.onerror=function(){toast('Datei nicht lesbar.');};
+  rd.readAsDataURL(f);
+}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='torfile'&&e.target.files&&e.target.files[0])readTorrentFile(e.target.files[0]);});
+function torActs(j){
+  var a='';
+  if(j.state==='run'||j.state==='wait')a+='<button class="btn sm" data-act="dmpause" data-k="'+j.id+'">'+ic('pause')+'Pause</button>';
+  else if(j.state==='pause'||j.state==='error')a+='<button class="btn sm pri" data-act="dmresume" data-k="'+j.id+'">'+ic('play')+'Weiter</button>';
+  if(j.state!=='merge'&&j.state!=='done')a+='<button class="btn sm" data-act="dmcancel" data-k="'+j.id+'">'+ic('trash')+'Löschen</button>';
+  return a;
+}
+function torSheet(id,tries){
+  var j=dmJobs[id];
+  if(!j){if((tries||0)<15)setTimeout(function(){torSheet(id,(tries||0)+1);},300);return;}
+  torOpen=id;torFiles=null;
+  openSheet('<h3 id="tortitle">'+esc(dmName(j))+'</h3><small class="hint" id="torstat">'+esc(dmStatus(j))+'</small>'+
+    '<div class="row" id="toracts" style="gap:6px">'+torActs(j)+'</div>'+
+    '<p class="lbl" style="margin:4px 0 0">Dateien</p><div id="torfiles"><div class="srow"><span><span class="spin"></span> Dateiliste wird geladen …</span></div></div>'+
+    '<small class="hint">Hinweis: Beim Torrent lädt dein Handy gleichzeitig Teile für andere hoch. Bei geschützten Filmen, Serien oder Musik drohen in Deutschland Abmahnungen.</small>'+
+    '<button class="btn wide" data-act="close">Schließen</button>');
+  torLoad(id);
+  if(torTimer)clearInterval(torTimer);
+  torTimer=setInterval(function(){
+    if(!torOpen||!$('#torfiles')||!$('#sheet').classList.contains('open')){torOpen='';clearInterval(torTimer);torTimer=null;return;}
+    torProgress(torOpen);
+  },3000);
+}
+function torUpdate(j){
+  var st=$('#torstat');if(!st){torOpen='';return;}
+  st.textContent=dmStatus(j);
+  var t=$('#tortitle');if(t)t.textContent=dmName(j);
+  var ac=$('#toracts');if(ac){var h=torActs(j);if(ac.getAttribute('data-h')!==h){ac.innerHTML=h;ac.setAttribute('data-h',h);}}
+  if(j.state==='removed'){closeSheet();torOpen='';return;}
+  if(torFiles&&!torFiles.length&&j.nfiles>0)torLoad(j.id);
+}
+async function torLoad(id){
+  var box=$('#torfiles');if(!box||torOpen!==id)return;
+  var r;try{r=await L.dmFiles({id:id});}catch(e){box.innerHTML='<div class="err">'+esc(errText(e))+'</div>';return;}
+  if(torOpen!==id||!$('#torfiles'))return;
+  var fs=r.files||[],j=dmJobs[id]||{};torFiles=fs;
+  if(!fs.length){box.innerHTML='<div class="srow"><small>Die Dateiliste kommt, sobald die Torrent-Infos da sind. Das dauert meist ein paar Sekunden bis Minuten.</small></div>';return;}
+  var lock=j.state==='done'||j.state==='merge',show=fs.slice(0,400);
+  box.innerHTML=(fs.length>1&&!lock?'<div class="row" style="gap:6px"><button class="btn sm" data-act="torall">Alle</button><button class="btn sm" data-act="tornone">Keine</button></div>':'')+
+    '<div class="tflist">'+show.map(function(f){
+      var nm=String(f.p||''),sl=nm.lastIndexOf('/');
+      return '<label class="tf"><input type="checkbox" data-i="'+f.i+'"'+(f.on?' checked':'')+(lock||fs.length<2?' disabled':'')+'>'+
+        '<span><b>'+esc(sl>=0?nm.slice(sl+1):nm)+'</b><small id="tfp-'+f.i+'">'+esc(torFileLine(f))+'</small></span></label>';
+    }).join('')+'</div>'+
+    (fs.length>show.length?'<small class="hint">… und '+(fs.length-show.length)+' weitere Dateien</small>':'')+
+    (lock||fs.length<2?'':'<button class="btn pri wide" data-act="torsave">Auswahl übernehmen</button>');
+}
+function torFileLine(f){
+  var nm=String(f.p||''),sl=nm.lastIndexOf('/');
+  var pc=f.s>0&&f.d>=0?Math.min(100,Math.floor(f.d*100/f.s)):-1;
+  return (sl>0?nm.slice(0,sl)+' · ':'')+(mb(f.s)||'0 KB')+(f.on&&pc>=0?' · '+pc+' %':f.on?'':' · wird nicht geladen');
+}
+async function torProgress(id){
+  if(torBusy)return;torBusy=true;
+  try{
+    var r=await L.dmFiles({id:id});
+    (r.files||[]).forEach(function(f){var el=document.getElementById('tfp-'+f.i);if(el)el.textContent=torFileLine(f);});
+  }catch(e){}
+  torBusy=false;
+}
+async function torSave(){
+  var sel=[];Array.prototype.forEach.call(document.querySelectorAll('#torfiles input[type=checkbox]'),function(c){if(c.checked)sel.push(+c.getAttribute('data-i'));});
+  if(!sel.length){toast('Wähle mindestens eine Datei.');return;}
+  try{await L.dmSetFiles({id:torOpen,sel:sel});toast('Auswahl übernommen');torLoad(torOpen);}catch(e){toast(errText(e),5000);}
+}
 
 /* ================= Browser in der App ================= */
 async function browseSite(url){
@@ -2366,7 +2489,7 @@ function renderList(){
     h+='<div class="dmlist">'+act.map(dmRow).join('')+'</div>';
   }
   if(!hist.length){
-    if(!act.length)h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Hier erscheinen deine Downloads: Videos, Bilder, Töne und jede andere Datei. Laufende Downloads kannst du pausieren und fortsetzen.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
+    if(!act.length)h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Hier erscheinen deine Downloads: Videos, Bilder, Töne, Torrents und jede andere Datei. Laufende Downloads kannst du pausieren und fortsetzen.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
   }else{
     h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Fertig ('+hist.length+')</p><button class="btn sm" data-act="clearhist">Liste leeren</button></div>';
     hist.forEach(function(x,i){
@@ -2512,7 +2635,12 @@ document.addEventListener('click',async function(e){
     case 'dmpause':L.dmPause({id:b.dataset.k}).catch(function(){});break;
     case 'dmresume':L.dmResume({id:b.dataset.k}).catch(function(err){if(errText(err)==='storage')toast('Erlaube Fox Loader den Speicher.');});break;
     case 'dmcancel':{var cj=dmJobs[b.dataset.k];openSheet('<h3>Download abbrechen?</h3><div class="srow"><small style="color:var(--fg)">„'+esc(cj?dmName(cj):'Download')+'“ wird gestoppt und die angefangene Datei gelöscht.</small></div><button class="btn pri wide" data-act="dmcancelyes" data-k="'+esc(b.dataset.k)+'">Ja, abbrechen</button><button class="btn wide" data-act="close">Weiterladen</button>');break;}
-    case 'dmcancelyes':closeSheet();L.dmCancel({id:b.dataset.k}).catch(function(){});break;
+    case 'dmcancelyes':closeSheet();torOpen='';L.dmCancel({id:b.dataset.k}).catch(function(){});break;
+    case 'dmtor':torSheet(b.dataset.k);break;
+    case 'torpick':{var tfi=$('#torfile');if(tfi){tfi.value='';tfi.click();}break;}
+    case 'torall':Array.prototype.forEach.call(document.querySelectorAll('#torfiles input[type=checkbox]'),function(c){c.checked=true;});break;
+    case 'tornone':Array.prototype.forEach.call(document.querySelectorAll('#torfiles input[type=checkbox]'),function(c){c.checked=false;});break;
+    case 'torsave':torSave();break;
     case 'dmpauseall':L.dmPauseAll().catch(function(){});break;
     case 'dmresumeall':L.dmResumeAll().catch(function(){});break;
     case 'cardpause':{var tj=dmByTag(b.dataset.k);if(!tj){toast('Dieser Download lässt sich nicht pausieren.');break;}if(tj.state==='pause')L.dmResume({id:tj.id}).catch(function(){});else L.dmPause({id:tj.id}).catch(function(){});break;}
@@ -2575,6 +2703,8 @@ document.addEventListener('click',async function(e){
 /* ================= Start ================= */
 function takeShared(t){
   if(!t)return;
+  var ts=String(t).trim();
+  if(/^magnet:/i.test(ts)||/^foxtorrent:/.test(ts)){addTorrent(ts);return;}
   if(!detect(t)){toast('Im Geteilten ist kein Link.');return;}
   lastClip=t.trim();save('fl-clip',lastClip);
   render();var u=$('#url');if(u)u.value=t.trim();

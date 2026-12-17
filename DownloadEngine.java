@@ -112,7 +112,7 @@ public class DownloadEngine {
     static class Job {
         String id;
         String tag = "";
-        String type = "file";      // file | hls | mux
+        String type = "file";      // file | hls | mux | torrent
         String url = "";
         String audio = "";
         String name = "";
@@ -141,6 +141,19 @@ public class DownloadEngine {
         String init = "";
         boolean[] segDone = new boolean[0];
         long segBytes = 0;
+        // Torrent
+        String ih = "";
+        JSONArray tfiles = new JSONArray();   // [{p: Pfad, s: Groesse, on: ausgewaehlt, pad: Fuelldatei}]
+        JSONArray outs = new JSONArray();     // gespeicherte Dateien [{r: Pfad im Torrent, u: Adresse, f: Datei, s: Groesse, m: Typ}]
+        long tdone = 0;
+        boolean exporting = false;
+        volatile Object th;                   // TorrentHandle, solange er laeuft
+        volatile String phase = "";
+        volatile int peers = 0;
+        volatile int seeds = 0;
+        volatile long up = 0;
+        volatile long down = 0;
+        volatile long[] fprog;
         // nur zur Laufzeit
         volatile boolean stop = false;
         volatile String stopReason = "";
@@ -152,6 +165,10 @@ public class DownloadEngine {
         int activeParts = 0;
 
         long doneBytes() {
+            if ("torrent".equals(type)) {
+                long l = live.get();
+                return l > 0 ? l : tdone;
+            }
             if ("hls".equals(type)) {
                 return segBytes + Math.max(0, live.get());
             }
@@ -219,7 +236,23 @@ public class DownloadEngine {
             o.put("nparts", nparts);
             o.put("init", init);
             o.put("segBytes", segBytes);
+            o.put("ih", ih);
+            o.put("tdone", tdone);
+            o.put("exporting", exporting);
             if (forUi) {
+                int nf = 0;
+                for (int i = 0; i < tfiles.length(); i++) {
+                    JSONObject f = tfiles.optJSONObject(i);
+                    if (f != null && !f.optBoolean("pad", false)) {
+                        nf++;
+                    }
+                }
+                o.put("nfiles", nf);
+                o.put("nouts", outs.length());
+                o.put("phase", phase);
+                o.put("peers", peers);
+                o.put("seeds", seeds);
+                o.put("up", up);
                 o.put("done", doneBytes());
                 o.put("total", totalBytes());
                 o.put("speed", (long) speed);
@@ -248,6 +281,8 @@ public class DownloadEngine {
                     sd.append(x ? '1' : '0');
                 }
                 o.put("segDone", sd.toString());
+                o.put("tfiles", tfiles);
+                o.put("outs", outs);
             }
             return o;
         }
@@ -282,6 +317,13 @@ public class DownloadEngine {
             j.nparts = o.optInt("nparts", 8);
             j.init = o.optString("init", "");
             j.segBytes = o.optLong("segBytes", 0);
+            j.ih = o.optString("ih", "");
+            j.tdone = o.optLong("tdone", 0);
+            j.exporting = o.optBoolean("exporting", false);
+            JSONArray tf = o.optJSONArray("tfiles");
+            j.tfiles = tf == null ? new JSONArray() : tf;
+            JSONArray ou = o.optJSONArray("outs");
+            j.outs = ou == null ? new JSONArray() : ou;
             JSONArray a = o.optJSONArray("parts");
             if (a != null) {
                 for (int i = 0; i < a.length(); i++) {
@@ -435,6 +477,14 @@ public class DownloadEngine {
         }
     }
 
+    void emitJob(Job j) {
+        emit(j);
+    }
+
+    void changedJob(Job j) {
+        changed(j);
+    }
+
     private void changed(Job j) {
         dirty = true;
         emit(j);
@@ -456,7 +506,7 @@ public class DownloadEngine {
         return a;
     }
 
-    public String add(JSONObject spec) {
+    public String add(JSONObject spec) throws Exception {
         Job j = new Job();
         j.id = "j" + System.currentTimeMillis() + "_" + seq.incrementAndGet();
         j.tag = spec.optString("tag", "");
@@ -477,12 +527,182 @@ public class DownloadEngine {
         if (!"audio".equals(j.kind) && !"video".equals(j.kind) && !"image".equals(j.kind) && !"file".equals(j.kind)) {
             j.kind = "auto";
         }
+        if ("torrent".equals(j.type)) {
+            j.kind = "file";
+            j.ext = "";
+            j.ih = magnetHash(j.url);
+            if (j.name.isEmpty()) {
+                j.name = magnetName(j.url);
+            }
+            if (j.name.isEmpty()) {
+                j.name = "Torrent";
+            }
+            String b64 = spec.optString("b64", "");
+            String file = spec.optString("file", "");
+            if (!b64.isEmpty() || !file.isEmpty()) {
+                File meta = new File(tempDir(j), "meta.torrent");
+                byte[] b;
+                if (!b64.isEmpty()) {
+                    b = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                } else {
+                    File src = new File(file);
+                    b = new byte[(int) Math.min(src.length(), 30L * 1024 * 1024)];
+                    FileInputStream in = new FileInputStream(src);
+                    int off = 0;
+                    int n;
+                    while (off < b.length && (n = in.read(b, off, b.length - off)) > 0) {
+                        off += n;
+                    }
+                    in.close();
+                    src.delete();
+                }
+                if (b.length < 20 || b[0] != 'd') {
+                    deleteTemp(j);
+                    throw new Exception("Das ist keine Torrent-Datei.");
+                }
+                FileOutputStream fo = new FileOutputStream(meta);
+                fo.write(b);
+                fo.close();
+            }
+        }
         synchronized (this) {
             jobs.add(j);
         }
         changed(j);
         schedule();
         return j.id;
+    }
+
+    /** Laeuft dieser Torrent schon (gleiche Kennung)? Liefert die Job-ID oder null. */
+    public synchronized String findTorrent(String ih) {
+        if (ih == null || ih.isEmpty()) {
+            return null;
+        }
+        for (Job j : jobs) {
+            if ("torrent".equals(j.type) && ih.equalsIgnoreCase(j.ih) && !"done".equals(j.state)) {
+                return j.id;
+            }
+        }
+        return null;
+    }
+
+    static String magnetHash(String m) {
+        Matcher x = Pattern.compile("(?i)xt=urn:btih:([0-9a-z]+)").matcher(m == null ? "" : m);
+        if (!x.find()) {
+            return "";
+        }
+        String h = x.group(1).toLowerCase(Locale.ROOT);
+        if (h.length() == 32) {
+            h = base32ToHex(h);
+        }
+        return h.length() == 40 ? h : "";
+    }
+
+    static String base32ToHex(String s) {
+        String alpha = "abcdefghijklmnopqrstuvwxyz234567";
+        StringBuilder bits = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            int v = alpha.indexOf(c);
+            if (v < 0) {
+                return "";
+            }
+            String b = Integer.toBinaryString(v);
+            while (b.length() < 5) {
+                b = "0" + b;
+            }
+            bits.append(b);
+        }
+        StringBuilder hex = new StringBuilder();
+        for (int i = 0; i + 4 <= bits.length(); i += 4) {
+            hex.append(Integer.toHexString(Integer.parseInt(bits.substring(i, i + 4), 2)));
+        }
+        return hex.toString();
+    }
+
+    static String magnetName(String m) {
+        try {
+            Matcher x = Pattern.compile("[?&]dn=([^&]+)").matcher(m == null ? "" : m);
+            if (x.find()) {
+                return clean(java.net.URLDecoder.decode(x.group(1), "UTF-8"));
+            }
+        } catch (Exception ignored) {
+            // egal
+        }
+        return "";
+    }
+
+    /** Dateien eines Torrents mit Fortschritt (fuer die Auswahl in der App). */
+    public JSONObject torrentFiles(String id) throws Exception {
+        Job j = find(id);
+        JSONObject o = new JSONObject();
+        JSONArray out = new JSONArray();
+        if (j != null) {
+            long[] fp = j.fprog;
+            for (int i = 0; i < j.tfiles.length(); i++) {
+                JSONObject f = j.tfiles.optJSONObject(i);
+                if (f == null || f.optBoolean("pad", false)) {
+                    continue;
+                }
+                JSONObject x = new JSONObject();
+                x.put("i", i);
+                x.put("p", f.optString("p", ""));
+                x.put("s", f.optLong("s", 0));
+                x.put("on", f.optBoolean("on", true));
+                x.put("d", fp != null && i < fp.length ? fp[i] : -1);
+                out.put(x);
+            }
+            o.put("state", j.state);
+            o.put("magnet", j.url.startsWith("magnet:") ? j.url : "");
+        }
+        o.put("files", out);
+        return o;
+    }
+
+    /** Dateiauswahl eines Torrents aendern (Liste der gewuenschten Datei-Nummern). */
+    public String setTorrentFiles(String id, List<Integer> sel) {
+        Job j = find(id);
+        if (j == null) {
+            return "Nicht gefunden";
+        }
+        if ("done".equals(j.state) || "merge".equals(j.state) || j.exporting) {
+            return "Der Torrent ist schon fertig.";
+        }
+        int on = 0;
+        long size = 0;
+        synchronized (this) {
+            for (int i = 0; i < j.tfiles.length(); i++) {
+                JSONObject f = j.tfiles.optJSONObject(i);
+                if (f == null || f.optBoolean("pad", false)) {
+                    continue;
+                }
+                if (sel.contains(i)) {
+                    on++;
+                    size += f.optLong("s", 0);
+                }
+            }
+            if (on == 0) {
+                return "Wähle mindestens eine Datei.";
+            }
+            for (int i = 0; i < j.tfiles.length(); i++) {
+                JSONObject f = j.tfiles.optJSONObject(i);
+                if (f == null || f.optBoolean("pad", false)) {
+                    continue;
+                }
+                try {
+                    f.put("on", sel.contains(i));
+                } catch (Exception ignored) {
+                    // egal
+                }
+            }
+            j.size = size;
+        }
+        TorrentHub.apply(j);
+        changed(j);
+        return "";
+    }
+
+    List<String> wantedFiles(Job j) {
+        return TorrentHub.wanted(j.tfiles);
     }
 
     private synchronized Job find(String id) {
@@ -671,7 +891,9 @@ public class DownloadEngine {
 
     private void runJob(Job j) {
         try {
-            if ("hls".equals(j.type)) {
+            if ("torrent".equals(j.type)) {
+                TorrentHub.get().run(this, j);
+            } else if ("hls".equals(j.type)) {
                 runHls(j);
             } else if ("mux".equals(j.type)) {
                 runMux(j);
@@ -772,7 +994,9 @@ public class DownloadEngine {
             }
             for (Job j : run) {
                 long b = j.doneBytes();
-                if (j.lastBytes >= 0 && now > j.lastT) {
+                if ("torrent".equals(j.type) && "run".equals(j.state)) {
+                    j.speed = j.down;
+                } else if (j.lastBytes >= 0 && now > j.lastT) {
                     double inst = (b - j.lastBytes) * 1000.0 / (now - j.lastT);
                     j.speed = j.speed <= 0 ? inst : j.speed * 0.6 + inst * 0.4;
                 }
@@ -1374,7 +1598,7 @@ public class DownloadEngine {
         changed(j);
     }
 
-    private void fetchWhole(Job j, String url, File f) throws Exception {
+    void fetchWhole(Job j, String url, File f) throws Exception {
         int fails = 0;
         while (true) {
             if (j.stop) {
@@ -1759,7 +1983,239 @@ public class DownloadEngine {
         finishOut(j);
     }
 
-    private File tempDir(Job j) {
+    private static String cleanFile(String n) {
+        String t = n == null ? "" : n.replaceAll("[\\\\/:*?\"<>|\\n\\r\\t]+", " ").trim();
+        if (t.isEmpty()) {
+            t = "datei";
+        }
+        if (t.length() > 120) {
+            int dot = t.lastIndexOf('.');
+            String ext = dot > 0 && t.length() - dot <= 10 ? t.substring(dot) : "";
+            t = t.substring(0, 120 - ext.length()).trim() + ext;
+        }
+        return t;
+    }
+
+    private static String cleanDirs(String rel) {
+        StringBuilder b = new StringBuilder();
+        for (String seg : rel.split("/")) {
+            String c = clean(seg);
+            if (c.isEmpty() || ".".equals(c) || "..".equals(c)) {
+                continue;
+            }
+            if (b.length() > 0) {
+                b.append('/');
+            }
+            b.append(c);
+        }
+        return b.toString();
+    }
+
+    /** Fertigen Torrent aus dem App-Ordner in die Galerie bzw. den Download-Ordner kopieren. */
+    void exportTorrent(Job j, File base, List<String> rel, String tname) throws Exception {
+        java.util.HashSet<String> doneRel = new java.util.HashSet<>();
+        for (int i = 0; i < j.outs.length(); i++) {
+            JSONObject o = j.outs.optJSONObject(i);
+            if (o != null) {
+                doneRel.add(o.optString("r", ""));
+            }
+        }
+        long total = 0;
+        long already = 0;
+        for (int i = 0; i < j.outs.length(); i++) {
+            JSONObject o = j.outs.optJSONObject(i);
+            if (o != null) {
+                already += o.optLong("s", 0);
+            }
+        }
+        for (String r : rel) {
+            if (!doneRel.contains(r)) {
+                total += new File(base, r).length();
+            }
+        }
+        synchronized (this) {
+            j.exporting = true;
+            j.state = "merge";
+            j.phase = "save";
+            j.size = total + already;
+            j.live.set(already);
+        }
+        changed(j);
+        boolean multi = rel.size() > 1 || (rel.size() == 1 && rel.get(0).contains("/"));
+        for (String r : rel) {
+            if (doneRel.contains(r)) {
+                continue;
+            }
+            if (j.stop && "cancel".equals(j.stopReason)) {
+                throw new StopEx();
+            }
+            File src = new File(base, r);
+            if (!src.exists()) {
+                continue;
+            }
+            String fname = cleanFile(src.getName());
+            int dot = fname.lastIndexOf('.');
+            String ext = dot > 0 ? fname.substring(dot + 1).toLowerCase(Locale.ROOT) : "";
+            String mime = mimeOf(ext);
+            String sub = "";
+            if (multi) {
+                int sl = r.lastIndexOf('/');
+                sub = cleanDirs(sl > 0 ? r.substring(0, sl) : (tname == null ? "Torrent" : tname));
+                if (sub.isEmpty()) {
+                    sub = "Torrent";
+                }
+            }
+            long len = src.length();
+            String[] res = copyToStore(j, src, fname, mime, multi ? "file" : kindOf(mime), sub);
+            JSONObject o = new JSONObject();
+            o.put("r", r);
+            o.put("u", res[0]);
+            o.put("f", res[1]);
+            o.put("s", len);
+            o.put("m", mime);
+            synchronized (this) {
+                j.outs.put(o);
+            }
+            src.delete();
+            changed(j);
+        }
+        if (j.outs.length() == 0) {
+            throw new Exception("Keine Datei zum Speichern gefunden.");
+        }
+        // groesste Datei zum Oeffnen
+        long best = -1;
+        long sum = 0;
+        for (int i = 0; i < j.outs.length(); i++) {
+            JSONObject o = j.outs.optJSONObject(i);
+            if (o == null) {
+                continue;
+            }
+            sum += o.optLong("s", 0);
+            if (o.optLong("s", 0) > best) {
+                best = o.optLong("s", 0);
+                j.uri = o.optString("u", "");
+                j.mime = o.optString("m", "");
+            }
+        }
+        synchronized (this) {
+            j.size = sum;
+            j.tdone = sum;
+            j.live.set(sum);
+            if (multi) {
+                j.kind = "file";
+                String top = cleanDirs(tname == null ? "" : tname);
+                j.path = Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + (top.isEmpty() ? "" : "/" + top);
+                j.note = j.outs.length() + (j.outs.length() == 1 ? " Datei" : " Dateien");
+            } else {
+                j.kind = kindOf(j.mime);
+                j.path = "";
+                j.note = "";
+            }
+        }
+    }
+
+    private String[] copyToStore(Job j, File src, String fname, String mime, String kind, String sub) throws Exception {
+        String rel = sub.isEmpty() ? dirFor(kind) + "/" + FOLDER : Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + "/" + sub;
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentResolver cr = ctx.getContentResolver();
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.MediaColumns.DISPLAY_NAME, fname);
+            v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, rel);
+            v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri u;
+            try {
+                u = cr.insert(sub.isEmpty() ? collectionFor(kind) : collectionFor("file"), v);
+            } catch (Exception e) {
+                u = null;
+            }
+            if (u == null && (sub.isEmpty() && !"file".equals(kind))) {
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER);
+                u = cr.insert(collectionFor("file"), v);
+            }
+            if (u == null) {
+                throw new Exception("Speicher nimmt die Datei nicht an: " + fname);
+            }
+            ParcelFileDescriptor pfd = cr.openFileDescriptor(u, "w");
+            if (pfd == null) {
+                throw new Exception("Datei laesst sich nicht anlegen: " + fname);
+            }
+            try {
+                FileOutputStream out = new FileOutputStream(pfd.getFileDescriptor());
+                copyChannel(j, src, out.getChannel());
+                out.close();
+            } finally {
+                try {
+                    pfd.close();
+                } catch (Exception ignored) {
+                    // egal
+                }
+            }
+            ContentValues d = new ContentValues();
+            d.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            cr.update(u, d, null, null);
+            return new String[]{u.toString(), ""};
+        }
+        File dir = new File(Environment.getExternalStorageDirectory(), rel);
+        dir.mkdirs();
+        int dot = fname.lastIndexOf('.');
+        String bn = dot > 0 ? fname.substring(0, dot) : fname;
+        String ex = dot > 0 ? fname.substring(dot) : "";
+        File f = new File(dir, fname);
+        int k = 1;
+        while (f.exists()) {
+            f = new File(dir, bn + " (" + (k++) + ")" + ex);
+        }
+        FileOutputStream out = new FileOutputStream(f);
+        try {
+            copyChannel(j, src, out.getChannel());
+        } finally {
+            out.close();
+        }
+        MediaScannerConnection.scanFile(ctx, new String[]{f.getAbsolutePath()}, new String[]{mime}, null);
+        String uri;
+        try {
+            uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".foxupdate", f).toString();
+        } catch (Exception e) {
+            uri = Uri.fromFile(f).toString();
+        }
+        return new String[]{uri, f.getAbsolutePath()};
+    }
+
+    private void copyChannel(Job j, File src, FileChannel oc) throws Exception {
+        FileInputStream in = new FileInputStream(src);
+        try {
+            FileChannel ic = in.getChannel();
+            long pos = 0;
+            long len = ic.size();
+            ByteBuffer buf = null;
+            while (pos < len) {
+                long n = ic.transferTo(pos, Math.min(8L * 1024 * 1024, len - pos), oc);
+                if (n <= 0) {
+                    // Ersatzweg, falls transferTo nichts uebertraegt
+                    if (buf == null) {
+                        buf = ByteBuffer.allocate(1024 * 1024);
+                    }
+                    buf.clear();
+                    int r = ic.read(buf, pos);
+                    if (r <= 0) {
+                        throw new Exception("Lesefehler bei " + src.getName());
+                    }
+                    buf.flip();
+                    while (buf.hasRemaining()) {
+                        oc.write(buf);
+                    }
+                    n = r;
+                }
+                pos += n;
+                j.live.addAndGet(n);
+            }
+        } finally {
+            in.close();
+        }
+    }
+
+    File tempDir(Job j) {
         File base = ctx.getExternalFilesDir(null);
         if (base == null) {
             base = ctx.getFilesDir();
@@ -1775,20 +2231,43 @@ public class DownloadEngine {
             if (base == null) {
                 base = ctx.getFilesDir();
             }
-            File d = new File(base, "dm/" + j.id);
-            File[] fs = d.listFiles();
-            if (fs != null) {
-                for (File f : fs) {
-                    f.delete();
-                }
-            }
-            d.delete();
+            deleteRec(new File(base, "dm/" + j.id));
         } catch (Exception ignored) {
             // egal
         }
     }
 
+    private static void deleteRec(File f) {
+        File[] fs = f.listFiles();
+        if (fs != null) {
+            for (File x : fs) {
+                deleteRec(x);
+            }
+        }
+        f.delete();
+    }
+
     private void deleteOutput(Job j) {
+        if (j.outs != null && j.outs.length() > 0) {
+            for (int i = 0; i < j.outs.length(); i++) {
+                JSONObject o = j.outs.optJSONObject(i);
+                if (o == null) {
+                    continue;
+                }
+                try {
+                    String u = o.optString("u", "");
+                    String f = o.optString("f", "");
+                    if (Build.VERSION.SDK_INT >= 29 && u.startsWith("content://media")) {
+                        ctx.getContentResolver().delete(Uri.parse(u), null, null);
+                    } else if (!f.isEmpty()) {
+                        new File(f).delete();
+                    }
+                } catch (Exception ignored) {
+                    // egal
+                }
+            }
+            return;
+        }
         try {
             if (Build.VERSION.SDK_INT >= 29 && !j.uri.isEmpty() && j.uri.startsWith("content://media")) {
                 ctx.getContentResolver().delete(Uri.parse(j.uri), null, null);

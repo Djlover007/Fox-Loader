@@ -164,13 +164,66 @@ public class LoaderPlugin extends Plugin {
             return;
         }
         String url = call.getString("url", "");
-        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
+        if (url == null) {
+            url = "";
+        }
+        if ("torrent".equals(call.getString("type", "file"))) {
+            String b64 = call.getString("b64", "");
+            String file = call.getString("file", "");
+            boolean ok = url.startsWith("magnet:") || url.startsWith("https://") || url.startsWith("http://")
+                    || (b64 != null && !b64.isEmpty()) || (file != null && !file.isEmpty());
+            if (!ok) {
+                call.reject("Das ist kein Torrent.");
+                return;
+            }
+            String ex = eng().findTorrent(DownloadEngine.magnetHash(url));
+            if (ex != null) {
+                JSObject o = new JSObject();
+                o.put("id", ex);
+                o.put("dup", true);
+                call.resolve(o);
+                return;
+            }
+        } else if (!(url.startsWith("https://") || url.startsWith("http://"))) {
             call.reject("Ungueltige Adresse");
             return;
         }
-        JSObject o = new JSObject();
-        o.put("id", eng().add(call.getData()));
-        call.resolve(o);
+        try {
+            JSObject o = new JSObject();
+            o.put("id", eng().add(call.getData()));
+            call.resolve(o);
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /** Dateien eines Torrents (mit Fortschritt) fuer die Auswahl. */
+    @PluginMethod
+    public void dmFiles(PluginCall call) {
+        try {
+            call.resolve(new JSObject(eng().torrentFiles(call.getString("id", "")).toString()));
+        } catch (Exception e) {
+            call.reject("Dateiliste nicht lesbar");
+        }
+    }
+
+    /** Auswahl uebernehmen: sel = Nummern der gewuenschten Dateien. */
+    @PluginMethod
+    public void dmSetFiles(PluginCall call) {
+        JSArray a = call.getArray("sel", new JSArray());
+        List<Integer> sel = new ArrayList<>();
+        for (int i = 0; a != null && i < a.length(); i++) {
+            int v = a.optInt(i, -1);
+            if (v >= 0) {
+                sel.add(v);
+            }
+        }
+        String err = eng().setTorrentFiles(call.getString("id", ""), sel);
+        if (err.isEmpty()) {
+            call.resolve();
+        } else {
+            call.reject(err);
+        }
     }
 
     @PluginMethod
@@ -266,11 +319,59 @@ public class LoaderPlugin extends Plugin {
         }
     }
 
+    /** .torrent-Datei aus "Oeffnen mit" / "Teilen" in den Cache kopieren. */
+    private String torrentFromIntent(Intent i) {
+        try {
+            String act = i.getAction();
+            Uri u = null;
+            if (Intent.ACTION_VIEW.equals(act)) {
+                u = i.getData();
+            } else if (Intent.ACTION_SEND.equals(act)) {
+                u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+            }
+            if (u == null) {
+                return null;
+            }
+            String scheme = u.getScheme() == null ? "" : u.getScheme();
+            if (!"content".equals(scheme) && !"file".equals(scheme)) {
+                return null;
+            }
+            String type = i.getType() == null ? "" : i.getType();
+            String path = u.getPath() == null ? "" : u.getPath().toLowerCase(java.util.Locale.ROOT);
+            if (!type.contains("bittorrent") && !path.endsWith(".torrent")) {
+                return null;
+            }
+            InputStream in = getContext().getContentResolver().openInputStream(u);
+            if (in == null) {
+                return null;
+            }
+            File f = new File(getContext().getCacheDir(), "shared-" + System.currentTimeMillis() + ".torrent");
+            FileOutputStream fo = new FileOutputStream(f);
+            byte[] b = new byte[65536];
+            int n;
+            long tot = 0;
+            while ((n = in.read(b)) > 0 && tot < 30L * 1024 * 1024) {
+                fo.write(b, 0, n);
+                tot += n;
+            }
+            fo.close();
+            in.close();
+            return "foxtorrent:" + f.getAbsolutePath();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private String textOf(Intent i) {
         if (i == null) {
             return null;
         }
         String act = i.getAction();
+        String tf = torrentFromIntent(i);
+        if (tf != null) {
+            i.setAction(Intent.ACTION_MAIN); // nur einmal verarbeiten
+            return tf;
+        }
         String t = null;
         if (Intent.ACTION_SEND.equals(act)) {
             t = i.getStringExtra(Intent.EXTRA_TEXT);
