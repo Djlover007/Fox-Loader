@@ -32,6 +32,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.URLUtil;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -106,6 +107,151 @@ public class LoaderPlugin extends Plugin {
                 pendingShare = t;
             }
         }
+        try {
+            DownloadEngine e = DownloadEngine.get(getContext());
+            e.setListener(job -> {
+                try {
+                    notifyListeners("dm", new JSObject(job.toString()));
+                } catch (Exception ignored) {
+                    // Oberflaeche gerade nicht da
+                }
+            });
+            e.kick();
+        } catch (Throwable ignored) {
+            // egal
+        }
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        try {
+            DownloadEngine.get(getContext()).setListener(null);
+        } catch (Throwable ignored) {
+            // egal
+        }
+        super.handleOnDestroy();
+    }
+
+    // ---------------- Download-Manager (wie 1DM) ----------------
+
+    private DownloadEngine eng() {
+        return DownloadEngine.get(getContext());
+    }
+
+    private boolean askedNoti = false;
+
+    private boolean needStorage() {
+        if (Build.VERSION.SDK_INT < 29
+                && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            if (getActivity() != null) {
+                ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4711);
+            }
+            return true;
+        }
+        if (Build.VERSION.SDK_INT >= 33 && !askedNoti && getActivity() != null
+                && ContextCompat.checkSelfPermission(getContext(), "android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            askedNoti = true;
+            ActivityCompat.requestPermissions(getActivity(), new String[]{"android.permission.POST_NOTIFICATIONS"}, 4712);
+        }
+        return false;
+    }
+
+    @PluginMethod
+    public void dmAdd(PluginCall call) {
+        if (needStorage()) {
+            call.reject("storage");
+            return;
+        }
+        String url = call.getString("url", "");
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
+            call.reject("Ungueltige Adresse");
+            return;
+        }
+        JSObject o = new JSObject();
+        o.put("id", eng().add(call.getData()));
+        call.resolve(o);
+    }
+
+    @PluginMethod
+    public void dmList(PluginCall call) {
+        try {
+            JSObject o = new JSObject();
+            o.put("jobs", new JSArray(eng().list().toString()));
+            call.resolve(o);
+        } catch (Exception e) {
+            call.reject("Liste nicht lesbar");
+        }
+    }
+
+    @PluginMethod
+    public void dmPause(PluginCall call) {
+        eng().pause(call.getString("id", ""));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmResume(PluginCall call) {
+        if (needStorage()) {
+            call.reject("storage");
+            return;
+        }
+        eng().resume(call.getString("id", ""));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmCancel(PluginCall call) {
+        eng().cancel(call.getString("id", ""));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmRemove(PluginCall call) {
+        eng().remove(call.getString("id", ""), Boolean.TRUE.equals(call.getBoolean("deleteFile", false)));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmPauseAll(PluginCall call) {
+        eng().pauseAll();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmResumeAll(PluginCall call) {
+        eng().resumeAll();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void dmConfig(PluginCall call) {
+        DownloadEngine e = eng();
+        e.config(call.getInt("parts", e.defParts), call.getInt("maxActive", e.maxActive),
+                Boolean.TRUE.equals(call.getBoolean("wifiOnly", e.wifiOnly)), !Boolean.FALSE.equals(call.getBoolean("autoResume", e.autoResume)));
+        call.resolve();
+    }
+
+    /** Adresse pruefen: Groesse, Typ, Dateiname, Laden in Teilen moeglich? */
+    @PluginMethod
+    public void probe(final PluginCall call) {
+        final String url = call.getString("url", "");
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
+            call.reject("Ungueltige Adresse");
+            return;
+        }
+        final DownloadEngine.Job pj = new DownloadEngine.Job();
+        JSObject h = call.getObject("headers", null);
+        if (h != null) {
+            pj.headers = h;
+        }
+        pj.cookies = Boolean.TRUE.equals(call.getBoolean("cookies", false));
+        new Thread(() -> {
+            try {
+                call.resolve(new JSObject(eng().probe(pj, url).toString()));
+            } catch (Exception e) {
+                call.reject("Keine Verbindung: " + e.getMessage());
+            }
+        }).start();
     }
 
     @Override
@@ -615,6 +761,139 @@ public class LoaderPlugin extends Plugin {
 
     private WebView bv = null;
     private String bvHost = "";
+    private volatile String bvPage = "";
+    private volatile String bvTitle = "";
+    private final java.util.LinkedHashMap<String, String> bvMedia = new java.util.LinkedHashMap<>();
+    private TextView bvFab = null;
+
+    // Medien-Erkennung (wie bei 1DM): Video-/Ton-Adressen, die eine Seite laedt
+    private static final Pattern MEDIA_EXT = Pattern.compile("(?i)\\.(mp4|m4v|webm|mkv|mov|flv|3gp|avi|wmv|m3u8|mp3|m4a|aac|ogg|oga|opus|wav|flac)$");
+    private static final Pattern SEGMENT = Pattern.compile("(?i)(seg|segment|chunk|frag|fragment|part)[-_]?\\d+|/\\d+\\.(mp4|m4s)$|/init[^/]*$|\\.m4s$");
+
+    public class SniffBridge {
+        @JavascriptInterface
+        public void found(String u, String title) {
+            if (title != null && !title.isEmpty()) {
+                bvTitle = title;
+            }
+            sniff(u, "seite");
+        }
+    }
+
+    private void sniff(String u, String how) {
+        try {
+            if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) {
+                return;
+            }
+            Uri x = Uri.parse(u);
+            String path = x.getPath() == null ? "" : x.getPath();
+            String host = x.getHost() == null ? "" : x.getHost().toLowerCase();
+            if (host.contains("googlevideo.com") || host.contains("doubleclick") || isAd(host, bvHost)) {
+                return;
+            }
+            boolean hls = path.toLowerCase().endsWith(".m3u8");
+            if (!MEDIA_EXT.matcher(path).find()) {
+                return;
+            }
+            if (!hls && SEGMENT.matcher(path).find()) {
+                return;
+            }
+            boolean added;
+            synchronized (bvMedia) {
+                if (bvMedia.containsKey(u) || bvMedia.size() >= 40) {
+                    return;
+                }
+                bvMedia.put(u, how);
+                added = true;
+            }
+            if (added) {
+                updateFab();
+            }
+        } catch (Exception ignored) {
+            // egal
+        }
+    }
+
+    private void updateFab() {
+        final TextView f = bvFab;
+        if (f == null) {
+            return;
+        }
+        final int n;
+        synchronized (bvMedia) {
+            n = bvMedia.size();
+        }
+        f.post(() -> {
+            f.setText("\uD83C\uDFAC " + n);
+            f.setVisibility(n > 0 ? android.view.View.VISIBLE : android.view.View.GONE);
+        });
+    }
+
+    private static String shortName(String u) {
+        try {
+            String p = Uri.parse(u).getLastPathSegment();
+            if (p == null || p.isEmpty()) {
+                return "Datei";
+            }
+            return p.length() > 40 ? p.substring(0, 37) + "\u2026" : p;
+        } catch (Exception e) {
+            return "Datei";
+        }
+    }
+
+    /** Download aus dem Browser an den Download-Manager geben. */
+    private String browserGrab(String u, String name, String ext, String mime, String kind, String ua) {
+        try {
+            JSONObject spec = new JSONObject();
+            boolean hls = Uri.parse(u).getPath() != null && Uri.parse(u).getPath().toLowerCase().endsWith(".m3u8");
+            spec.put("url", u);
+            spec.put("type", hls ? "hls" : "file");
+            spec.put("name", name == null ? "" : name);
+            spec.put("ext", hls ? "mp4" : (ext == null ? "" : ext));
+            if (mime != null && !mime.isEmpty() && !mime.equals("application/octet-stream")) {
+                spec.put("mime", mime);
+            }
+            spec.put("kind", hls ? "video" : (kind == null ? "auto" : kind));
+            JSONObject h = new JSONObject();
+            h.put("User-Agent", ua == null || ua.isEmpty() ? UA : ua);
+            if (!bvPage.isEmpty()) {
+                h.put("Referer", bvPage);
+            }
+            spec.put("headers", h);
+            spec.put("cookies", true);
+            JSONObject meta = new JSONObject();
+            meta.put("src", "browser");
+            meta.put("page", bvPage);
+            meta.put("title", bvTitle);
+            spec.put("meta", meta.toString());
+            if (needStorage()) {
+                return null;
+            }
+            eng().add(spec);
+            return name;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private void toastOn(Activity act, String msg) {
+        act.runOnUiThread(() -> android.widget.Toast.makeText(act, msg, android.widget.Toast.LENGTH_SHORT).show());
+    }
+
+    private void grabFromPage(Activity act, String u, String kind) {
+        String title = bvTitle == null ? "" : bvTitle.replaceAll("\\s+", " ").trim();
+        String fn = shortName(u);
+        String base = fn;
+        String ext = "";
+        int dot = fn.lastIndexOf('.');
+        if (dot > 0) {
+            base = fn.substring(0, dot);
+            ext = fn.substring(dot + 1).toLowerCase();
+        }
+        String name = !title.isEmpty() && !"file".equals(kind) ? title : base;
+        String r = browserGrab(u, name, ext, "", kind, UA);
+        toastOn(act, r == null ? "Download konnte nicht starten" : "\u2B07 Wird geladen \u2013 siehe Downloads");
+    }
 
     // ---- Werbeblocker: blockt Anfragen an bekannte Werbe- und Tracker-Adressen ----
     private static final String[] AD_BUILTIN = {
@@ -751,6 +1030,7 @@ public class LoaderPlugin extends Plugin {
                     st.setJavaScriptCanOpenWindowsAutomatically(false);
                     st.setMediaPlaybackRequiresUserGesture(true);
                     CookieManager.getInstance().setAcceptThirdPartyCookies(bv, true);
+                    bv.addJavascriptInterface(new SniffBridge(), "FoxSniff");
                 }
                 if (bv.getParent() != null) {
                     ((ViewGroup) bv.getParent()).removeView(bv);
@@ -804,9 +1084,122 @@ public class LoaderPlugin extends Plugin {
                 load.setPadding(dp(act, 14), 0, dp(act, 14), 0);
                 bar.addView(load, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(act, 42)));
                 root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                root.addView(bv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+                android.widget.FrameLayout frame = new android.widget.FrameLayout(act);
+                frame.addView(bv, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                final TextView fab = new TextView(act);
+                android.graphics.drawable.GradientDrawable fbg = new android.graphics.drawable.GradientDrawable();
+                fbg.setColor(Color.rgb(232, 100, 12));
+                fbg.setCornerRadius(dp(act, 28));
+                fab.setBackground(fbg);
+                fab.setTextColor(Color.WHITE);
+                fab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+                fab.setPadding(dp(act, 18), dp(act, 12), dp(act, 18), dp(act, 12));
+                fab.setElevation(dp(act, 6));
+                fab.setVisibility(android.view.View.GONE);
+                android.widget.FrameLayout.LayoutParams flp = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                flp.gravity = Gravity.BOTTOM | Gravity.END;
+                flp.setMargins(0, 0, dp(act, 16), dp(act, 24));
+                frame.addView(fab, flp);
+                root.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+                bvFab = fab;
+                updateFab();
+                final String[] outUrl = {null};
+
+                fab.setOnClickListener(v -> {
+                    final List<String> keys;
+                    synchronized (bvMedia) {
+                        keys = new ArrayList<>(bvMedia.keySet());
+                    }
+                    if (keys.isEmpty()) {
+                        return;
+                    }
+                    String[] labels = new String[keys.size()];
+                    for (int i = 0; i < keys.size(); i++) {
+                        String u = keys.get(i);
+                        String lp = u.toLowerCase();
+                        boolean hlsU = lp.contains(".m3u8");
+                        boolean aud = lp.matches(".*\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)(\\?.*)?$");
+                        String host = Uri.parse(u).getHost();
+                        labels[i] = (hlsU ? "\uD83D\uDCFA Stream (HLS)" : aud ? "\uD83C\uDFB5 " + shortName(u) : "\uD83C\uDFAC " + shortName(u)) + "  \u00B7  " + (host == null ? "" : host);
+                    }
+                    new android.app.AlertDialog.Builder(act)
+                            .setTitle("Gefundene Medien (" + keys.size() + ") \u2013 antippen zum Laden")
+                            .setItems(labels, (dlg, which) -> grabFromPage(act, keys.get(which), "auto"))
+                            .setNegativeButton("Schlie\u00DFen", null)
+                            .show();
+                });
+
+                // Dateien, die die Seite zum Herunterladen anbietet (ZIP, APK, PDF ...)
+                bv.setDownloadListener((u, ua, cd, mime, len) -> {
+                    if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) {
+                        toastOn(act, "Diese Datei erzeugt die Seite selbst, die kann ich nicht laden.");
+                        return;
+                    }
+                    String fn = URLUtil.guessFileName(u, cd, mime);
+                    String base = fn;
+                    String ext = "";
+                    int dot = fn.lastIndexOf('.');
+                    if (dot > 0) {
+                        base = fn.substring(0, dot);
+                        ext = fn.substring(dot + 1).toLowerCase();
+                    }
+                    String r = browserGrab(u, base, ext, mime, "auto", ua);
+                    toastOn(act, r == null ? "Download konnte nicht starten" : "\u2B07 " + fn + " wird geladen \u2013 siehe Downloads");
+                });
+
+                // Lange druecken auf Link oder Bild
+                bv.setOnLongClickListener(v -> {
+                    WebView.HitTestResult hr = bv.getHitTestResult();
+                    if (hr == null) {
+                        return false;
+                    }
+                    final String ex = hr.getExtra();
+                    int ty = hr.getType();
+                    if (ex == null || !(ex.startsWith("https://") || ex.startsWith("http://"))) {
+                        return false;
+                    }
+                    boolean img = ty == WebView.HitTestResult.IMAGE_TYPE || ty == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE;
+                    boolean link = ty == WebView.HitTestResult.SRC_ANCHOR_TYPE;
+                    if (!img && !link) {
+                        return false;
+                    }
+                    String[] items = img
+                            ? new String[]{"Bild speichern", "Bild in Fox Loader \u00F6ffnen", "Bildadresse kopieren"}
+                            : new String[]{"In Fox Loader \u00F6ffnen (Video suchen)", "Als Datei laden", "Link kopieren"};
+                    new android.app.AlertDialog.Builder(act)
+                            .setTitle(shortName(ex))
+                            .setItems(items, (dlg, which) -> {
+                                if (which == 0 && img) {
+                                    grabFromPage(act, ex, "image");
+                                } else if (which == 0 || (which == 1 && img)) {
+                                    outUrl[0] = ex;
+                                    action[0] = "load";
+                                    ((Dialog) bv.getTag()).dismiss();
+                                } else if (which == 1) {
+                                    grabFromPage(act, ex, "auto");
+                                } else {
+                                    ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
+                                    if (cm != null) {
+                                        cm.setPrimaryClip(ClipData.newPlainText("Link", ex));
+                                        toastOn(act, "Kopiert");
+                                    }
+                                }
+                            })
+                            .show();
+                    return true;
+                });
 
                 bv.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public void onPageStarted(WebView view, String u, android.graphics.Bitmap icon) {
+                        bvPage = u;
+                        bvTitle = "";
+                        synchronized (bvMedia) {
+                            bvMedia.clear();
+                        }
+                        updateFab();
+                    }
+
                     @Override
                     public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest req) {
                         if (adblock && !req.isForMainFrame() && isAd(req.getUrl().getHost(), bvHost)) {
@@ -814,11 +1207,19 @@ public class LoaderPlugin extends Plugin {
                             shield.post(() -> shield.setText("\uD83D\uDEE1 " + adCount));
                             return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
                         }
+                        if (!req.isForMainFrame()) {
+                            sniff(req.getUrl().toString(), "netz");
+                        }
                         return null;
                     }
 
                     @Override
                     public void onPageFinished(WebView view, String u) {
+                        bvPage = u;
+                        view.evaluateJavascript("(function(){if(window.__foxSniff)return;window.__foxSniff=1;var seen={};"
+                                + "function chk(){try{var els=document.querySelectorAll('video,audio,source');for(var i=0;i<els.length;i++){var e=els[i];"
+                                + "var u=e.currentSrc||e.src||'';if(u&&u.indexOf('blob:')!==0&&u.indexOf('data:')!==0&&!seen[u]){seen[u]=1;FoxSniff.found(u,document.title||'');}}"
+                                + "if(document.title)FoxSniff.found('',document.title);}catch(x){}}chk();setInterval(chk,2500);})();", null);
                         if (adblock) {
                             // uebliche Werbeflaechen ausblenden
                             view.evaluateJavascript("(function(){if(document.getElementById('foxab'))return;var s=document.createElement('style');s.id='foxab';"
@@ -831,6 +1232,10 @@ public class LoaderPlugin extends Plugin {
                     @Override
                     public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest req) {
                         String s = req.getUrl().toString();
+                        if (s.startsWith("magnet:")) {
+                            onMagnet(act, s);
+                            return true;
+                        }
                         // keine fremden Apps oder Werbe-Weiterleitungen starten
                         return !(s.startsWith("https://") || s.startsWith("http://"));
                     }
@@ -838,10 +1243,12 @@ public class LoaderPlugin extends Plugin {
                     @Override
                     public void doUpdateVisitedHistory(WebView view, String u, boolean reload) {
                         t.setText(u);
+                        bvPage = u;
                     }
                 });
 
                 final Dialog d = new Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+                bv.setTag(d);
                 close.setOnClickListener(v -> d.dismiss());
                 back.setOnClickListener(v -> {
                     if (bv.canGoBack()) {
@@ -864,7 +1271,8 @@ public class LoaderPlugin extends Plugin {
                     return code == android.view.KeyEvent.KEYCODE_BACK;
                 });
                 d.setOnDismissListener(di -> {
-                    String cu = bv.getUrl();
+                    bvFab = null;
+                    String cu = outUrl[0] != null ? outUrl[0] : bv.getUrl();
                     try {
                         bv.onPause();
                         bv.evaluateJavascript("document.querySelectorAll('video,audio').forEach(function(m){try{m.pause()}catch(e){}})", null);
@@ -886,6 +1294,14 @@ public class LoaderPlugin extends Plugin {
                 call.reject(String.valueOf(e.getMessage()));
             }
         });
+    }
+
+    /** Magnet-Link (Torrent) aus dem Browser. */
+    private void onMagnet(Activity act, String magnet) {
+        JSObject o = new JSObject();
+        o.put("text", magnet);
+        notifyListeners("magnet", o, true);
+        toastOn(act, "Torrent erkannt \u2013 siehe Downloads");
     }
 
     // ---------------- Anmeldung (Instagram, Facebook) ----------------
@@ -1275,7 +1691,13 @@ public class LoaderPlugin extends Plugin {
 
     @PluginMethod
     public void cancel(PluginCall call) {
-        cancelled.add(call.getString("id", ""));
+        String id = call.getString("id", "");
+        cancelled.add(id);
+        try {
+            eng().cancelByTag(id);
+        } catch (Throwable ignored) {
+            // egal
+        }
         call.resolve();
     }
 
@@ -1793,7 +2215,7 @@ public class LoaderPlugin extends Plugin {
 
     // Alle Spuren (Bild + Ton) einer Datei in eine normale MP4 umpacken (ohne Neukodieren)
     @SuppressLint("WrongConstant")
-    private static void remuxAll(File in, File out) throws Exception {
+    static void remuxAll(File in, File out) throws Exception {
         MediaExtractor ex = new MediaExtractor();
         MediaMuxer mm = null;
         try {
@@ -1835,7 +2257,7 @@ public class LoaderPlugin extends Plugin {
     }
 
     // Video-Spur aus der einen Datei und Ton-Spur aus der anderen in eine MP4 packen (ohne Neukodieren)
-    private static void mux(File video, File audio, File out) throws Exception {
+    static void mux(File video, File audio, File out) throws Exception {
         MediaExtractor ev = new MediaExtractor();
         MediaExtractor ea = new MediaExtractor();
         MediaMuxer mm = null;

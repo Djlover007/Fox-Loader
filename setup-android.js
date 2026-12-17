@@ -23,7 +23,7 @@ const pkg = (fs.readFileSync(generated, 'utf8').match(/^\s*package\s+([\w.]+)\s*
 if (!pkg) fail('Paketname nicht lesbar');
 console.log('Android-Paket: ' + pkg);
 
-for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java']) {
+for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java', 'DownloadEngine.java', 'DownloadService.java']) {
   const src = fs.readFileSync(f, 'utf8').replace(/^\s*package\s+[\w.]+\s*;/m, 'package ' + pkg + ';');
   fs.writeFileSync(path.join(dir, f), src);
   console.log('kopiert: ' + f);
@@ -35,7 +35,13 @@ let xml = fs.readFileSync(manifest, 'utf8');
 const perms = [
   '<uses-permission android:name="android.permission.INTERNET" />',
   '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',
-  '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />'
+  '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />',
+  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',
+  '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />',
+  '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+  '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
+  '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />',
+  '<uses-permission android:name="android.permission.WAKE_LOCK" />'
 ];
 const missing = perms.filter(p => !xml.includes(p.match(/android:name="([^"]+)"/)[1]));
 if (missing.length) xml = xml.replace('</manifest>', missing.map(p => '    ' + p + '\n').join('') + '</manifest>');
@@ -81,6 +87,13 @@ if (!xml.includes('foxupdate')) {
   console.log('Dateifreigabe eingetragen');
 }
 if (!xml.includes('requestLegacyExternalStorage')) xml = xml.replace('<application', '<application\n        android:requestLegacyExternalStorage="true"');
+// Download-Manager: Hintergrund-Dienst (Benachrichtigung) und normale http-Downloads erlauben
+if (!xml.includes('DownloadService')) {
+  xml = xml.replace('</application>',
+    '    <service android:name="' + pkg + '.DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />\n    </application>');
+  console.log('Download-Dienst eingetragen');
+}
+if (!xml.includes('usesCleartextTraffic')) xml = xml.replace('<application', '<application\n        android:usesCleartextTraffic="true"');
 fs.writeFileSync(manifest, xml);
 
 const res = path.join('android', 'app', 'src', 'main', 'res');

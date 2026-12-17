@@ -30,3 +30,11 @@ Die Daten kommen direkt von den Seiten; als Ersatz FxTwitter, vxTwitter und TikW
 Die APK baut GitHub Actions bei jedem Push auf `main` und hängt sie an ein Release. Updates kommen danach direkt über die App.
 
 Nur für den privaten Gebrauch: Videos anderer nicht als eigene wieder hochladen.
+
+## Download-Manager (wie 1DM)
+- **Jede Datei laden**: ZIP, APK, PDF, ISO, MKV … über „+ Datei laden“, Teilen oder den Browser
+- **Turbo**: eine Datei in bis zu 16 Teilen gleichzeitig (wenn der Server mitmacht)
+- **Pause / Fortsetzen**, auch nach Neustart oder Verbindungsabbruch
+- **Warteschlange** (1–5 gleichzeitig), **Nur WLAN**, Fortschritt mit Tempo und Restzeit
+- **Hintergrund**: läuft mit Benachrichtigung weiter, „Alle pausieren“, Meldung wenn fertig
+- **Browser**: Datei-Downloads der Seite werden übernommen, 🎬-Knopf zeigt erkannte Videos/Streams, lange drücken auf Links/Bilder

@@ -199,6 +199,24 @@ img.gone{visibility:hidden}
 .ib.star.on svg{fill:#e8a10c}
 #pfq{margin-bottom:2px}
 .plats button{font:inherit;font-size:12px;font-weight:700;color:var(--fg);background:var(--surface2);border:0;border-radius:999px;padding:6px 11px;cursor:pointer}
+.dmlist{display:flex;flex-direction:column;gap:8px}
+.dmrow{display:flex;gap:10px;align-items:center;background:var(--surface);border-radius:16px;padding:10px 10px 10px 12px}
+.dmrow .dmic{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;flex:none;color:var(--accent)}
+.dmrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.dmrow .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.dmrow .tx small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.dmrow .acts{display:flex;gap:2px;flex:none}
+.dmrow.st-error .tx small{color:var(--bad);white-space:normal}
+.dmrow.st-pause .prog i{opacity:.45}
+.prog i.ind{animation:foxind 1.2s ease-in-out infinite}
+@keyframes foxind{0%{margin-left:0}50%{margin-left:65%}100%{margin-left:0}}
+.pill{position:relative}
+.bdg{position:absolute;top:-4px;right:-8px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;line-height:18px}
+.fileb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px 8px;text-align:center}
+.fileb svg.i{width:44px;height:44px;color:var(--accent)}
+.fileb b{overflow-wrap:anywhere}
+.fileb small{color:var(--muted)}
+.dmres{display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -211,6 +229,10 @@ img.gone{visibility:hidden}
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.8 2.8 2.6 3 5.2"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
     <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
@@ -239,7 +261,7 @@ img.gone{visibility:hidden}
 <nav class="bnav" id="bnav" aria-label="Navigation">
   <button data-tab="load" aria-current="page"><span class="pill"><svg class="i"><use href="#i-down"/></svg></span>Laden</button>
   <button data-tab="prof"><span class="pill"><svg class="i"><use href="#i-users"/></svg></span>Profile</button>
-  <button data-tab="list"><span class="pill"><svg class="i"><use href="#i-list"/></svg></span>Downloads</button>
+  <button data-tab="list"><span class="pill"><svg class="i"><use href="#i-list"/></svg><span class="bdg" id="dmbdg" style="display:none">0</span></span>Downloads</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -255,7 +277,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>';}
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var set=Object.assign({q:'best',autoClip:true,shareDl:true,autoUpd:true,adblock:true},load('fl-set',{}));
+var set=Object.assign({q:'best',autoClip:true,shareDl:true,autoUpd:true,adblock:true,parts:8,maxActive:3,wifiOnly:false,autoResume:true},load('fl-set',{}));
 var hist=load('fl-hist',[]);
 var tab='load', cur=null, busy=false, lastErr='', needLogin='', lastClip=load('fl-clip',''), logins={instagram:false,facebook:false,x:false,telegram:!!(load('fl-tg',{}).session)};
 function saveSet(){save('fl-set',set);}
@@ -273,7 +295,7 @@ async function fetchT(url,opt,ms){
 }
 function errText(e){return String((e&&e.message)||e||'Unbekannter Fehler');}
 function tm(s){s=Math.max(0,Math.round(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
-function mb(b){if(!b)return '';return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';}
+function mb(b){if(!b)return '';return b<1048576?Math.max(1,Math.round(b/1024))+' KB':b<1073741824?(b/1048576).toFixed(1).replace('.',',')+' MB':(b/1073741824).toFixed(2).replace('.',',')+' GB';}
 function dateDE(t){var d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
 function unesc(s){try{return JSON.parse('"'+s+'"');}catch(e){return String(s).replace(/\\\//g,'/').replace(/\\u0025/g,'%').replace(/\\u0026/g,'&');}}
 function htmlDec(s){return String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#039;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');}
@@ -292,9 +314,10 @@ if(L){try{L.addListener('progress',window.__foxProg=function(e){
   if(a)a.textContent=(e.pct>=0?e.pct+' % · ':'')+mb(e.got);
   if(b)b.style.width=(e.pct>=0?e.pct:30)+'%';
   if(c)c.textContent=phaseText(e.phase);
-  var tp=document.getElementById('tp-'+k);if(tp)tp.textContent=(e.pct>=0?e.pct+'%':mb(e.got));
+  var tp=document.getElementById('tp-'+k);if(tp)tp.textContent=e.phase==='pause'?'II':(e.pct>=0?e.pct+'%':mb(e.got));
+  var cp=document.getElementById('cp-'+k);if(cp)cp.textContent=e.phase==='pause'?'Weiter':'Pause';
 });}catch(x){}}
-function phaseText(p){return p==='hls'?'Stream-Stücke werden geladen …':p==='retry'?'YouTube hat abgelehnt, versuche anderen Weg …':p==='mp3'?'Wird in MP3 umgewandelt …':p==='audio'?'Ton wird geladen …':p==='mux'?'Bild und Ton werden zusammengefügt …':'Wird geladen …';}
+function phaseText(p){return p==='pause'?'Pausiert':p==='wait'?'Wartet in der Warteschlange …':p==='hlsmux'?'Stream wird zu MP4 zusammengesetzt …':p==='hls'?'Stream-Stücke werden geladen …':p==='retry'?'YouTube hat abgelehnt, versuche anderen Weg …':p==='mp3'?'Wird in MP3 umgewandelt …':p==='audio'?'Ton wird geladen …':p==='mux'?'Bild und Ton werden zusammengefügt …':'Wird geladen …';}
 
 async function get(url,opt){return await L.get(Object.assign({url:url},opt||{}));}
 async function getJson(url,opt){
@@ -1213,6 +1236,20 @@ async function getWeb(url){
     var kind=/jpg|png|gif|webp/.test(ext)?'image':/mp3|m4a/.test(ext)?'audio':'video';
     return {kind:kind,thumb:kind==='image'?u:'',variants:[{url:u,label:'Original',ext:ext}]};
   }
+  // Datei statt Webseite? (ZIP, APK, PDF, MKV …) -> als Datei anbieten
+  if(!direct){
+    var pr=null;try{pr=await L.probe({url:url,cookies:true});}catch(e){pr=null;}
+    if(pr&&(pr.status===200||pr.status===206)){
+      var t0=String(pr.type||'').toLowerCase();
+      if(/bittorrent/.test(t0)||/\.torrent$/i.test(pr.filename||'')){addTorrent(pr.url||url);throw new Error('Torrent erkannt, siehe Downloads.');}
+      if(t0&&!/html|xml|json|text\/plain|javascript|css/.test(t0)){
+        var fn=pr.filename||'download',dt=fn.lastIndexOf('.'),fext=dt>0?fn.slice(dt+1).toLowerCase():'';
+        var hostF='';try{hostF=new URL(pr.url||url).hostname.replace(/^www\./,'');}catch(e){}
+        return {id:String(Date.now()),text:fn,name:hostF,handle:'',avatar:'',link:url,
+          media:[{kind:'file',thumb:'',variants:[{url:pr.url||url,label:pr.size>0?mb(pr.size):'Datei',ext:fext,size:pr.size||0,name:dt>0?fn.slice(0,dt):fn,fname:fn,mime:t0}]}]};
+      }
+    }
+  }
   var host='';try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}
   if(direct)return {id:String(Date.now()),text:decodeURIComponent(url.split('/').pop().split('?')[0]),name:host,handle:'',avatar:'',media:[one(url,direct[1])],link:url};
   var r=await get(url,{headers:{'Accept':'text/html,application/xhtml+xml'}});
@@ -1530,13 +1567,22 @@ async function profWorker(pr){
     var name=PLAT[pr.p]+'_'+pr.user.handle.replace(/[^\w.-]+/g,'_')+'_'+it.tid+(it.multi?'_'+(it.idx+1):'');
     try{
       if(it.locked)throw new Error(TGLOCK);
-      var r=v.tg?await tgDownload(v.tg,k,name,it.m.kind,v.ext||(it.m.kind==='video'?'mp4':'jpg')):await L.download({id:k,url:v.url,name:name,kind:it.m.kind,ext:v.ext||(it.m.kind==='video'?'mp4':'jpg')});
+      var r;
+      if(v.tg){
+        r=await tgDownload(v.tg,k,name,it.m.kind,v.ext||(it.m.kind==='video'?'mp4':'jpg'));
+        var th=await smallThumb(tileThumb(pr,it),it.m.headers);
+        hist.unshift({t:Date.now(),p:pr.p,uri:r.uri,mime:r.mime,size:r.size,thumb:th,kind:it.m.kind,q:v.label,name:pr.user.name,handle:pr.user.handle,text:it.text,link:it.link});
+        saveHist();
+      }else{
+        var popt={id:k,url:v.url,name:name,ext:v.ext||(it.m.kind==='video'?'mp4':'jpg')};
+        if(v.headers||it.m.headers)popt.headers=v.headers||it.m.headers;
+        if(v.audio)popt.audio=v.audio;
+        r=await dmRun(dmSpecFromOpt(popt,v,it.m.kind),{p:pr.p,name:pr.user.name,handle:pr.user.handle,text:it.text,link:it.link,q:v.label,thumb:tileThumb(pr,it),th:it.m.headers});
+      }
       pr.dl[k]={state:'done',uri:r.uri,mime:r.mime,size:r.size};
-      var th=await smallThumb(tileThumb(pr,it),it.m.headers);
-      hist.unshift({t:Date.now(),p:pr.p,uri:r.uri,mime:r.mime,size:r.size,thumb:th,kind:it.m.kind,q:v.label,name:pr.user.name,handle:pr.user.handle,text:it.text,link:it.link});
-      saveHist();
     }catch(e){
       var msg=errText(e);
+      if(e&&e.jid)L.dmRemove({id:e.jid,deleteFile:true}).catch(function(){});
       pr.dl[k]=msg==='abgebrochen'?null:{state:'err',msg:msg};
       if(msg==='storage'){pq=[];toast('Erlaube Fox Loader den Speicher und starte nochmal.',6000);}
     }
@@ -1681,7 +1727,7 @@ function pickQ(v){
   for(var i=0;i<v.length;i++){var p=parseInt(v[i].label);if(p&&p<=720)return i;}
   return Math.floor(v.length/2);
 }
-function folderOf(kind){return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':'Movies/Fox Loader';}
+function folderOf(kind){return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':kind==='file'?'Download/Fox Loader':'Movies/Fox Loader';}
 async function dl(i){
   if(!cur||!L)return;
   var tw=cur.tw,m=tw.media[i],k=tw.id+'-'+i,v=m.variants[cur.sel[i]||0];
@@ -1689,7 +1735,7 @@ async function dl(i){
   var kind=v.kind||m.kind;
   cur.dl[k]={state:'run',pct:0};renderLoad();
   var who=(tw.handle||tw.name||'').replace(/^[ur]\//,'').replace(/[^\w.-]+/g,'_').slice(0,30);
-  var name=PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
+  var name=(m.kind==='file'&&v.name)?v.name:PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
   try{
     var opt={id:k,url:v.url,name:name,kind:kind,ext:v.ext||(kind==='video'?'mp4':''),chunked:!!v.chunked};
     if(v.hls)opt.hls=true;
@@ -1698,8 +1744,15 @@ async function dl(i){
     if(v.cookies)opt.cookies=true;
     if(m.locked)throw new Error(TGLOCK);
     var r;
-    try{r=v.tg?await tgDownload(v.tg,k,name,kind,v.ext||'mp4'):v.mp3?await toMp3(k,v,name,h):await L.download(opt);}
+    var viaDm=false;
+    var meta={p:tw.p,name:tw.name,handle:tw.handle,text:tw.text,link:tw.link,q:v.label,thumb:m.thumb,th:m.headers};
+    try{
+      if(v.tg)r=await tgDownload(v.tg,k,name,kind,v.ext||'mp4');
+      else if(v.mp3)r=await toMp3(k,v,name,h);
+      else{viaDm=true;r=await dmRun(dmSpecFromOpt(opt,v,kind),meta);}
+    }
     catch(e1){
+      if(e1&&e1.jid)L.dmRemove({id:e1.jid,deleteFile:true}).catch(function(){});
       // YouTube: Adresse abgelehnt -> nächsten Abfrageweg holen und gleich nochmal
       if(!(/403/.test(errText(e1))&&tw.p==='youtube'&&tw.ytUrl&&tw.ytClient!=null&&tw.ytClient<YTC.length))throw e1;
       if(window.__foxProg)window.__foxProg({id:k,pct:-1,got:0,phase:'retry'});
@@ -1709,15 +1762,20 @@ async function dl(i){
       var nv=nm.variants.filter(function(x){return x.label===v.label;})[0]||nm.variants[Math.min(cur.sel[i]||0,nm.variants.length-1)];
       tw.media[i]=nm;m=nm;v=nv;h=nm.headers;
       opt.url=v.url;if(v.audio)opt.audio=v.audio;else delete opt.audio;opt.headers=h;
-      r=v.mp3?await toMp3(k,v,name,h):await L.download(opt);
+      meta.thumb=m.thumb;meta.th=m.headers;
+      if(v.mp3)r=await toMp3(k,v,name,h);else{viaDm=true;r=await dmRun(dmSpecFromOpt(opt,v,kind),meta);}
     }
-    cur.dl[k]={state:'done',uri:r.uri,mime:r.mime,size:r.size,kind:kind};
-    var th=await smallThumb(m.thumb,m.headers);
-    hist.unshift({t:Date.now(),p:tw.p,uri:r.uri,mime:r.mime,size:r.size,thumb:th,kind:kind,q:v.label,name:tw.name,handle:tw.handle,text:tw.text,link:tw.link});
-    saveHist();
-    toast((kind==='image'?'Bild':kind==='audio'?'Ton':'Video')+' gespeichert: '+folderOf(kind));
+    cur.dl[k]={state:'done',uri:r.uri,mime:r.mime,size:r.size,kind:r.kind||kind};
+    if(!viaDm){
+      var th=await smallThumb(m.thumb,m.headers);
+      hist.unshift({t:Date.now(),p:tw.p,uri:r.uri,mime:r.mime,size:r.size,thumb:th,kind:kind,q:v.label,name:tw.name,handle:tw.handle,text:tw.text,link:tw.link});
+      saveHist();
+    }
+    var kk=r.kind||kind;
+    toast((kk==='image'?'Bild':kk==='audio'?'Ton':kk==='file'?'Datei':'Video')+' gespeichert: '+folderOf(kk));
   }catch(e){
     var msg=errText(e);
+    if(e&&e.jid)L.dmRemove({id:e.jid,deleteFile:true}).catch(function(){});
     if(msg==='storage'){cur.dl[k]=null;toast('Erlaube Fox Loader den Speicher und tippe nochmal auf Laden.',6000);}
     else if(msg==='abgebrochen'){cur.dl[k]=null;}
     else cur.dl[k]={state:'err',msg:(/403/.test(msg)&&tw.p==='youtube')?'YouTube hat den Download abgelehnt (403). Tippe oben nochmal auf „Laden“, dann holt Fox Loader eine frische Adresse.':msg};
@@ -1951,6 +2009,142 @@ async function toMp3(k,v,name,headers){
   }
 }
 
+
+/* ================= Download-Manager (wie 1DM) ================= */
+var dmJobs={},dmWait={},dmFinal={},dmSeen={},dmProbeData=null,dmProbeUrl='';
+function dmKindIcon(k){return k==='image'?'img':k==='audio'?'music':k==='video'?'film':'file';}
+function dmPct(j){if(j.type==='hls'&&j.segs>0)return Math.floor(j.segsDone*100/j.segs);return j.total>0?Math.min(100,Math.floor(j.done*100/j.total)):-1;}
+function dmEta(j){if(!(j.speed>0)||!(j.total>0))return '';var s=(j.total-j.done)/j.speed;return s>0&&s<360000?'noch '+tm(s):'';}
+function dmName(j){return (j.name||'Download')+(j.ext?'.'+j.ext:'');}
+function dmByTag(tag){for(var k in dmJobs){if(dmJobs[k].tag===tag&&dmJobs[k].state!=='done')return dmJobs[k];}return null;}
+function dmStatus(j){
+  var p=dmPct(j);
+  var parts=j.type==='hls'?'':(j.partsN>1?' · '+(j.state==='run'&&j.active?j.active+' von '+j.partsN+' Teilen':j.partsN+' Teile'):'');
+  if(j.state==='run'){
+    if(j.type==='hls')return 'Stream · '+j.segsDone+' von '+j.segs+' Stücken · '+mb(j.done)+(j.speed>0?' · '+mb(j.speed)+'/s':'');
+    if(!j.done&&!j.total)return 'Verbinde …';
+    return (p>=0?p+' % · ':'')+mb(j.done)+(j.total>0?' von '+mb(j.total):'')+(j.speed>0?' · '+mb(j.speed)+'/s':'')+(dmEta(j)?' · '+dmEta(j):'')+parts;
+  }
+  if(j.state==='wait')return j.note||'Wartet in der Warteschlange …';
+  if(j.state==='pause')return 'Pausiert'+(j.done?' · '+mb(j.done)+(j.total>0?' von '+mb(j.total):''):'')+(j.resumable===false&&j.done>0&&j.type==='file'?' · beginnt beim Fortsetzen von vorn':'');
+  if(j.state==='merge')return j.type==='hls'?'Stream wird zu MP4 zusammengesetzt …':'Bild und Ton werden zusammengefügt …';
+  if(j.state==='error')return 'Fehler: '+(j.error||'unbekannt');
+  if(j.state==='done')return 'Fertig · '+mb(j.done);
+  return '';
+}
+function dmRow(j){
+  var p=dmPct(j),run=j.state==='run'||j.state==='merge';
+  var btn=j.state==='run'||j.state==='wait'?'<button class="ib sm" data-act="dmpause" data-k="'+j.id+'" aria-label="Pausieren">'+ic('pause')+'</button>':
+    j.state==='pause'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Fortsetzen">'+ic('play')+'</button>':
+    j.state==='error'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Neu versuchen">'+ic('retry')+'</button>':'';
+  return '<div class="dmrow st-'+j.state+'" id="dm-'+j.id+'"><div class="dmic">'+ic(dmKindIcon(j.kind))+'</div>'+
+    '<div class="tx"><b>'+esc(dmName(j))+'</b><div class="prog"><i style="width:'+(p>=0?p:(run?35:0))+'%"'+(p<0&&run?' class="ind"':'')+'></i></div>'+
+    '<small>'+esc(dmStatus(j))+'</small></div>'+
+    '<div class="acts">'+btn+(j.state==='merge'?'':'<button class="ib sm" data-act="dmcancel" data-k="'+j.id+'" aria-label="Abbrechen">'+ic('x')+'</button>')+'</div></div>';
+}
+function dmActive(){return Object.keys(dmJobs).map(function(k){return dmJobs[k];}).filter(function(j){return j.state!=='done';}).sort(function(a,b){return a.created-b.created;});}
+function dmBadge(){
+  var n=dmActive().filter(function(j){return j.state==='run'||j.state==='wait'||j.state==='merge';}).length;
+  var b=document.getElementById('dmbdg');if(b){b.textContent=n;b.style.display=n?'':'none';}
+}
+function dmSettle(id,ok,val){var w=dmWait[id];if(w){delete dmWait[id];if(ok)w.res(val);else w.rej(val);}else dmFinal[id]={ok:ok,val:val,t:Date.now()};}
+function onDm(j){
+  if(!j||!j.id)return;
+  if(j.state==='removed'){delete dmJobs[j.id];if(!dmSeen[j.id])dmSettle(j.id,false,new Error('abgebrochen'));}
+  else{
+    dmJobs[j.id]=j;
+    if(j.tag&&window.__foxProg){
+      var ph=j.state==='merge'?(j.type==='hls'?'hlsmux':'mux'):j.state==='pause'?'pause':j.state==='wait'?'wait':j.type==='hls'?'hls':'load';
+      window.__foxProg({id:j.tag,pct:dmPct(j),got:j.done,phase:ph});
+    }
+    if(j.state==='done')dmFinish(j);
+    else if(j.state==='error'){var er=new Error(j.error||'Fehler');er.jid=j.id;dmSettle(j.id,false,er);}
+  }
+  dmBadge();
+  if(tab==='list'){
+    var el=document.getElementById('dm-'+j.id);
+    if(j.state==='removed'||j.state==='done'||!el)renderList();
+    else el.outerHTML=dmRow(j);
+  }
+}
+function dmFinish(j){
+  if(dmSeen[j.id])return;dmSeen[j.id]=1;
+  var meta={};try{meta=JSON.parse(j.meta||'{}');}catch(e){}
+  var e={t:Date.now(),jid:j.id,p:meta.p||'web',uri:j.uri,mime:j.mime,size:j.done,thumb:'',kind:j.kind||'file',q:meta.q||'',
+    name:meta.name||dmName(j),handle:meta.handle||'',text:meta.text||(meta.name?dmName(j):''),link:meta.link||meta.page||''};
+  hist.unshift(e);saveHist();
+  if(meta.thumb)smallThumb(meta.thumb,meta.th).then(function(d){if(d){e.thumb=d;saveHist();if(tab==='list')renderList();}});
+  if(!meta.quiet)toast('✓ '+dmName(j)+' gespeichert');
+  dmSettle(j.id,true,{uri:j.uri,mime:j.mime,size:j.done,kind:j.kind});
+  L.dmRemove({id:j.id,deleteFile:false}).catch(function(){});
+}
+// Download über den Manager starten und auf das Ende warten
+async function dmRun(spec,meta){
+  spec=Object.assign({},spec,{meta:JSON.stringify(Object.assign({quiet:true},meta||{}))});
+  var r=await L.dmAdd(spec),id=r.id;
+  return await new Promise(function(res,rej){
+    var f=dmFinal[id];if(f){delete dmFinal[id];return f.ok?res(f.val):rej(f.val);}
+    dmWait[id]={res:res,rej:rej};
+  });
+}
+function dmSpecFromOpt(opt,v,kind){
+  var s={url:opt.url,name:opt.name,ext:opt.ext||'',kind:kind==='file'?'auto':kind,tag:opt.id,cookies:!!opt.cookies};
+  if(opt.headers)s.headers=opt.headers;
+  if(v.mime)s.mime=v.mime;
+  if(v.hls){s.type='hls';s.ext='mp4';s.kind='video';}
+  else if(opt.audio){s.type='mux';s.audio=opt.audio;s.ext='mp4';s.kind='video';}
+  if(v.chunked)s.parts=opt.audio?2:1;   // YouTube: wenige Verbindungen, sonst sperrt es schneller
+  return s;
+}
+function dmCfg(){
+  if(!L)return;
+  L.dmConfig({parts:set.parts||8,maxActive:set.maxActive||3,wifiOnly:!!set.wifiOnly,autoResume:set.autoResume!==false}).catch(function(){});
+}
+async function dmNewSheet(pre){
+  var u=pre||'';
+  if(!u&&L){try{var c=await L.clip(),t=String(c.text||'').trim();if(/^(https?:\/\/|magnet:)/i.test(t))u=t;}catch(e){}}
+  openSheet('<h3>Datei laden</h3><small class="hint">Link zu einer Datei einfügen, zum Beispiel ZIP, APK, PDF, MP4, MP3 oder einen Magnet-Link. Fox Loader lädt sie in mehreren Teilen gleichzeitig.</small>'+
+    '<input type="text" id="dmurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…" value="'+esc(u)+'">'+
+    '<button class="btn pri wide" data-act="dmprobe">Prüfen</button><div id="dmres" class="dmres"></div><button class="btn wide" data-act="close">Abbrechen</button>');
+  if(u)dmProbe();
+}
+async function dmProbe(){
+  var inp=$('#dmurl'),box=$('#dmres');if(!inp||!box)return;
+  var u=(inp.value||'').trim();if(!u)return;
+  if(/^magnet:/i.test(u)){closeSheet();addTorrent(u);return;}
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  dmProbeData=null;dmProbeUrl=u;
+  box.innerHTML='<div class="srow"><span><span class="spin"></span> Prüfe die Adresse …</span></div>';
+  var p;
+  try{p=await L.probe({url:u,cookies:true});}catch(e){box.innerHTML='<div class="err">'+esc(errText(e))+'</div>';return;}
+  if(p.status!==200&&p.status!==206){box.innerHTML='<div class="err">Der Server antwortet mit '+p.status+'.</div>';return;}
+  if(/text\/html|application\/xhtml/.test(p.type||'')){
+    box.innerHTML='<div class="srow"><b>Das ist eine Webseite, keine Datei</b><small>Fox Loader kann darauf nach Videos suchen, oder du öffnest die Seite im Browser und tippst dort die Datei an.</small></div>'+
+      '<button class="btn pri wide" data-act="dmlookup">Video auf der Seite suchen</button><button class="btn wide" data-act="dmbrowse">Im Browser öffnen</button>';
+    return;
+  }
+  if(/bittorrent/.test(p.type||'')||/\.torrent$/i.test(p.filename||'')){closeSheet();addTorrent(p.url||u);return;}
+  dmProbeData={url:p.url||u,p:p};
+  var np=set.parts||8;
+  box.innerHTML='<div class="srow"><b>Name</b><input type="text" id="dmname" autocomplete="off" value="'+esc(p.filename||'download')+'"></div>'+
+    '<div class="srow"><small>'+(p.size>0?mb(p.size):'Größe unbekannt')+' · '+esc(p.type||'unbekannter Typ')+'</small>'+
+    '<small>'+(p.resumable?'✓ Turbo (mehrere Teile) und Fortsetzen möglich':'Der Server erlaubt nur eine Verbindung, Fortsetzen geht hier nicht')+'</small></div>'+
+    (p.resumable?'<div class="srow"><b>Teile gleichzeitig</b><div class="chips" id="dmparts">'+[1,4,8,16].map(function(n){return '<button class="chip" data-act="dmparts" data-k="'+n+'" aria-pressed="'+(n===np)+'">'+n+'</button>';}).join('')+'</div></div>':'')+
+    '<button class="btn pri wide" data-act="dmgo">'+ic('down')+'Laden</button>';
+}
+async function dmGo(){
+  if(!dmProbeData)return;
+  var fn=(($('#dmname')||{}).value||'download').trim()||'download',dot=fn.lastIndexOf('.');
+  var base=dot>0?fn.slice(0,dot):fn,ext=dot>0?fn.slice(dot+1).toLowerCase():'';
+  var sel=document.querySelector('#dmparts .chip[aria-pressed="true"]'),parts=sel?+sel.dataset.k:(set.parts||8);
+  try{
+    await L.dmAdd({url:dmProbeData.url,name:base,ext:ext,kind:'auto',parts:parts,cookies:true,meta:JSON.stringify({src:'manual',name:fn,link:dmProbeData.url})});
+    closeSheet();toast('Download gestartet');go('list');
+  }catch(e){var m=errText(e);toast(m==='storage'?'Erlaube Fox Loader den Speicher und tippe nochmal auf Laden.':m,6000);}
+}
+// Torrents: kommen in der nächsten Etappe (wird dort ersetzt)
+function addTorrent(m){toast('Torrents kommen mit dem nächsten Update.',5000);}
+
 /* ================= Browser in der App ================= */
 async function browseSite(url){
   if(!L)return;
@@ -1999,6 +2193,9 @@ function renderLoad(){
     tw.media.forEach(function(m,i){
       var k=tw.id+'-'+i,d=cur.dl[k],sel=cur.sel[i]||0,v=m.variants[sel];
       var kind=v.kind||m.kind;
+      if(m.kind==='file'){
+        h+='<div class="med"><div class="fileb">'+ic('file')+'<b>'+esc(v.fname||v.name||'Datei')+'</b><small>'+(v.size>0?mb(v.size)+' · ':'')+esc(v.mime||v.ext||'Datei')+'</small></div><div class="bd">';
+      }else
       h+='<div class="med'+(m.kind==='audio'?' aud':'')+'"><div class="pv" data-act="pv" data-i="'+i+'" role="button" aria-label="Vorschau ansehen">'+(m.thumb?'<img data-src="'+esc(m.thumb)+'" data-m="'+i+'" alt="">':'')+
         (m.kind==='video'?'<span class="pl">'+ic('play')+'</span>':m.kind==='audio'?'<span class="pl">'+ic('music')+'</span>':'')+
         '<span class="tag">'+(m.kind==='image'?'Bild':m.kind==='audio'?'Nur Ton':m.gif?'GIF':'Video')+(m.dur?' · '+tm(m.dur):'')+'</span><span class="pvh">'+(m.kind==='image'?'Antippen zum Vergrößern':'Antippen für Vorschau')+'</span></div><div class="bd">';
@@ -2010,14 +2207,14 @@ function renderLoad(){
       if(d&&d.state==='run'){
         h+='<div class="sl"><span style="color:var(--fg)" id="ph-'+k+'">'+phaseText(d.phase)+'</span><span id="pp-'+k+'">'+(d.pct>=0?(d.pct||0)+' %':'')+'</span></div>'+
           '<div class="prog"><i id="pb-'+k+'" style="width:'+(d.pct>0?d.pct:3)+'%"></i></div>'+
-          '<button class="btn sm" data-act="stop" data-k="'+k+'">Abbrechen</button>';
+          '<div class="row"><button class="btn sm" data-act="cardpause" data-k="'+k+'" id="cp-'+k+'">'+(d.phase==='pause'?'Weiter':'Pause')+'</button><button class="btn sm" data-act="stop" data-k="'+k+'">Abbrechen</button></div>';
       }else if(d&&d.state==='done'){
         h+='<div class="ok">'+ic('check')+'Gespeichert'+(d.size?' · '+mb(d.size):'')+'</div>'+
-          '<div class="row"><button class="btn pri" data-act="play" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+ic(d.kind==='image'?'img':'play')+(d.kind==='image'?'Ansehen':'Abspielen')+'</button>'+
+          '<div class="row"><button class="btn pri" data-act="play" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+ic(d.kind==='image'?'img':d.kind==='file'?'file':'play')+(d.kind==='image'?'Ansehen':d.kind==='file'?'Öffnen':'Abspielen')+'</button>'+
           '<button class="btn" data-act="share" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+ic('share')+'Teilen</button></div>';
       }else{
         if(d&&d.state==='err')h+='<div class="err">Fehler beim Laden: '+esc(d.msg)+'</div>';
-        h+='<button class="btn '+(m.kind==='audio'?'':'pri ')+'wide" data-act="dl" data-i="'+i+'">'+ic(m.kind==='audio'?'music':'down')+(kind==='image'?'Bild speichern':kind==='audio'?'Nur Ton speichern':'Video speichern')+'</button>';
+        h+='<button class="btn '+(m.kind==='audio'?'':'pri ')+'wide" data-act="dl" data-i="'+i+'">'+ic(m.kind==='audio'?'music':'down')+(kind==='image'?'Bild speichern':kind==='audio'?'Nur Ton speichern':kind==='file'?'Datei speichern':'Video speichern')+'</button>';
       }
       h+='</div></div>';
     });
@@ -2031,23 +2228,33 @@ function renderLoad(){
 
 function renderList(){
   var h='<div class="view">';
+  var act=dmActive();
+  h+='<div class="row" style="justify-content:space-between;align-items:center"><h2>Downloads</h2><button class="btn sm pri" data-act="dmnew">'+ic('plus')+'Datei laden</button></div>';
+  if(act.length){
+    var anyRun=act.some(function(j){return j.state==='run'||j.state==='wait';}),anyPause=act.some(function(j){return j.state==='pause'||j.state==='error';});
+    h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Aktiv ('+act.length+')</p><div class="row" style="gap:6px">'+
+      (anyRun?'<button class="btn sm" data-act="dmpauseall">'+ic('pause')+'Alle pausieren</button>':'')+
+      (anyPause?'<button class="btn sm" data-act="dmresumeall">'+ic('play')+'Alle weiter</button>':'')+'</div></div>';
+    h+='<div class="dmlist">'+act.map(dmRow).join('')+'</div>';
+  }
   if(!hist.length){
-    h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Deine gespeicherten Videos, Bilder und Töne erscheinen hier.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
+    if(!act.length)h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Hier erscheinen deine Downloads: Videos, Bilder, Töne und jede andere Datei. Laufende Downloads kannst du pausieren und fortsetzen.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
   }else{
-    h+='<div class="row" style="justify-content:space-between"><h2>'+hist.length+(hist.length===1?' Download':' Downloads')+'</h2><button class="btn sm" data-act="clearhist">Liste leeren</button></div>';
+    h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Fertig ('+hist.length+')</p><button class="btn sm" data-act="clearhist">Liste leeren</button></div>';
     hist.forEach(function(x,i){
-      var k=x.kind==='image'?'Bild':x.kind==='audio'?'Ton':'Video';
+      var k=x.kind==='image'?'Bild':x.kind==='audio'?'Ton':x.kind==='file'?'Datei':'Video';
       var th=/^data:/.test(x.thumb||'')||(x.thumb&&/twimg\.com/.test(x.thumb))?x.thumb:'';
-      h+='<div class="hist"><div class="th" style="'+(th?'background-image:url('+esc(th)+')':'')+'">'+(th?'':ic(x.kind==='image'?'img':x.kind==='audio'?'music':'film'))+'</div>'+
+      h+='<div class="hist"><div class="th" style="'+(th?'background-image:url('+esc(th)+')':'')+'">'+(th?'':ic(dmKindIcon(x.kind)))+'</div>'+
         '<div class="tx"><b>'+esc(x.name||PLAT[x.p||'x']||'Beitrag')+'</b>'+
         '<small>'+esc(PLAT[x.p||'x']||'')+' · '+k+(x.q&&!/^(Original|Video|Standard)/.test(x.q)?' · '+esc(x.q):'')+(x.size?' · '+mb(x.size):'')+'<br>'+dateDE(x.t)+'</small>'+
-        '<div class="acts"><button class="ib sm" data-act="play" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Öffnen">'+ic('play')+'</button>'+
+        '<div class="acts"><button class="ib sm" data-act="play" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Öffnen">'+ic(x.kind==='file'?'file':'play')+'</button>'+
         '<button class="ib sm" data-act="share" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Teilen">'+ic('share')+'</button>'+
         (x.link?'<button class="ib sm" data-act="post" data-i="'+i+'" aria-label="Beitrag öffnen">'+ic('link')+'</button>':'')+
         '<button class="ib sm" data-act="del" data-i="'+i+'" aria-label="Löschen">'+ic('trash')+'</button></div></div></div>';
     });
   }
   $('#main').innerHTML=h+'</div>';
+  dmBadge();
 }
 
 /* ================= Einstellungen ================= */
@@ -2070,6 +2277,11 @@ async function settingsSheet(){
     '<div class="srow line"><div><b>Beim Teilen sofort laden</b><br><small>Teilen an Fox Loader speichert direkt</small></div><input type="checkbox" class="sw" id="shareDl"'+(set.shareDl?' checked':'')+' aria-label="Beim Teilen sofort laden"></div>'+
     '<div class="srow line"><div><b>Kopierten Link erkennen</b><br><small>Beim Öffnen schaut Fox Loader in die Zwischenablage</small></div><input type="checkbox" class="sw" id="autoClip"'+(set.autoClip?' checked':'')+' aria-label="Kopierten Link erkennen"></div>'+
     '<div class="srow line"><div><b>Werbeblocker im Browser</b><br><small>Blockt Werbung, Pop-ups und Tracker auf den Seiten in Fox Loader</small></div><input type="checkbox" class="sw" id="adblock"'+(set.adblock!==false?' checked':'')+' aria-label="Werbeblocker"></div>'+
+    '<p class="lbl" style="margin:6px 0 0">Download-Manager</p>'+
+    '<div class="srow"><b>Turbo: Teile pro Datei</b><div class="chips">'+[1,4,8,16].map(function(n){return '<button class="chip" data-act="setparts" data-k="'+n+'" aria-pressed="'+((set.parts||8)===n)+'">'+n+'</button>';}).join('')+'</div><small>Fox Loader lädt eine Datei in mehreren Teilen gleichzeitig. Mehr Teile = schneller, wenn der Server mitmacht.</small></div>'+
+    '<div class="srow"><b>Gleichzeitige Downloads</b><div class="chips">'+[1,2,3,5].map(function(n){return '<button class="chip" data-act="setmax" data-k="'+n+'" aria-pressed="'+((set.maxActive||3)===n)+'">'+n+'</button>';}).join('')+'</div><small>Weitere warten in der Warteschlange.</small></div>'+
+    '<div class="srow line"><div><b>Nur über WLAN laden</b><br><small>Mit mobilen Daten warten Downloads, bis WLAN da ist</small></div><input type="checkbox" class="sw" id="wifiOnly"'+(set.wifiOnly?' checked':'')+' aria-label="Nur über WLAN laden"></div>'+
+    '<div class="srow line"><div><b>Unterbrochene Downloads fortsetzen</b><br><small>Nach Neustart oder Abbruch selbst weitermachen</small></div><input type="checkbox" class="sw" id="autoResume"'+(set.autoResume!==false?' checked':'')+' aria-label="Unterbrochene Downloads fortsetzen"></div>'+
     '<p class="lbl" style="margin:6px 0 0">Konten</p>'+accRow('x','X')+accRow('instagram','Instagram')+accRow('facebook','Facebook')+accRow('telegram','Telegram')+
     '<small class="hint">Nur nötig für Profile und Beiträge, die man ohne Anmeldung nicht sieht. Das Passwort gibst du direkt bei X, Instagram oder Facebook ein, Fox Loader speichert es nicht. Tipp: lieber ein Zweitkonto nehmen.</small>'+
     (isNative()?'<button class="srow" style="border:0;text-align:left" data-act="upd"><b>App-Update</b><small>'+(appVer?'Version '+appVer.code+' · ':'')+'Tippen zum Prüfen'+(upd?' · Neu: '+upd.ver:'')+'</small></button>'+
@@ -2077,7 +2289,7 @@ async function settingsSheet(){
     '<div class="srow"><b>So funktioniert es</b><small>Fox Loader liest die Daten des Beitrags direkt bei der jeweiligen Seite und lädt die Datei auf dein Handy. Bei YouTube und Reddit kommen Bild und Ton getrennt, Fox Loader fügt sie auf dem Handy zusammen. Klappt X oder TikTok nicht direkt, fragt Fox Loader FxTwitter, vxTwitter oder TikWM.</small></div>'+
     '<div class="srow"><b>Nur für dich</b><small>Videos anderer sind für den privaten Gebrauch. Die Rechte bleiben bei den Urhebern, also nicht als eigene wieder hochladen.</small></div>'+
     '<p class="hint" style="text-align:center">Fox Loader · Design by <b style="color:var(--accent)">Mr.Fox</b></p>');
-  ['shareDl','autoClip','autoUpd','adblock'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();});});
+  ['shareDl','autoClip','autoUpd','adblock','wifiOnly','autoResume'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();if(k==='wifiOnly'||k==='autoResume')dmCfg();});});
 }
 
 /* ================= App-Update über GitHub ================= */
@@ -2162,6 +2374,21 @@ document.addEventListener('click',async function(e){
     case 'dellist':closeSheet();hist.splice(i,1);saveHist();renderList();break;
     case 'clearhist':openSheet('<h3>Liste leeren?</h3><div class="srow"><small style="color:var(--fg)">Die Dateien bleiben auf deinem Handy.</small></div><button class="btn pri wide" data-act="clearyes">Ja, Liste leeren</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'clearyes':closeSheet();hist=[];saveHist();renderList();break;
+    case 'dmnew':dmNewSheet();break;
+    case 'dmprobe':dmProbe();break;
+    case 'dmparts':Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
+    case 'dmgo':dmGo();break;
+    case 'dmlookup':{closeSheet();go('load');var lu=$('#url');if(lu)lu.value=dmProbeUrl;lookup(dmProbeUrl);break;}
+    case 'dmbrowse':closeSheet();browseSite(dmProbeUrl);break;
+    case 'dmpause':L.dmPause({id:b.dataset.k}).catch(function(){});break;
+    case 'dmresume':L.dmResume({id:b.dataset.k}).catch(function(err){if(errText(err)==='storage')toast('Erlaube Fox Loader den Speicher.');});break;
+    case 'dmcancel':{var cj=dmJobs[b.dataset.k];openSheet('<h3>Download abbrechen?</h3><div class="srow"><small style="color:var(--fg)">„'+esc(cj?dmName(cj):'Download')+'“ wird gestoppt und die angefangene Datei gelöscht.</small></div><button class="btn pri wide" data-act="dmcancelyes" data-k="'+esc(b.dataset.k)+'">Ja, abbrechen</button><button class="btn wide" data-act="close">Weiterladen</button>');break;}
+    case 'dmcancelyes':closeSheet();L.dmCancel({id:b.dataset.k}).catch(function(){});break;
+    case 'dmpauseall':L.dmPauseAll().catch(function(){});break;
+    case 'dmresumeall':L.dmResumeAll().catch(function(){});break;
+    case 'cardpause':{var tj=dmByTag(b.dataset.k);if(!tj){toast('Dieser Download lässt sich nicht pausieren.');break;}if(tj.state==='pause')L.dmResume({id:tj.id}).catch(function(){});else L.dmPause({id:tj.id}).catch(function(){});break;}
+    case 'setparts':set.parts=+b.dataset.k;saveSet();dmCfg();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
+    case 'setmax':set.maxActive=+b.dataset.k;saveSet();dmCfg();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
     case 'setq':set.q=b.dataset.k;saveSet();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
     case 'tsel':{if(!cur||cur.kind!=='profile')break;var tk=b.dataset.tile,td=cur.dl[tk];
       if(cur.items.some(function(x){return x.key===tk&&x.locked;})){toast(TGLOCK,7000);break;}if(td&&(td.state==='done'||td.state==='run'||td.state==='wait'))break;
@@ -2177,7 +2404,7 @@ document.addEventListener('click',async function(e){
       var st0=vids.indexOf(pit);
       previewList(vids.map(function(x){var dd=pr0.dl[x.key];return {m:x.m,v:x.m.variants[pickQ(x.m.variants)],title:ptitle(x),done:!!(dd&&dd.state!=='err'),onLoad:function(){if(cur===pr0)profQueue([x.key],true);}};}),Math.max(0,st0));
       break;}
-    case 'pv':{if(!cur||!cur.tw)break;var pm=cur.tw.media[i];if(!pm)break;var pi=i,tw0=cur;
+    case 'pv':{if(!cur||!cur.tw)break;var pm=cur.tw.media[i];if(!pm||pm.kind==='file')break;var pi=i,tw0=cur;
       var ttl=(cur.tw.name||PLAT[cur.tw.p]||'')+(cur.tw.text?' · '+cur.tw.text:'');
       if(pm.variants[0].tg){tgPreview(pm,function(){dl(pi);});break;}
       if(pm.kind==='image'){previewMedia(pm,pm.variants[cur.sel[i]||0],ttl,function(){dl(pi);});break;}
@@ -2237,6 +2464,12 @@ async function checkClip(){
   }catch(e){}
 }
 (function(){var t0=load('fl-tab','load');if(t0==='prof'||t0==='list'||t0==='load')tab=t0;Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});})();
+if(L){
+  try{L.addListener('dm',onDm);}catch(x){}
+  try{L.addListener('magnet',function(e){if(e&&e.text)addTorrent(e.text);});}catch(x){}
+  dmCfg();
+  L.dmList().then(function(r){(r.jobs||[]).forEach(onDm);dmBadge();}).catch(function(){});
+}
 render();
 function restoreLast(){
   var l=load('fl-last',null);if(!l)return;
