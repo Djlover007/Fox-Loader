@@ -1422,84 +1422,165 @@ function xProfileName(t){
   }
   return null;
 }
-async function xOps(force){
-  var c=load('fl-xops',null);
-  if(c&&c.ops&&c.ops.UserMedia&&c.ops.Following&&!force&&Date.now()-c.t<12*3600e3)return c.ops;
-  var r=await get('https://x.com/',{cookies:true,headers:{'Accept':'text/html'}});
-  var m=(r.body||'').match(/https:\/\/abs\.twimg\.com\/responsive-web\/client-web(?:-legacy)?\/main\.[\w]+\.js/);
-  if(!m)throw new Error('X-Seite nicht lesbar (Hauptskript fehlt).');
-  var js=(await get(m[0])).body||'';
+// Kennungen der X-Abfragen. X hat im Herbst/Winter 2026 die Webseite umgebaut (x-web), dort stehen sie nicht mehr
+// lesbar im Hauptskript. Deshalb: eingebaute Liste, dann die täglich gepflegte Liste von twitter-openapi, dann die echte Seite mitlesen.
+var XIDS={
+  UserByScreenName:['AMIBMjtxEEATh4z8V9GtRg','xmU6X_CKVnQ5lSrCbAmJsg'],
+  UserMedia:['iTSlWbsmD00dAE7Sk9xvIw','QWOimofaocjeRda7Tm5pNA','o3AFZstutfMe1EMu7T_Rqg','MOLbHrtk8Ovu7DUNOLcXiA'],
+  Following:['eDqlbOS46zda8jDT8dEQ_Q','28TzLNUpOoduwH1w8n3vlw','ath0FIohYC_c3Hj3SsxoCg','7FEKOPNAvxWASt6v9gfCXw']
+};
+var XLIVE='https://raw.githubusercontent.com/fa0311/twitter-openapi/main/src/config/placeholder.json';
+function xFlags(on,off){var f={};on.split(' ').forEach(function(k){f[k]=true;});off.split(' ').forEach(function(k){f[k]=false;});return f;}
+var XFEAT=xFlags('rweb_cashtags_enabled profile_label_improvements_pcf_label_in_post_enabled responsive_web_profile_redirect_enabled creator_subscriptions_tweet_preview_api_enabled responsive_web_graphql_timeline_navigation_enabled communities_web_enable_tweet_community_results_fetch c9s_tweet_anatomy_moderator_badge_enabled responsive_web_grok_analyze_post_followups_enabled rweb_cashtags_composer_attachment_enabled responsive_web_jetfuel_frame rweb_sports_post_context_enabled responsive_web_grok_share_attachment_enabled responsive_web_grok_annotations_enabled articles_preview_enabled responsive_web_edit_tweet_api_enabled graphql_is_translatable_rweb_tweet_is_translatable_enabled view_counts_everywhere_api_enabled longform_notetweets_consumption_enabled responsive_web_twitter_article_tweet_consumption_enabled content_disclosure_indicator_enabled content_disclosure_ai_generated_indicator_enabled responsive_web_grok_show_grok_translated_post responsive_web_grok_analysis_button_from_backend freedom_of_speech_not_reach_fetch_enabled standardized_nudges_misinfo tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled longform_notetweets_rich_text_read_enabled responsive_web_nested_quote_preview_enabled responsive_web_grok_image_annotation_enabled responsive_web_grok_imagine_annotation_enabled responsive_web_grok_community_note_auto_translation_is_enabled x_elections_post_context_enabled','rweb_video_screen_enabled rweb_tipjar_consumption_enabled verified_phone_label_enabled premium_content_api_read_enabled responsive_web_grok_analyze_button_fetch_trends_enabled rweb_conversational_replies_downvote_enabled post_ctas_fetch_enabled longform_notetweets_inline_media_enabled responsive_web_enhance_cards_enabled responsive_web_made_on_x_label_enabled responsive_web_jetfuel_supplementary_frame_enabled');
+var XFEATU=xFlags('hidden_profile_subscriptions_enabled profile_label_improvements_pcf_label_in_post_enabled responsive_web_profile_redirect_enabled subscriptions_verification_info_is_identity_verified_enabled subscriptions_verification_info_verified_since_enabled highlights_tweets_tab_ui_enabled responsive_web_twitter_article_notes_tab_enabled creator_subscriptions_tweet_preview_api_enabled responsive_web_graphql_timeline_navigation_enabled','rweb_tipjar_consumption_enabled verified_phone_label_enabled subscriptions_feature_can_gift_premium');
+var XTOG={UserByScreenName:{withPayments:false,withAuxiliaryUserLabels:true},UserMedia:{withArticlePlainText:false}};
+// aktuelle Kennungen nachladen, wenn die eingebauten nicht mehr gehen (höchstens einmal pro Stunde)
+async function xLive(){
+  var c=load('fl-xlive',null);
+  if(c&&Date.now()-c.t<3600e3)return c.ops||{};
   var ops={};
-  ['UserByScreenName','UserMedia','Following'].forEach(function(n){
-    var i=js.indexOf('operationName:"'+n+'"');if(i<0)return;
-    var id=(js.slice(Math.max(0,i-80),i).match(/queryId:"([\w-]+)",\s*$/)||[])[1];if(!id)return;
-    var tail=js.slice(i,i+6000);
-    var fs=(tail.match(/featureSwitches:\[([^\]]*)\]/)||[])[1]||'';
-    var ft=(tail.match(/fieldToggles:\[([^\]]*)\]/)||[])[1]||'';
-    function names(x){return (x.match(/"([^"]+)"/g)||[]).map(function(q){return q.slice(1,-1);});}
-    ops[n]={id:id,feat:names(fs),tog:names(ft)};
-  });
-  if(!ops.UserByScreenName||!ops.UserMedia)throw new Error('X hat seine Technik geändert. Ein App-Update hilft.');
-  save('fl-xops',{t:Date.now(),ops:ops});
+  try{
+    var r=await get(XLIVE),j=JSON.parse(r.body);
+    Object.keys(XIDS).forEach(function(n){
+      var o=j[n];if(!o||!/^[\w-]{15,40}$/.test(o.queryId||''))return;
+      var f={};Object.keys(o.features||{}).forEach(function(k){if(/^[a-z0-9_]+$/i.test(k))f[k]=!!o.features[k];});
+      ops[n]={id:o.queryId,feat:f};
+    });
+  }catch(e){return (c&&c.ops)||{};}
+  save('fl-xlive',{t:Date.now(),ops:ops});
   return ops;
 }
-async function xGql(name,vars,retry){
+async function xGql(name,vars){
   if(!logins.x)throw new Error('LOGIN:x');
-  var ops=await xOps(retry===2),o=ops[name];
-  if(!o)throw new Error('X hat seine Technik geändert ('+name+' fehlt). Ein App-Update hilft.');
   var ct0=((await L.cookie({url:'https://x.com',name:'ct0'}))||{}).value||'';
   if(!ct0)throw new Error('LOGIN:x');
-  var f={},tg={};o.feat.forEach(function(k){f[k]=retry!==1;});o.tog.forEach(function(k){tg[k]=false;});
-  var url='https://x.com/i/api/graphql/'+o.id+'/'+name+'?variables='+encodeURIComponent(JSON.stringify(vars))+'&features='+encodeURIComponent(JSON.stringify(f))+(o.tog.length?'&fieldToggles='+encodeURIComponent(JSON.stringify(tg)):'');
-  var r=await get(url,{cookies:true,headers:{'authorization':'Bearer '+decodeURIComponent(XB),'x-csrf-token':ct0,'x-twitter-auth-type':'OAuth2Session','x-twitter-active-user':'yes','x-twitter-client-language':'de','content-type':'application/json','Referer':'https://x.com/'}});
-  if(r.status===401||r.status===403){await refreshLogins();if(!logins.x)throw new Error('LOGIN:x');throw new Error('X lehnt den Abruf ab ('+r.status+'). Melde dich unter Einstellungen › Konten neu bei X an.');}
-  if(r.status===429)throw new Error('X bremst gerade, zu viele Abrufe. Warte ein paar Minuten und tippe dann auf „Mehr laden“.');
-  if((r.status===400||r.status===404||r.status===422)&&!retry)return await xGql(name,vars,2);
-  if(r.status===400&&retry===2)return await xGql(name,vars,1);
-  if(r.status!==200)throw new Error('X antwortet mit '+r.status);
-  var j=JSON.parse(r.body);
-  if(!j.data&&j.errors&&j.errors.length)throw new Error('X: '+j.errors[0].message);
-  return j;
+  var good=load('fl-xgood',{})||{},why=[],tried={},extra={};
+  async function one(id,feat,again){
+    var f=Object.assign({},feat,extra),tg=XTOG[name];
+    var url='https://x.com/i/api/graphql/'+id+'/'+name+'?variables='+encodeURIComponent(JSON.stringify(vars))+'&features='+encodeURIComponent(JSON.stringify(f))+(tg?'&fieldToggles='+encodeURIComponent(JSON.stringify(tg)):'');
+    var r=await get(url,{cookies:true,headers:{'authorization':'Bearer '+decodeURIComponent(XB),'x-csrf-token':ct0,'x-twitter-auth-type':'OAuth2Session','x-twitter-active-user':'yes','x-twitter-client-language':'de','content-type':'application/json','Referer':'https://x.com/'}});
+    if(r.status===401){await refreshLogins();if(!logins.x)throw new Error('LOGIN:x');throw new Error('X lehnt den Abruf ab (401). Melde dich unter Einstellungen › Konten bei X ab und wieder an.');}
+    if(r.status===429){throw new Error('X bremst gerade, zu viele Abrufe. Warte ein paar Minuten und versuch es dann nochmal.');}
+    var j=null;try{j=JSON.parse(r.body);}catch(e){}
+    var msg=(j&&j.errors&&j.errors[0]&&j.errors[0].message)||(j&&j.message)||'';
+    if(r.status===200&&j&&j.data)return j;
+    // X verlangt neue Schalter: genau die ergänzen und nochmal
+    var m=msg.match(/features cannot be null:\s*([\w,\s]+)/i);
+    if(m&&!again){m[1].split(',').forEach(function(k){k=k.trim();if(k)extra[k]=true;});return await one(id,feat,true);}
+    why.push(r.status+(msg?' '+msg.slice(0,60):''));
+    return null;
+  }
+  var base=name==='UserByScreenName'?XFEATU:XFEAT;
+  var ids=uniq((good[name]?[good[name]]:[]).concat(XIDS[name]),function(x){return x;});
+  for(var i=0;i<ids.length;i++){
+    tried[ids[i]]=1;
+    var j=await one(ids[i],base);
+    if(j){if(good[name]!==ids[i]){good[name]=ids[i];save('fl-xgood',good);}return j;}
+  }
+  var lv=(await xLive())[name];
+  if(lv&&!tried[lv.id]){
+    var j2=await one(lv.id,Object.assign({},base,lv.feat));
+    if(j2){good[name]=lv.id;save('fl-xgood',good);return j2;}
+  }
+  throw new Error('XWEG:'+uniq(why,function(x){return x;}).join(' · '));
+}
+function xWhy(e){return errText(e).replace(/^XWEG:/,'');}
+function xStop(e){return !/^XWEG:/.test(errText(e));}   // Anmeldung/Bremse: kein anderer Weg hilft
+/* ---- Ersatzweg: die echte X-Seite unsichtbar öffnen und mitlesen, was sie selbst lädt ---- */
+var xGr=null;
+function grabOff(){if(igPr||xGr){igPr=null;xGr=null;L.grabStop().catch(function(){});}}
+function xGrabText(text){
+  if(!xGr||!text)return;
+  var list=[];
+  try{list=[JSON.parse(text)];}catch(e){String(text).split('\n').forEach(function(z){z=z.trim();if(z[0]==='{'){try{list.push(JSON.parse(z));}catch(x){}}});}
+  list.forEach(function(j){try{xGr.on(j);}catch(e){}});
+}
+async function xGrabOpen(path,on){
+  try{await L.grabStop();}catch(e){}
+  if(igPr)igPr.grab=false;
+  var g={on:on,login:false};xGr=g;
+  await L.grabStart({url:'https://x.com/'+path,match:'"rest_id"'});
+  return g;
+}
+function xSleep(ms){return new Promise(function(ok){setTimeout(ok,ms);});}
+/* ---- Antworten lesen (altes und neues Format von X) ---- */
+function xMedia(m){
+  var vi=m.video_info||m.videoInfo||{},mi=m.media_info||{},th=m.media_url_https||(mi.preview_image||{}).original_img_url||mi.original_img_url||'';
+  var vs=vi.variants||mi.variants;
+  if(m.type==='photo'||(!m.type&&!vs))return th?xPhoto(th):null;
+  var it={kind:'video',gif:m.type==='animated_gif'||mi.__typename==='ApiGif',thumb:th,dur:(vi.duration_millis||mi.duration_millis||0)/1000,variants:xVariants(vs)};
+  return it.variants.length?it:null;
+}
+function xAddTweet(pr,r){
+  var t=(r&&r.tweet)||r;if(!t||typeof t!=='object')return 0;
+  var lg=t.legacy||{},id=lg.id_str||t.rest_id,added=0;if(!id)return 0;
+  var ms=(lg.extended_entities||{}).media||t.media_entities2||(lg.entities||{}).media||t.media_entities||[];
+  if(!Array.isArray(ms))return 0;
+  ms.forEach(function(m,idx){
+    var key=id+'-'+idx;if(pr.seen[key])return;
+    var it=xMedia(m||{});if(!it)return;
+    pr.seen[key]=1;added++;
+    pr.items.push({key:key,tid:id,idx:idx,multi:ms.length>1,text:lg.full_text||(t.details||{}).full_text||'',date:lg.created_at||'',m:it,link:'https://x.com/'+pr.user.handle+'/status/'+id});
+  });
+  return added;
+}
+// Zeitleiste durchgehen: Beiträge an onTweet, Personen an onUser; liefert den Zeiger für „Mehr laden“
+function xWalk(j,onTweet,onUser){
+  var next=null;
+  (function walk(o){
+    if(!o||typeof o!=='object')return;
+    if(Array.isArray(o)){for(var i=0;i<o.length;i++)walk(o[i]);return;}
+    if(onTweet&&o.tweet_results&&o.tweet_results.result)onTweet(o.tweet_results.result);
+    if(onUser&&o.user_results)onUser(o.user_results);
+    if((o.cursorType==='Bottom'||o.cursor_type==='Bottom')&&o.value)next=o.value;
+    for(var k in o)if(k!=='tweet_results'&&k!=='user_results')walk(o[k]);
+  })(j);
+  return next;
+}
+async function xGrabProfile(pr,err){
+  var before=pr.items.length;
+  if(!pr.xg||xGr!==pr.xg){pr.xg=await xGrabOpen(encodeURIComponent(pr.user.handle)+'/media',function(j){xWalk(j,function(r){xAddTweet(pr,r);});});}
+  else await L.grabScroll();
+  for(var t=0;t<50;t++){
+    await xSleep(500);
+    if(cur!==pr||pr.xg.login)break;
+    if(pr.items.length>before&&t>=4)break;
+    if(t===12||t===26)L.grabScroll().catch(function(){});
+  }
+  if(pr.items.length>before){pr.empty=0;return;}
+  if(pr.xg.login){grabOff();throw new Error('LOGIN:x');}
+  if(before){pr.empty=(pr.empty||0)+1;if(pr.empty>=2)pr.done=true;return;}
+  grabOff();pr.xg=null;
+  throw new Error('X gibt die Beiträge nicht heraus. Schick mir bitte ein Bildschirmfoto davon. ('+(err||'keine Antwort')+' · Seite leer)');
 }
 async function getXProfile(name){
-  var j=await xGql('UserByScreenName',{screen_name:name,withSafetyModeUserFields:true});
+  var j=null,xerr='';
+  try{j=await xGql('UserByScreenName',{screen_name:name,withSafetyModeUserFields:true});}
+  catch(e){if(xStop(e))throw e;xerr=xWhy(e);}
+  if(!j)return {kind:'profile',p:'x',xerr:xerr,dl:{},sel:{},only:'video',items:[],seen:{},cursor:null,done:false,loading:false,user:{id:'',name:name,handle:name,avatar:'',count:0,prot:false}};
   var u=j.data&&j.data.user&&j.data.user.result;
+  if(u&&u.user)u=u.user;
   if(!u||!u.rest_id)throw new Error('Profil @'+name+' nicht gefunden oder gesperrt.');
   var lg=u.legacy||{},core=u.core||{};
   return {kind:'profile',p:'x',dl:{},sel:{},only:'video',items:[],seen:{},cursor:null,done:false,loading:false,
-    user:{id:u.rest_id,name:core.name||lg.name||name,handle:core.screen_name||lg.screen_name||name,avatar:(u.avatar&&u.avatar.image_url)||lg.profile_image_url_https||'',count:lg.media_count||0,prot:!!(lg.protected||(u.privacy&&u.privacy.protected))}};
+    user:{id:u.rest_id,name:core.name||lg.name||name,handle:core.screen_name||lg.screen_name||name,avatar:(u.avatar&&u.avatar.image_url)||lg.profile_image_url_https||'',count:lg.media_count||(u.tweet_counts||{}).media_tweets||0,prot:!!(lg.protected||(u.privacy&&u.privacy.protected))}};
 }
 async function xProfileMore(){
   var pr=cur;if(!pr||pr.kind!=='profile'||pr.loading||pr.done)return;
   pr.loading=true;pr.err='';renderLoad();
   try{
     if(pr.p==='instagram'){await igProfilePage(pr);}else if(pr.p==='telegram'){await tgProfilePage(pr);}else if(pr.p==='tgpriv'){await tgPrivPage(pr);}else{
-    var vars={userId:pr.user.id,count:40,includePromotedContent:false,withClientEventToken:false,withBirdwatchNotes:false,withVoice:true};
-    if(pr.cursor)vars.cursor=pr.cursor;
-    var j=await xGql('UserMedia',vars);
-    var tweets=[],next=null;
-    (function walk(o){
-      if(!o||typeof o!=='object')return;
-      if(Array.isArray(o)){for(var i=0;i<o.length;i++)walk(o[i]);return;}
-      if(o.tweet_results&&o.tweet_results.result)tweets.push(o.tweet_results.result);
-      if(o.cursorType==='Bottom'&&o.value)next=o.value;
-      for(var k in o)if(k!=='tweet_results')walk(o[k]);
-    })(j);
-    var added=0;
-    tweets.forEach(function(r){
-      var t=r.tweet||r,lg=t.legacy||{},ms=((lg.extended_entities||{}).media)||[];
-      ms.forEach(function(m,idx){
-        var key=lg.id_str+'-'+idx;if(!lg.id_str||pr.seen[key])return;
-        var it;
-        if(m.type==='photo')it=xPhoto(m.media_url_https);
-        else{var vi=m.video_info||{};it={kind:'video',gif:m.type==='animated_gif',thumb:m.media_url_https,dur:(vi.duration_millis||0)/1000,variants:xVariants(vi.variants)};}
-        if(!it.variants.length)return;
-        pr.seen[key]=1;added++;
-        pr.items.push({key:key,tid:lg.id_str,idx:idx,multi:ms.length>1,text:lg.full_text||'',date:lg.created_at||'',m:it,link:'https://x.com/'+pr.user.handle+'/status/'+lg.id_str});
-      });
-    });
-    if(!next||next===pr.cursor||!added)pr.done=true;
-    pr.cursor=next;
+    var j=null;
+    if(!pr.xerr){
+      var vars={userId:pr.user.id,count:40,includePromotedContent:false,withClientEventToken:false,withBirdwatchNotes:false,withVoice:true};
+      if(pr.cursor)vars.cursor=pr.cursor;
+      try{j=await xGql('UserMedia',vars);}catch(e){if(xStop(e))throw e;pr.xerr=xWhy(e);}
+    }
+    if(j){
+      var added=0,next=xWalk(j,function(r){added+=xAddTweet(pr,r);});
+      if(!next||next===pr.cursor||!added)pr.done=true;
+      pr.cursor=next;
+    }else await xGrabProfile(pr,pr.xerr);
     }
   }catch(e){
     var msg=errText(e);
@@ -1635,12 +1716,13 @@ function igGrabText(text){
   if(added&&cur===pr&&!pr.loading)renderLoad();
 }
 if(L){try{
-  L.addListener('grab',function(e){igGrabText(e&&e.text);});
-  L.addListener('grabUrl',function(e){if(igPr&&/accounts\/login|challenge/.test(e.url||''))igPr.grabLogin=true;});
+  L.addListener('grab',function(e){if(xGr)xGrabText(e&&e.text);else igGrabText(e&&e.text);});
+  L.addListener('grabUrl',function(e){if(xGr){if(/x\.com\/(login|i\/flow\/login|account\/access)/.test(e.url||''))xGr.login=true;}else if(igPr&&/accounts\/login|challenge/.test(e.url||''))igPr.grabLogin=true;});
 }catch(x){}}
 async function igProfilePage(pr){
   var before=pr.items.length;
   if(!pr.grab){
+    if(xGr){xGr=null;try{await L.grabStop();}catch(e){}}
     pr.grab=true;igPr=pr;pr.grabEnd=false;pr.grabLogin=false;
     await L.grabStart({url:'https://www.instagram.com/'+encodeURIComponent(pr.user.handle)+'/',match:IGM});
   }else{await L.grabScroll();}
@@ -1811,7 +1893,7 @@ async function lookup(text,fromShare){
   text=String(text||'').trim();
   if(!text){toast('Füge zuerst einen Link ein.');return;}
   if(!fromShare||true)save('fl-last',{text:text});
-  busy=true;lastErr='';needLogin='';if(igPr){igPr=null;L.grabStop().catch(function(){});}cur=null;go('load');
+  busy=true;lastErr='';needLogin='';grabOff();cur=null;go('load');
   try{
     var d=detect(text);
     lastWebUrl=d&&d.p==='web'?d.url:'';
@@ -2035,7 +2117,7 @@ function hydrateLazy(){
   Array.prototype.forEach.call(ims,function(im){lazyIO.observe(im);});
 }
 function xUser(r){
-  if(!r)return null;if(r.result)r=r.result;
+  if(!r)return null;if(r.result)r=r.result;if(r.user)r=r.user;
   if(r.__typename&&r.__typename!=='User')return null;
   var lg=r.legacy||{},core=r.core||{},h=core.screen_name||lg.screen_name;
   if(!h)return null;
@@ -2048,17 +2130,36 @@ async function xFollowingList(){
   var all=[],seen={},cursor=null;
   for(var page=0;page<15;page++){
     var vars={userId:me,count:100,includePromotedContent:false};if(cursor)vars.cursor=cursor;
-    var j=await xGql('Following',vars),next=null,added=0;
-    (function walk(o){
-      if(!o||typeof o!=='object')return;
-      if(Array.isArray(o)){for(var i=0;i<o.length;i++)walk(o[i]);return;}
-      if(o.user_results){var u=xUser(o.user_results);if(u&&!seen[u.handle.toLowerCase()]){seen[u.handle.toLowerCase()]=1;all.push(u);added++;}}
-      if(o.cursorType==='Bottom'&&o.value)next=o.value;
-      for(var k in o)if(k!=='user_results')walk(o[k]);
-    })(j);
+    var j,next,added=0;
+    try{j=await xGql('Following',vars);}
+    catch(e){if(all.length)break;if(xStop(e))throw e;return await xFollowingGrab(me,xWhy(e));}
+    next=xWalk(j,null,function(ur){var u=xUser(ur);if(u&&!seen[u.handle.toLowerCase()]){seen[u.handle.toLowerCase()]=1;all.push(u);added++;}});
     if(!next||!added||next===cursor)break;
     cursor=next;
   }
+  return all;
+}
+// Ersatzweg: eigene „Folge ich“-Seite unsichtbar öffnen und beim Scrollen mitlesen
+async function xFollowingGrab(me,err){
+  var r=await get('https://x.com/settings/account',{cookies:true,headers:{'Accept':'text/html'}}),b=(r.body||'').replace(/\\"/g,'"');
+  var h=(b.match(/"viewerScreenName"\s*:\s*"([A-Za-z0-9_]{1,15})"/)||b.match(/"screen_name"\s*:\s*"([A-Za-z0-9_]{1,15})"/)||[])[1];
+  if(!h)throw new Error('X gibt die Liste nicht heraus ('+err+' · eigener Name nicht gefunden). Nutze solange die Favoriten.');
+  var all=[],seen={},quiet=0;
+  var g=await xGrabOpen(h+'/following',function(j){xWalk(j,null,function(ur){
+    var x=(ur&&ur.result)||{};x=x.user||x;
+    var f=(x.relationship_perspectives||{}).following;if(f==null)f=(x.legacy||{}).following;
+    var u=f===false?null:xUser(ur);   // Vorschläge am Rand, denen man nicht folgt, auslassen
+    if(u&&u.id!==me&&!seen[u.handle.toLowerCase()]){seen[u.handle.toLowerCase()]=1;all.push(u);}
+  });});
+  for(var n=0;n<60&&quiet<4;n++){
+    var c=all.length;await xSleep(n?2000:6000);
+    if(xGr!==g||g.login)break;
+    if(all.length===c)quiet++;else quiet=0;
+    L.grabScroll().catch(function(){});
+  }
+  if(xGr===g)grabOff();
+  if(g.login)throw new Error('LOGIN:x');
+  if(!all.length)throw new Error('X gibt die Liste nicht heraus ('+err+' · Seite leer). Nutze solange die Favoriten.');
   return all;
 }
 async function igFollowingList(){
@@ -2602,7 +2703,7 @@ document.addEventListener('click',async function(e){
       var u2=$('#url');if(u2)u2.value=r.text.trim();
       if(detect(r.text))lookup(r.text);else toast('In der Zwischenablage ist kein Link.');
       break;}
-    case 'clear':save('fl-last',null);if(igPr){igPr=null;L.grabStop().catch(function(){});}cur=null;lastErr='';needLogin='';var u3=$('#url');if(u3)u3.value='';renderLoad();break;
+    case 'clear':save('fl-last',null);grabOff();cur=null;lastErr='';needLogin='';var u3=$('#url');if(u3)u3.value='';renderLoad();break;
     case 'q':cur.sel[i]=+b.dataset.j;renderLoad();break;
     case 'dl':dl(i);break;
     case 'all':cur.tw.media.forEach(function(m,j){var d=cur.dl[cur.tw.id+'-'+j];if(m.kind!=='audio'&&(!d||d.state==='err'))dl(j);});break;
@@ -2684,7 +2785,7 @@ document.addEventListener('click',async function(e){
     case 'tgqrcancel':tgQrCancel();break;
     case 'tgqrapp':L.openUrl({url:tgL.qrLink}).catch(function(){toast('Telegram-App nicht gefunden. Scanne den Code mit einem zweiten Gerät.',6000);});break;
     case 'tgphoneway':tgL.qrStop=true;if(tgL.c){tgL.c.disconnect().catch(function(){});tgL.c=null;}tgSheet('phone');break;
-    case 'tgopen':{var dd=tgDialogs[i];if(!dd)break;closeSheet();save('fl-last',{tg:String(dd.entity.id),title:dd.title||dd.name||''});if(igPr){igPr=null;L.grabStop().catch(function(){});}
+    case 'tgopen':{var dd=tgDialogs[i];if(!dd)break;closeSheet();save('fl-last',{tg:String(dd.entity.id),title:dd.title||dd.name||''});grabOff();
       lastErr='';needLogin='';cur=tgProfileFor(dd.entity,dd.title||dd.name);go('load');await xProfileMore();
       for(var tt=0;tt<3;tt++){if(cur&&cur.kind==='profile'&&profVisible(cur).length<9&&!cur.done&&!cur.err)await xProfileMore();}
       break;}
