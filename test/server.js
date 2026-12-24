@@ -29,6 +29,7 @@ function start(port){return new Promise(ok=>{const s=http.createServer(async(q,r
     let pos=a,sent=0;const cutAt=g('cut')&&st.cut<+g('cut')&&b-a>100000?Math.floor((b-a)/2):-1;
     while(pos<=b&&!dead){const n=Math.min(65536,b-pos+1);if(!r.write(gen(pos,n)))await new Promise(z=>{r.once('drain',z);r.once('close',z);});pos+=n;sent+=n;
       if(cutAt>=0&&sent>=cutAt){st.cut++;r.destroy();return;}
+      if(g('stall')&&!st.weiter&&sent>=+g('stall'))await new Promise(z=>{const t=setTimeout(z,25000);r.once('close',()=>{clearTimeout(t);z();});});
       if(slow)await new Promise(z=>setTimeout(z,slow));}
     return r.end();
   }
