@@ -166,7 +166,7 @@ async function open(url, o) {
       } else throw new NetErr(germanNetError(e));
     }
     // Manche Seiten lassen nur echte Browser-Verbindungen durch
-    if (way === 'node' && canChrome && r.stream && (r.status === 403 || r.status === 503) && (method === 'GET' || method === 'HEAD') && !o.noRetry) {
+    if (way === 'node' && canChrome && r.stream && (r.status === 403 || r.status === 503 || (r.status === 429 && /vimeo|tiktok|pinterest/.test(host))) && (method === 'GET' || method === 'HEAD') && !o.noRetry) {
       let r2 = null;
       try { r2 = await once2(method, u, h, body, opt); } catch (e) { r2 = null; }
       if (r2 && r2.status < 400) { r.abort(); r = r2; viaChrome.set(host, Date.now() + 1800e3); }

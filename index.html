@@ -724,6 +724,7 @@ async function getReddit(url){
 
 /* ================= YouTube ================= */
 var YTC=[
+  {name:'VISIONOS',id:101,ver:'1.02',ua:'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15',extra:{deviceMake:'Apple',deviceModel:'RealityDevice17,1',osName:'visionOS',osVersion:'26.5.23O471'}},
   {name:'ANDROID_VR',id:28,ver:'1.65.10',ua:'com.google.android.apps.youtube.vr.oculus/1.65.10 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip',extra:{deviceMake:'Oculus',deviceModel:'Quest 3',androidSdkVersion:32,osName:'Android',osVersion:'12L'}},
   {name:'ANDROID_VR',id:28,ver:'1.43.32',ua:'com.google.android.apps.youtube.vr.oculus/1.43.32 (Linux; U; Android 12; en_US; Quest 3; Build/SQ3A.220605.009.A1; Cronet/107.0.5284.2) gzip',extra:{deviceMake:'Oculus',deviceModel:'Quest 3',androidSdkVersion:32,osName:'Android',osVersion:'12'}},
   {name:'IOS',id:5,ver:'20.10.4',ua:'com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)',extra:{deviceMake:'Apple',deviceModel:'iPhone16,2',osName:'iPhone',osVersion:'18.3.2.22D82'}},
@@ -809,6 +810,39 @@ async function ytAlt(id){
   throw new Error('Auch die Ausweich-Server geben das Video gerade nicht heraus ('+why.slice(0,6).join(' · ')+').');
 }
 var LOADER_UA='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+// ---- Untertitel ----
+function ytSubs(j,ua){
+  var r=(j.captions||{}).playerCaptionsTracklistRenderer||{},tr=(r.captionTracks||[]).filter(function(t){return t.baseUrl;}),out=[],de=false;
+  tr.forEach(function(t){
+    var auto=t.kind==='asr',l=String(t.languageCode||''),nm=ytText(t.name).replace(/\s*\((automatisch|auto)[^)]*\)/i,'')||l;
+    if(/^de/.test(l))de=true;
+    out.push({url:t.baseUrl,lang:l,label:nm+(auto?' (automatisch)':''),ua:ua,rank:/^de/.test(l)?(auto?1:0):/^en/.test(l)?(auto?3:2):auto?5:4});
+  });
+  if(!de&&tr.length){var b=tr.filter(function(t){return t.kind!=='asr'&&t.isTranslatable;})[0]||tr.filter(function(t){return t.isTranslatable;})[0];if(b)out.push({url:b.baseUrl+'&tlang=de',lang:'de',label:'Deutsch (übersetzt)',ua:ua,rank:1});}
+  return uniq(out.sort(function(a,b){return a.rank-b.rank;}),function(x){return x.label;});
+}
+function srtTime(ms){ms=Math.max(0,Math.round(ms));function p(n,l){n=String(n);while(n.length<l)n='0'+n;return n;}return p(Math.floor(ms/3600000),2)+':'+p(Math.floor(ms%3600000/60000),2)+':'+p(Math.floor(ms%60000/1000),2)+','+p(ms%1000,3);}
+function srtFrom(j){
+  var ev=(j.events||[]).map(function(e){return {t:+e.tStartMs||0,d:+e.dDurationMs||0,s:(e.segs||[]).map(function(x){return x.utf8||'';}).join('').replace(/[ \t]+/g,' ').replace(/^\s+|\s+$/g,'')};}).filter(function(e){return e.s;});
+  return ev.map(function(e,i){var n=ev[i+1],end=e.t+(e.d||2000);if(n&&n.t<end&&n.t>e.t)end=n.t;return (i+1)+'\r\n'+srtTime(e.t)+' --> '+srtTime(end)+'\r\n'+e.s.replace(/\n/g,'\r\n')+'\r\n';}).join('\r\n');
+}
+function utf8b64(t){return u8b64(new TextEncoder().encode(t));}
+async function saveSubs(i){
+  var tw=cur&&cur.tw,x=tw&&tw.subs&&tw.subs[i];if(!x)return;
+  toast('Untertitel werden geholt …',2500);
+  try{
+    var r=await get(x.url+'&fmt=json3',{headers:{'User-Agent':x.ua||DESK}}),j=null;
+    try{j=JSON.parse(r.body);}catch(e){}
+    var srt=j?srtFrom(j):'';
+    if(!srt)throw new Error('YouTube gibt diese Untertitel gerade nicht heraus.');
+    var id='sub'+Date.now(),nm=(safeName(tw.text)||'YouTube_'+tw.id)+'.'+x.lang;
+    await L.fileOpen({id:id,name:nm,kind:WIN?'video':'file',ext:'srt',sub:siteSub(tw.p)});
+    await L.fileWrite({id:id,data:utf8b64('\ufeff'+srt)});
+    var f=await L.fileClose({id:id});
+    hist.unshift({t:Date.now(),p:tw.p,uri:f.uri,mime:'application/x-subrip',size:f.size||0,thumb:'',kind:'file',q:x.label,name:'Untertitel: '+(tw.text||tw.id),handle:'',text:x.label,link:tw.link});saveHist();
+    toast('Untertitel gespeichert: '+folderOf(WIN?'video':'file'),5000);
+  }catch(e){toast(errText(e),5000);}
+}
 async function getYouTube(url,skip){
   skip=skip||0;
   var id0=ytId(url);
@@ -829,8 +863,12 @@ async function getYouTube(url,skip){
       var hdr={'User-Agent':c.ua};
       var vids=ad.filter(function(f){return /^video\/mp4/.test(f.mimeType)&&/avc1/.test(f.mimeType);});
       vids.sort(function(a,b){return (b.height||0)-(a.height||0)||(b.fps||0)-(a.fps||0)||(b.bitrate||0)-(a.bitrate||0);});
+      // Mehr als 1080p gibt es nur als VP9; am PC packt ffmpeg auch das in die MP4
+      if(WIN)vids=ad.filter(function(f){return (f.height||0)>1080&&/vp0?9/.test(f.mimeType);}).sort(function(a,b){return (b.height||0)-(a.height||0)||(b.fps||0)-(a.fps||0);}).concat(vids);
       vids=uniq(vids,function(f){return f.qualityLabel||f.height;});
-      var auds=ad.filter(function(f){return /^audio\/mp4/.test(f.mimeType);}).sort(function(a,b){return (b.bitrate||0)-(a.bitrate||0);});
+      // Bei Videos mit mehreren Sprachen den Originalton nehmen
+      function orig(f){var t=f.audioTrack;return !t?1:/original/i.test(t.displayName||'')?3:t.audioIsDefault?2:0;}
+      var auds=ad.filter(function(f){return /^audio\/mp4/.test(f.mimeType);}).sort(function(a,b){return orig(b)-orig(a)||(b.bitrate||0)-(a.bitrate||0);});
       var au=auds[0];
       var vs=au?vids.map(function(f){return {url:f.url,audio:au.url,label:(f.qualityLabel||f.height+'p').replace(/p(\d+)$/,'p$1'),size:(+f.contentLength||0)+(+au.contentLength||0),chunked:true};}):[];
       (sd.formats||[]).filter(function(f){return f.url&&/^video\/mp4/.test(f.mimeType);}).forEach(function(f){
@@ -845,7 +883,7 @@ async function getYouTube(url,skip){
       var vd=j.videoDetails||{},th='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
       var media=[{kind:'video',thumb:th,dur:+vd.lengthSeconds||0,headers:hdr,variants:vs}];
       if(au)media.push({kind:'audio',thumb:th,dur:+vd.lengthSeconds||0,headers:hdr,variants:[{url:au.url,label:'MP3',ext:'mp3',mp3:true,chunked:true},{url:au.url,label:'M4A',ext:'m4a',size:+au.contentLength||0,chunked:true}]});
-      return {id:id,text:vd.title||'',name:vd.author||'YouTube',handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:i,ytUrl:url};
+      return {id:id,text:vd.title||'',name:vd.author||'YouTube',handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:i,ytUrl:url,subs:ytSubs(j,c.ua),list:ytListOf(url)};
     }catch(e){lastWhy=errText(e);tried.push(c.name+' '+c.ver+': '+lastWhy.slice(0,40));}
   }
   try{var alt=await ytAlt(id);alt.ytUrl=url;return alt;}catch(e2){throw new Error('YouTube gibt das Video gerade nicht heraus. YouTube: '+(tried.length?tried.join(' · '):lastWhy).slice(0,200)+'. '+errText(e2));}
@@ -2435,8 +2473,269 @@ async function toMp3(k,v,name,headers){
 }
 
 
-// Profile weiterer Seiten (kommt mit Etappe 3)
-async function getSiteProfile(f){throw new Error(PLAT[f.p]+' geht hier nicht');}
+/* ================= YouTube: Playlists und Kanäle ================= */
+var ytWebVer='2.20260708.00.00';
+function ytText(o){if(!o)return '';if(typeof o==='string')return o;if(o.simpleText)return o.simpleText;if(typeof o.content==='string')return o.content;if(o.runs)return o.runs.map(function(r){return r.text||'';}).join('');return '';}
+function ytListOf(u){var m=String(u||'').match(/[?&]list=([A-Za-z0-9_-]{12,})/);return m&&!/^(WL|LL|RD)/.test(m[1])?m[1]:'';}
+function ytListRef(u){
+  var m,s=String(u||'');
+  if(/\/playlist\?/.test(s)&&(m=s.match(/[?&]list=([A-Za-z0-9_-]{2,})/)))return {list:m[1]};
+  if((m=s.match(/youtube\.com\/(@[^\/?#]+|(?:channel|c|user)\/[^\/?#]+)(?:\/(\w+))?/i)))return {chan:m[1],tab:(m[2]||'').toLowerCase()};
+  return null;
+}
+async function ytApi(ep,body){
+  var vis=await ytVisitorData(),cl={clientName:'WEB',clientVersion:ytWebVer,hl:'de',gl:'DE'};if(vis)cl.visitorData=vis;
+  return await getJson('https://www.youtube.com/youtubei/v1/'+ep+'?prettyPrint=false',{method:'POST',body:JSON.stringify(Object.assign({context:{client:cl}},body)),
+    headers:Object.assign({'Content-Type':'application/json','User-Agent':DESK,'Origin':'https://www.youtube.com','X-YouTube-Client-Name':'1','X-YouTube-Client-Version':ytWebVer},vis?{'X-Goog-Visitor-Id':vis}:{})});
+}
+// Antwort durchgehen: Videos an add(id,titel,sekunden), liefert den Zeiger für die nächste Seite
+function ytWalk(j,add){
+  var next=null;
+  function tok(o){var t=null;(function w(x){if(t||!x||typeof x!=='object')return;if(x.continuationCommand&&x.continuationCommand.token){t=x.continuationCommand.token;return;}for(var k in x)w(x[k]);})(o);return t;}
+  function secs(o){var m=JSON.stringify(o||{}).match(/"(?:text|simpleText)":"((?:\d+:)?\d{1,2}:\d\d)"/);return m?tgSecs(m[1]):0;}
+  (function w(o){
+    if(!o||typeof o!=='object')return;
+    if(Array.isArray(o)){for(var i=0;i<o.length;i++)w(o[i]);return;}
+    for(var k in o){
+      var v=o[k];if(!v||typeof v!=='object')continue;
+      if(/^(playlistVideo|video|gridVideo|compactVideo|playlistPanelVideo|reelItem)Renderer$/.test(k)&&v.videoId){if(v.isPlayable!==false)add(v.videoId,ytText(v.title)||ytText(v.headline),+v.lengthSeconds||secs(v.lengthText)||secs(v.thumbnailOverlays));continue;}
+      if(k==='lockupViewModel'){if(v.contentId&&/VIDEO/.test(v.contentType||''))add(v.contentId,ytText(((v.metadata||{}).lockupMetadataViewModel||{}).title),secs(v.contentImage));continue;}
+      if(k==='shortsLockupViewModel'){var id=((((v.onTap||{}).innertubeCommand||{}).reelWatchEndpoint)||{}).videoId;if(id)add(id,ytText((v.overlayMetadata||{}).primaryText),0);continue;}
+      if(k==='continuationItemRenderer'||k==='continuationItemViewModel'){var t=tok(v);if(t)next=t;continue;}
+      w(v);
+    }
+  })(j);
+  return next;
+}
+var YTTABS=[['videos','Videos','EgZ2aWRlb3PyBgQKAjoA'],['shorts','Shorts','EgZzaG9ydHPyBgUKA5oBAA=='],['streams','Livestreams','EgdzdHJlYW1z8gYECgJ6AA==']];
+function lazyProfile(p,user,more){return Object.assign({kind:'profile',p:p,dl:{},sel:{},only:'video',items:[],seen:{},cursor:null,done:false,loading:false,user:Object.assign({id:'',name:'',handle:'',avatar:'',count:0,prot:false},user)},more||{});}
+function lazyItem(pr,id,text,dur,thumb,link,hdr){
+  if(!id||pr.seen[id])return 0;pr.seen[id]=1;
+  pr.items.push({key:pr.p+'_'+String(id).replace(/[^\w-]/g,'_'),tid:String(id),idx:0,multi:false,text:text||'',lazy:true,link:link,m:{kind:'video',thumb:thumb,dur:dur||0,headers:hdr,variants:[{lazy:true,label:''}]}});
+  return 1;
+}
+async function getYtProfile(ref,url){
+  if(ref.list){
+    if(/^RD/.test(ref.list))throw new Error('Das ist ein YouTube-Mix. Den stellt YouTube für jeden neu zusammen, er lässt sich nicht als Liste laden.');
+    if(/^(WL|LL)/.test(ref.list))throw new Error('„Später ansehen“ und „Videos, die ich mag“ sieht nur dein YouTube-Konto. Lege die Videos in eine eigene Playlist (öffentlich oder nicht gelistet), dann geht es.');
+    var j=await ytApi('browse',{browseId:'VL'+ref.list}),md=((j.metadata||{}).playlistMetadataRenderer)||{},al=JSON.stringify(j.alerts||'').match(/"(?:simpleText|text)":"([^"]+)"/);
+    var pr=lazyProfile('youtube',{id:ref.list,handle:ref.list,sub:'Playlist',name:md.title||ytText(((j.header||{}).pageHeaderRenderer||{}).pageTitle)||'Playlist',link:'https://www.youtube.com/playlist?list='+ref.list},{first:j,as:'video'});
+    if(!j.contents&&al)throw new Error('YouTube: '+al[1]);
+    return pr;
+  }
+  var id='',tb=YTTABS.filter(function(t){return t[0]===ref.tab;})[0]||YTTABS[0];
+  if(/^channel\/UC/.test(ref.chan))id=ref.chan.slice(8);
+  else{
+    var rs=await ytApi('navigation/resolve_url',{url:'https://www.youtube.com/'+ref.chan});
+    id=(((rs.endpoint||{}).browseEndpoint)||{}).browseId||'';
+    if(!/^UC/.test(id))throw new Error('Diesen YouTube-Kanal gibt es nicht (mehr).');
+  }
+  var b=await ytApi('browse',{browseId:id,params:tb[2]}),cm=((b.metadata||{}).channelMetadataRenderer)||{},av=((cm.avatar||{}).thumbnails||[]).slice(-1)[0]||{};
+  var h=(String(cm.vanityChannelUrl||'').match(/@([^\/?#]+)/)||[])[1];h=h?decodeURIComponent(h):(/^@/.test(ref.chan)?decodeURIComponent(ref.chan.slice(1)):'');
+  return lazyProfile('youtube',{id:id,name:cm.title||h||'YouTube-Kanal',handle:h,avatar:av.url||'',link:'https://www.youtube.com/'+(h?'@'+encodeURIComponent(h):'channel/'+id)},{first:b,as:'video',tabs:YTTABS,tab:tb[0]});
+}
+async function ytProfilePage(pr){
+  var j=pr.first;pr.first=null;
+  if(!j)j=await ytApi('browse',pr.cursor?{continuation:pr.cursor}:{browseId:pr.user.id,params:(YTTABS.filter(function(t){return t[0]===pr.tab;})[0]||[])[2]});
+  var n=0,next=ytWalk(j.contents||j.onResponseReceivedActions||j.onResponseReceivedEndpoints||j,function(id,t,d){n+=lazyItem(pr,id,t,d,'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg','https://www.youtube.com/watch?v='+id);});
+  if(!next||next===pr.cursor||(!n&&pr.items.length))pr.done=true;
+  pr.cursor=next;
+}
+
+/* ================= TikTok-Profile ================= */
+var ttDev='';
+function ttUserData(b){var m=String(b||'').match(/<script[^>]+id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);if(!m)return null;try{return (JSON.parse(m[1]).__DEFAULT_SCOPE__||{})['webapp.user-detail']||null;}catch(e){return null;}}
+async function getTtProfile(name,ref){
+  var link='https://www.tiktok.com/@'+name,u=null,d=null,why='';
+  if(ref&&/^MS4wLj/.test(ref.id||''))return lazyProfile('tiktok',{id:ref.id,handle:name,name:ref.name||name,avatar:ref.avatar||'',link:link});
+  try{d=ttUserData((await get(link,{cookies:true,headers:{'Accept':'text/html,application/xhtml+xml','User-Agent':DESK}})).body);}catch(e){why=errText(e);}
+  if(!d||!d.userInfo){try{d=ttUserData((await L.webFetch({origin:'https://www.tiktok.com',url:link,headers:{'Accept':'text/html'}})).body);}catch(e){why=why||errText(e);}}
+  if(d&&d.userInfo&&d.userInfo.user&&d.userInfo.user.secUid){
+    u=d.userInfo.user;if(u.privateAccount&&!u.relation)why='privat';
+    return lazyProfile('tiktok',{id:u.secUid,handle:u.uniqueId||name,name:u.nickname||name,avatar:u.avatarMedium||u.avatarThumb||'',count:+((d.userInfo.stats||{}).videoCount)||0,prot:!!u.privateAccount,link:link});
+  }
+  if(d&&d.statusCode===10202)throw new Error('Das TikTok-Profil @'+name+' gibt es nicht.');
+  // Ersatz: TikWM kennt das Profil auch ohne TikTok-Seite
+  return lazyProfile('tiktok',{id:'',handle:name,name:name,link:link},{wm:true});
+}
+async function ttProfilePage(pr){
+  var n=0;
+  if(!pr.wm&&pr.user.id){
+    if(!ttDev)ttDev='7'+String(Math.floor(2500000000+Math.random()*750000000)).slice(0,9)+String(Math.floor(Math.random()*1e9)).padStart(9,'0');
+    var cu=pr.cursor||Date.now(),q={aid:'1988',app_language:'en',app_name:'tiktok_web',browser_language:'en-US',browser_name:'Mozilla',browser_online:'true',browser_platform:'Win32',browser_version:'5.0 (Windows)',channel:'tiktok_web',cookie_enabled:'true',count:'15',cursor:String(cu),device_id:ttDev,device_platform:'web_pc',focus_state:'true',from_page:'user',history_len:'2',is_fullscreen:'false',is_page_visible:'true',language:'en',os:'windows',priority_region:'',referer:'',region:'US',screen_height:'1080',screen_width:'1920',secUid:pr.user.id,type:'1',tz_name:'UTC',verifyFp:'verify_'+Math.random().toString(16).slice(2,9),webcast_language:'en'};
+    var url='https://www.tiktok.com/api/creator/item_list/?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'),j=null;
+    try{j=JSON.parse((await get(url,{headers:{'Accept':'*/*','User-Agent':DESK,'Referer':'https://www.tiktok.com/'}})).body);}catch(e){j=null;}
+    if(!j||!j.itemList){try{j=JSON.parse((await L.webFetch({origin:'https://www.tiktok.com',url:url})).body);}catch(e){j=null;}}
+    if(j&&(j.itemList||j.hasMorePrevious!=null)){
+      var l=j.itemList||[];
+      l.forEach(function(it){var v=it.video||{};n+=lazyItem(pr,it.id,it.desc,v.duration,v.cover||v.originCover||(((it.imagePost||{}).images||[])[0]||{imageURL:{urlList:[]}}).imageURL.urlList[0]||'','https://www.tiktok.com/@'+pr.user.handle+'/video/'+it.id,{'Referer':'https://www.tiktok.com/'});});
+      var last=l.length?+l[l.length-1].createTime*1000:0;
+      pr.cursor=last&&last!==cu?last:cu-7*864e5;
+      if(!j.hasMorePrevious||pr.cursor<1472706000000)pr.done=true;
+      if(n||pr.done){pr.empty=0;return;}
+      pr.empty=(pr.empty||0)+1;if(pr.empty<6)return await ttProfilePage(pr);   // längere Pausen ohne Beitrag überspringen
+      pr.done=true;return;
+    }
+    if(pr.items.length)throw new Error('TikTok bremst gerade. Versuch es in ein paar Minuten nochmal.');
+    pr.wm=true;pr.cursor=null;
+  }
+  var w=await getJson('https://www.tikwm.com/api/user/posts?unique_id='+encodeURIComponent(pr.user.handle)+'&count=30&cursor='+(pr.cursor||0));
+  if(!w||w.code!==0||!w.data)throw new Error('TikTok gibt das Profil gerade nicht heraus ('+((w&&w.msg)||'keine Antwort')+').');
+  (w.data.videos||[]).forEach(function(v){if(v.author&&v.author.nickname&&pr.user.name===pr.user.handle){pr.user.name=v.author.nickname;pr.user.avatar=v.author.avatar||'';}n+=lazyItem(pr,v.video_id,v.title,v.duration,/^https?:/.test(v.cover||'')?v.cover:'https://www.tikwm.com'+(v.cover||''),'https://www.tiktok.com/@'+pr.user.handle+'/video/'+v.video_id);});
+  if(!w.data.hasMore||!n)pr.done=true;pr.cursor=w.data.cursor;
+}
+
+/* ================= Pinterest ================= */
+async function pinApi(res,opt){
+  var u='https://www.pinterest.com/resource/'+res+'Resource/get/?data='+encodeURIComponent(JSON.stringify({options:opt})),h={'X-Pinterest-PWS-Handler':'www/[username].js','X-Requested-With':'XMLHttpRequest','Accept':'application/json, text/javascript, */*, q=0.01','User-Agent':DESK},r=await get(u,{headers:h}),j=null;
+  try{j=JSON.parse(r.body);}catch(e){}
+  if(!j||!j.resource_response){try{j=JSON.parse((await L.webFetch({origin:'https://www.pinterest.com',url:u,headers:{'X-Pinterest-PWS-Handler':'www/[username].js','X-Requested-With':'XMLHttpRequest'}})).body);}catch(e){}}
+  var rr=j&&j.resource_response;if(!rr||(rr.error&&!rr.data))throw new Error(rr&&rr.error&&/not found|existiert/i.test(rr.error.message||'')?'Pinterest: nicht gefunden.':'Pinterest gibt das gerade nicht heraus ('+(rr&&rr.error?String(rr.error.message||rr.error.code).slice(0,60):r.status)+').');
+  return rr;
+}
+function pinMedia(d){
+  var im=d.images||{},big=im.orig||im['736x']||im['600x']||im['474x']||{},th=(im['474x']||im['236x']||big).url||'',out=[];
+  function vid(vl,thumb){
+    var vs=[],dur=0;Object.keys(vl||{}).forEach(function(k){var v=vl[k];if(!v||!v.url)return;dur=dur||(+v.duration||0)/1000;var hls=/\.m3u8/i.test(v.url)||/hls/i.test(k);vs.push({url:v.url,label:pLabel(v.width,v.height)||k.replace(/^V_/,''),hls:hls||undefined,mp4:!hls,m:hls});});
+    vs.sort(function(a,b){return (a.m?1:0)-(b.m?1:0)||(parseInt(b.label)||0)-(parseInt(a.label)||0);});
+    vs=uniq(vs,function(v){return v.url;});
+    if(vs.some(function(v){return !v.hls;}))vs=vs.filter(function(v){return !v.hls;});
+    if(vs.length)out.push({kind:'video',thumb:thumb||th,dur:dur,variants:vs});
+  }
+  if((d.videos||{}).video_list)vid(d.videos.video_list,th);
+  (((d.story_pin_data||{}).pages)||[]).forEach(function(p){(p.blocks||[]).forEach(function(b){
+    if(b.video&&b.video.video_list)vid(b.video.video_list,(b.video.image_signature&&th)||th);
+    else if(b.image&&b.image.images){var o=b.image.images.originals||b.image.images.orig||b.image.images['736x'];if(o&&o.url)out.push({kind:'image',thumb:(b.image.images['474x']||o).url,variants:[{url:o.url,label:'Original',ext:/\.png/i.test(o.url)?'png':/\.gif/i.test(o.url)?'gif':'jpg'}]});}
+  });});
+  (((d.carousel_data||{}).carousel_slots)||[]).forEach(function(c){if(c.videos&&c.videos.video_list)vid(c.videos.video_list,th);else{var o=(c.images||{}).orig||(c.images||{})['736x'];if(o&&o.url)out.push({kind:'image',thumb:((c.images||{})['474x']||o).url,variants:[{url:o.url,label:'Original',ext:'jpg'}]});}});
+  if(!out.length&&big.url)out.push({kind:'image',thumb:th||big.url,variants:[{url:big.url,label:'Original',ext:/\.png/i.test(big.url)?'png':/\.gif/i.test(big.url)?'gif':'jpg'}]});
+  return out;
+}
+function pinUser(d){return d.native_creator||d.closeup_attribution||d.pinner||d.origin_pinner||{};}
+async function getPin(url){
+  var id=(url.match(/\/pin\/(?:[\w-]+--)?(\d+)/)||[])[1];if(!id)throw new Error('Das ist kein Link zu einem Pin.');
+  var d=(await pinApi('Pin',{id:id,field_set_key:'detailed'})).data||{},u=pinUser(d);
+  if(!pinMedia(d).length&&d.embed&&d.embed.src){var e=detect(d.embed.src);if(e&&e.p!=='pinterest')return await getPost(e);}
+  return {id:id,text:d.title||d.grid_title||d.seo_description||d.description||'',name:u.full_name||u.username||'Pinterest',handle:u.username||'',avatar:u.image_small_url||u.image_medium_url||'',media:pinMedia(d),link:'https://www.pinterest.com/pin/'+id+'/'};
+}
+async function getPinProfile(r){
+  if(r.board){
+    var b=(await pinApi('Board',{slug:decodeURIComponent(r.board),username:r.user,field_set_key:'detailed'})).data||{};if(!b.id)throw new Error('Diese Pinnwand gibt es nicht oder sie ist geheim.');
+    return Object.assign(lazyProfile('pinterest',{id:'board:'+b.id,handle:r.user+'/'+r.board,sub:'Pinnwand von '+r.user,name:b.name||r.board,avatar:b.image_cover_url||'',count:b.pin_count||0,link:'https://www.pinterest.com/'+r.user+'/'+r.board+'/'}),{only:'all'});
+  }
+  var u=(await pinApi('User',{username:r.user,field_set_key:'profile'})).data||{};if(!u.id)throw new Error('Dieses Pinterest-Profil gibt es nicht.');
+  return Object.assign(lazyProfile('pinterest',{id:'user:'+u.id,handle:u.username||r.user,name:u.full_name||r.user,avatar:u.image_medium_url||u.image_small_url||'',count:u.pin_count||0,link:'https://www.pinterest.com/'+(u.username||r.user)+'/'}),{only:'all'});
+}
+async function pinProfilePage(pr){
+  var o={page_size:50},k=String(pr.user.id),res='BoardFeed';
+  if(/^board:/.test(k)){o.board_id=k.slice(6);}else{res='UserActivityPins';o.user_id=k.slice(5);o.username=pr.user.handle;o.exclude_add_pin_rep=true;o.is_own_profile_pins=false;o.field_set_key='grid_item';}
+  if(pr.cursor)o.bookmarks=[pr.cursor];
+  var r=await pinApi(res,o),n=0;
+  (r.data||[]).forEach(function(d){
+    if(!d||d.type!=='pin'||!d.id)return;var ms=pinMedia(d);
+    ms.forEach(function(m,i){var key='pin_'+d.id+'-'+i;if(pr.seen[key])return;pr.seen[key]=1;n++;pr.items.push({key:key,tid:String(d.id),idx:i,multi:ms.length>1,text:d.title||d.grid_title||d.description||'',m:m,link:'https://www.pinterest.com/pin/'+d.id+'/'});});
+  });
+  if(!r.bookmark||r.bookmark==='-end-'||(!n&&pr.items.length))pr.done=true;
+  pr.cursor=r.bookmark;
+}
+
+/* ================= Twitch-Clips ================= */
+async function twGql(q){
+  var r=await get('https://gql.twitch.tv/gql',{method:'POST',body:JSON.stringify(q),headers:{'Content-Type':'text/plain;charset=UTF-8','Client-ID':'kimne78kx3ncx6brgo4mv6wki5h1ko','User-Agent':DESK}}),j;
+  try{j=JSON.parse(r.body);}catch(e){throw new Error('Twitch antwortet mit '+r.status);}
+  return j;
+}
+function twSlug(u){var m=String(u).match(/clips\.twitch\.tv\/(?:embed\?.*?\bclip=|(?:[^\/?#]+\/)*)([A-Za-z0-9_-]{8,})/)||String(u).match(/twitch\.tv\/(?:[^\/?#]+\/)?clip\/([A-Za-z0-9_-]{8,})/);return m?m[1]:'';}
+async function getTwitch(url){
+  var sl=twSlug(url);if(!sl)throw new Error('Von Twitch kann Fox Loader Clips laden. Öffne einen Clip und kopiere dessen Link.');
+  var j=await twGql([{operationName:'ShareClipRenderStatus',variables:{slug:sl},extensions:{persistedQuery:{version:1,sha256Hash:'2db6a3b20eabf510bd3cf465ae2408834b59eb6b8af89ca73ab1486cacecfb63'}}}]),c=(((j||[])[0]||{}).data||{}).clip;
+  if(!c||!c.playbackAccessToken){
+    j=await twGql({query:'query($s:ID!){clip(slug:$s){id slug title durationSeconds thumbnailURL broadcaster{displayName login profileImageURL(width:70)} playbackAccessToken(params:{platform:"web",playerBackend:"mediaplayer",playerType:"site"}){signature value} videoQualities{frameRate quality sourceURL}}}',variables:{s:sl}});
+    c=(j.data||{}).clip||c;
+  }
+  if(!c)throw new Error('Diesen Twitch-Clip gibt es nicht mehr.');
+  var tk=c.playbackAccessToken||{},add='?sig='+encodeURIComponent(tk.signature||'')+'&token='+encodeURIComponent(tk.value||''),as=(c.assets||[])[0]||{},q=(as.videoQualities&&as.videoQualities.length?as.videoQualities:c.videoQualities)||[],br=c.broadcaster||{};
+  var vs=uniq(q.filter(function(v){return v.sourceURL;}).map(function(v){return {url:v.sourceURL+add,label:(parseInt(v.quality)||'')?parseInt(v.quality)+'p':'Video'};}),function(v){return v.label;});
+  vs.sort(function(a,b){return (parseInt(b.label)||0)-(parseInt(a.label)||0);});
+  if(!vs.length)throw new Error('Twitch gibt für diesen Clip keine Videodatei heraus.');
+  return {id:c.id||sl,text:c.title||'',name:br.displayName||'Twitch',handle:br.login||'',avatar:br.profileImageURL||'',media:[{kind:'video',thumb:as.thumbnailURL||c.thumbnailURL||'',dur:c.durationSeconds||0,variants:vs}],link:'https://clips.twitch.tv/'+(c.slug||sl)};
+}
+async function getTwProfile(name){
+  var j=await twGql({query:'query($l:String!){user(login:$l){id login displayName profileImageURL(width:150)}}',variables:{l:name.toLowerCase()}}),u=(j.data||{}).user;
+  if(!u)throw new Error('Den Twitch-Kanal „'+name+'“ gibt es nicht.');
+  return lazyProfile('twitch',{id:u.id,handle:u.login,name:u.displayName||u.login,avatar:u.profileImageURL||'',link:'https://www.twitch.tv/'+u.login+'/clips'},{tabs:[['LAST_WEEK','Woche'],['LAST_MONTH','Monat'],['ALL_TIME','Alle Zeit']],tab:'LAST_MONTH'});
+}
+async function twProfilePage(pr){
+  var j=await twGql({query:'query($l:String!,$n:Int!,$a:Cursor,$c:UserClipsInput){user(login:$l){clips(first:$n,after:$a,criteria:$c){pageInfo{hasNextPage} edges{cursor node{slug title durationSeconds thumbnailURL}}}}}',variables:{l:pr.user.handle,n:40,a:pr.cursor||null,c:{period:pr.tab}}}),c=(((j.data||{}).user)||{}).clips;
+  if(!c)throw new Error('Twitch gibt die Clips gerade nicht heraus'+(j.errors?' ('+String((j.errors[0]||{}).message).slice(0,60)+')':'')+'.');
+  var n=0,last=null;(c.edges||[]).forEach(function(e){last=e.cursor||last;var d=e.node||{};n+=lazyItem(pr,d.slug,d.title,d.durationSeconds,d.thumbnailURL,'https://clips.twitch.tv/'+d.slug);});
+  if(!(c.pageInfo||{}).hasNextPage||!last||last===pr.cursor||!n)pr.done=true;pr.cursor=last;
+}
+
+/* ================= Vimeo ================= */
+function vimeoId(u){var m=String(u).match(/player\.vimeo\.com\/video\/(\d{5,})(?:[^#]*?[?&]h=([0-9a-f]{6,}))?/i)||String(u).match(/vimeo\.com\/(?:(?:channels|groups|album|showcase|ondemand|manage|event)\/(?:[^\/?#]+\/)*?(?:videos?\/)?|[^\/?#]+\/(?:review\/)?|video\/)?(\d{5,})(?:\/([0-9a-f]{6,}))?/i);return m?{id:m[1],h:m[2]||''}:null;}
+function vimeoCfg(b){
+  var t=String(b||''),i=t.search(/\b(?:window\.)?(?:playerConfig|config)\s*=\s*\{/);
+  if(i<0){try{var j=JSON.parse(t);return j&&j.video?j:null;}catch(e){return null;}}
+  var c=igCut(t,i);try{return c?JSON.parse(c):null;}catch(e){return null;}
+}
+async function vimeoMedia(c){
+  var v=c.video||{},f=((c.request||{}).files)||v.files||{},hd={'Referer':'https://player.vimeo.com/','Origin':'https://player.vimeo.com'},vs=[],why='';
+  (f.progressive||[]).forEach(function(p){if(p.url)vs.push({url:p.url,label:pLabel(p.width,p.height)||p.quality||'MP4',headers:hd,mp4:true});});
+  var h=f.hls||{},cd=h.cdns||{},ks=Object.keys(cd).sort(function(a,b){return (b===h.default_cdn?1:0)-(a===h.default_cdn?1:0);});
+  for(var i=0;i<ks.length&&!vs.some(function(x){return x.hls;});i++){
+    var u=cd[ks[i]].avc_url||cd[ks[i]].url;if(!u)continue;
+    try{vs=vs.concat(await hlsVariants(u,hd));}catch(e){why=errText(e);}
+  }
+  if(!vs.length)throw new Error((c.request||{}).drm||/drm/i.test(JSON.stringify(f).slice(0,3000))?'Dieses Vimeo-Video ist kopiergeschützt.':'Vimeo gibt keine Videodatei heraus'+(why?' ('+why+')':'')+'.');
+  var th=v.thumbs||{},im=th['640']||th['960']||th.base||th['1280']||v.thumbnail_url||(v.thumbnail||{}).url||'';
+  return {kind:'video',thumb:im,dur:+v.duration||0,headers:hd,variants:sortQ(vs),title:v.title||''};
+}
+async function getVimeo(url,ref){
+  var x=vimeoId(url);if(!x)throw new Error('Das ist kein Link zu einem Vimeo-Video. Öffne ein einzelnes Video und kopiere dessen Link.');
+  ref=ref||refHint[url]||'';
+  var pu='https://player.vimeo.com/video/'+x.id+(x.h?'?h='+x.h:''),c=null,st=0,b='';
+  try{var r=await get(pu,{headers:{'Accept':'text/html','User-Agent':DESK,'Referer':ref||'https://vimeo.com/'+x.id}});st=r.status;b=r.body||'';c=st===200?vimeoCfg(b):null;}catch(e){}
+  if(!c&&!/privacy settings|Datenschutz/i.test(b)){try{var r2=await L.webFetch({origin:'https://player.vimeo.com',url:pu,headers:{'Accept':'text/html'}});st=r2.status||st;b=r2.body||b;c=st===200?vimeoCfg(b):null;}catch(e){}}
+  if(!c&&ref&&!/vimeo\.com/.test(ref)){   // nur auf der eigenen Seite erlaubt: diese Seite unsichtbar öffnen
+    try{var sc=await L.scanPage({url:ref,wait:6000});c=(sc.cfg||[]).map(vimeoCfg).filter(function(k){return k&&String((k.video||{}).id)===x.id;})[0]||null;}catch(e){}
+  }
+  if(!c)throw new Error(/privacy settings|Datenschutz/i.test(b)?'Dieses Vimeo-Video darf nur auf einer bestimmten Webseite laufen. Füge den Link dieser Webseite ein.':st===404?'Dieses Vimeo-Video gibt es nicht (mehr).':'Vimeo gibt das Video gerade nicht heraus ('+(st||'keine Antwort')+').');
+  if(c.view===4)throw new Error('Dieses Vimeo-Video ist mit einem Passwort geschützt.');
+  var m=await vimeoMedia(c),o=(c.video||{}).owner||{};
+  return {id:x.id,text:m.title,name:o.name||'Vimeo',handle:'',avatar:o.img||'',media:[m],link:'https://vimeo.com/'+x.id+(x.h?'/'+x.h:'')};
+}
+
+/* ---- Welche Links sind Profile, Kanäle oder Listen? ---- */
+function siteProfile(d){
+  var u=d.url||'',m;
+  if(d.p==='youtube'&&!ytId(u)){var y=ytListRef(u);return y?{p:'youtube',ref:y}:null;}
+  if(d.p==='tiktok'&&(m=u.match(/tiktok\.com\/@([\w.-]+)\/?(?:[?#]|$)/i)))return {p:'tiktok',name:m[1]};
+  if(d.p==='pinterest'&&!/\/pin\//.test(u)&&(m=u.match(/pinterest\.[a-z.]+\/([\w.-]+)(?:\/([^\/?#]+))?\/?(?:[?#]|$)/i))&&!/^(search|ideas|today|explore|categories|about|business|login|settings|_)$/i.test(m[1]))return {p:'pinterest',user:m[1],board:m[2]&&!/^(_saved|_created|pins|boards|_shop)$/i.test(m[2])?m[2]:''};
+  if(d.p==='twitch'&&!twSlug(u)&&(m=u.match(/twitch\.tv\/([\w]{3,25})(?:\/(?:clips|videos|about))?\/?(?:[?#]|$)/i))&&!/^(directory|videos|settings|downloads|p|search)$/i.test(m[1]))return {p:'twitch',name:m[1]};
+  return null;
+}
+async function openSite(sp,ref){
+  if(sp.p==='youtube')return await getYtProfile(sp.ref);
+  if(sp.p==='tiktok')return await getTtProfile(sp.name,ref);
+  if(sp.p==='pinterest')return await getPinProfile(sp);
+  return await getTwProfile(sp.name);
+}
+async function getSiteProfile(f){var sp=siteProfile({p:f.p,url:f.link||''});if(!sp)throw new Error(PLAT[f.p]+': Profil-Link fehlt');return await openSite(sp,f);}
+async function sitePage(pr){return pr.p==='youtube'?await ytProfilePage(pr):pr.p==='tiktok'?await ttProfilePage(pr):pr.p==='pinterest'?await pinProfilePage(pr):await twProfilePage(pr);}
+// Kachel aus einer Liste: die Videoadresse wird erst geholt, wenn sie gebraucht wird
+async function resolveItem(pr,it,as){
+  as=as||pr.as||'video';
+  if(!it.lazy&&it.as===as)return it;
+  var d=detect(it.link),tw=await getPost(d),ms=tw.media,m=null;
+  if(as==='mp3')m=ms.filter(function(x){return x.kind==='audio';})[0];
+  if(!m)m=ms.filter(function(x){return x.kind==='video';})[0]||ms[0];
+  if(!m)throw new Error('kein Video gefunden');
+  var th=it.m.thumb,hd=it.m.headers;
+  it.m=Object.assign({},m,{thumb:th,th0:hd,dur:it.m.dur||m.dur});it.lazy=false;it.as=as;it.yc=tw.ytClient;it.text=it.text||tw.text;it.by=tw.name;
+  if(ms.length>1&&m.kind==='image'){it.all=ms.filter(function(x){return x.kind==='image';});}
+  return it;
+}
 
 /* ================= Schon Geladenes merken ================= */
 // Eindeutiger Schlüssel eines Beitrags, egal in welcher Schreibweise der Link kommt
