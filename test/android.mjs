@@ -19,8 +19,8 @@ const dec = s => s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;
 
 // ---- Bedienung wie mit dem Finger ----
 function ui() {
-  for (let i = 0; i < 4; i++) {
-    let x = ''; try { x = execFileSync('adb', ['exec-out', 'uiautomator dump /dev/tty'], { maxBuffer: 1 << 28, timeout: 30000 }).toString(); } catch (e) { x = ''; }
+  for (let i = 0; i < 2; i++) {
+    let x = ''; try { x = execFileSync('adb', ['exec-out', 'uiautomator dump /dev/tty'], { maxBuffer: 1 << 28, timeout: 20000 }).toString(); } catch (e) { x = ''; }
     if (x.includes('<hierarchy')) return [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(m => { const a = {}; for (const q of m[1].matchAll(/([\w-]+)="([^"]*)"/g)) a[q[1]] = dec(q[2]); const b = /\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/.exec(a.bounds || ''); a.b = b ? b.slice(1).map(Number) : [0, 0, 0, 0]; return a; });
   }
   return [];
@@ -63,7 +63,7 @@ function crashes() {
 async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (pidOf() || 'keiner')); say(sh(`dumpsys activity exit-info ${PKG} | grep -vE 'sandboxed|ISOLATED' | head -14`)); say(sh(`logcat -d -t 4000 | grep -iE 'Killing [0-9]+:${PKG}|Force stopping ${PKG}|am_kill|lowmemorykiller' | tail -8`)); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
 let weg = false;
 const da = () => { try { return execFileSync('adb', ['shell', 'echo da'], { timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'da'; } catch (e) { return false; } };
-const step = async (n, f) => { if (weg) return; if (!da()) { weg = true; bad++; say('\nEMULATOR WEG vor: ' + n); return; } say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n) && da()) crashes(); };
+const step = async (n, f) => { if (weg) return; if (!da()) { weg = true; bad++; say('\nEMULATOR WEG vor: ' + n); return; } say('\n== ' + n); const t0 = Date.now(); try { if (app) await ensure(); await Promise.race([f(), sleep(600000).then(() => { throw new Error('Zeit (10 Minuten)'); })]); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n) && da()) crashes(); say('  (' + Math.round((Date.now() - t0) / 1000) + ' s)'); };
 
 const nur = (process.argv[2] || '').split(',').filter(Boolean), want = n => !nur.length || nur.includes(n);
 await srv.start(8123);
@@ -97,6 +97,7 @@ if (want('laden')) await step('Download-Manager, Streams, MP3', async () => {
   const t0 = Date.now(); let m = await app.ev(`toMp3('mp3t',{url:'${B}/lang.m4a'},'Fuchs Lied',null,{title:'Fuchs Lied – Ä',artist:'Mr.Fox'},'${B}/cover.jpg')`, 240000).catch(e => ({ err: e.message })); p = where(m.uri || ''); f = p && pull(p, 'lied.mp3');
   q = f ? execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,sample_rate,channels:format=duration:format_tags=title,artist', '-of', 'default=nw=1', f]).toString().replace(/\n/g, ' ') : ''; T('MP3 (4:20 min) mit Titel und Cover', /codec_name=mp3/.test(q) && /codec_name=(mjpeg|png)/.test(q) && /duration=260/.test(q) && /Fuchs Lied – Ä/.test(q) && /48000/.test(q), [m, q, Math.round((Date.now() - t0) / 1000) + ' s']);
   if (f) { const vol = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i '${f}' -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'`]).toString().replace(/\s+/g, ' '); T('Ton ist wirklich drin', /mean_volume: -(1\d|2[0-6])\./.test(vol), vol); }
+  const pcm = await app.ev(`(async function(){var r=await L.download({id:'pcmt',url:'${B}/lang.m4a',name:'x',kind:'audio',ext:'m4a',toCache:true}),o=await L.pcmOpen({id:'pcmt',path:r.path}),n=0,k=0,e=0,c;for(;;){c=await L.pcmRead({id:'pcmt'});if(!c||!c.data)break;var b=atob(c.data);k++;n+=b.length;e=b.length;}await L.pcmClose({id:'pcmt'});await L.cacheDelete({path:r.path});return {rate:o.rate,ch:o.ch,dur:o.dur,bytes:n,stuecke:k,letztes:e,sek:n/2/o.ch/o.rate};})()`, 120000).catch(e => e.message); T('Ton vollstaendig dekodiert', Math.abs(pcm.sek - 260) < 0.1, pcm);
   // Pause, Weiter, Benachrichtigung
   const id = (await app.ev(`L.dmAdd({url:'${B}/file?size=${S}&slow=120',name:'Langsam',ext:'zip',parts:4})`)).id; await sleep(2500); T('Hintergrund-Dienst laeuft', /isForeground=true/.test(sh(`dumpsys activity services ${PKG}`))); sh('cmd statusbar expand-notifications'); await sleep(1200); shot('benachrichtigung'); sh('cmd statusbar collapse');
   await app.ev(`L.dmPause({id:'${id}'})`); await sleep(1200); let k = await app.ev(`window.__snap['${id}']`); T('Pause', k.state === 'pause' && k.done > 0 && k.done < S, [k.state, k.done]); srv.st.hits.length = 0; await app.ev(`L.dmResume({id:'${id}'})`); k = await until(async () => { const x = await app.ev(`window.__snap['${id}']`); return x.state === 'done' || x.state === 'error' ? x : null; }, 60000); p = where((k || {}).uri || ''); T('Weiter an derselben Stelle', k && k.state === 'done' && sh(`sha256sum '${p}'`).startsWith(H) && !srv.st.hits.some(h => /bytes=0-/.test(h)), [k && k.state, k && k.error]);
@@ -104,7 +105,7 @@ if (want('laden')) await step('Download-Manager, Streams, MP3', async () => {
   await app.ev("set.limit=2;dmCfg();1"); const t1 = Date.now(); j = await job({ url: B + '/file?size=' + 8 * 1048576, name: 'Limit', ext: 'epub' }); const s = (Date.now() - t1) / 1000; T('Tempolimit 2 MB/s', j.state === 'done' && s > 3 && s < 7.5, s.toFixed(1) + ' s'); T('Endung bleibt (epub als zip gemeldet)', /Limit\.epub$/.test(where(j.uri || '')), where(j.uri || '')); await app.ev("set.limit=0;dmCfg();1");
   shot('nach-laden'); await app.ev("go('list');1"); await sleep(800); shot('liste'); T('Downloads-Liste gefuellt', await app.ev("document.querySelectorAll('.hist').length") >= 6, await app.ev("hist.length"));
   // Loeschen mehrerer Dateien
-  const n0 = await app.ev('hist.length'), del = await app.ev("hist.slice(0,2).map(function(h){return h.uri})"), pd = del.map(where); await app.ev("hSel=hist.slice(0,2);histDelete(true)"); await sleep(1500); T('zwei Dateien geloescht', await app.ev('hist.length') === n0 - 2 && pd.every(x => x && /No such file/.test(sh(`ls '${x}'`))), pd);
+  const n0 = await app.ev('hist.length'), del = await app.ev("hist.slice(0,2).map(function(h){return h.uri})"), pd = del.map(where); const t2 = Date.now(); await app.ev("hSel=hist.slice(0,2);histDelete(true)"); await until(() => app.ev('hist.length===' + (n0 - 2)), 15000); say('  geloescht nach ' + (Date.now() - t2) + ' ms, Liste ' + await app.ev('hist.length') + ' von ' + n0 + ' ' + JSON.stringify(del)); T('zwei Dateien geloescht', await app.ev('hist.length') === n0 - 2 && pd.every(x => x && /No such file/.test(sh(`ls '${x}'`))), pd);
 });
 
 if (want('browser')) await step('Browser', async () => {
