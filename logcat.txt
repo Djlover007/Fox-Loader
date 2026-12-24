@@ -1,0 +1,767 @@
+12-24 08:20:20.910  2167  5538 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 08:20:20.911  2167  5538 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 08:20:20.914  2538  5547 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 08:20:20.919  2538  5705 I FontLog : Package de.foxloader.app has no metadata [CONTEXT service_id=132 ]
+12-24 08:20:20.921  2292  2292 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:20:20.947  2538  5547 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://0ucnpol46Rtu_XamVQtK_GW2-_Mlzui2GtyD3YHZwCxWhjwQFTeTj0f8jyw-AsDNXdE6bXFjnhUitq6vyfNA5A==@de.foxloader.app/ was not found. Marking affiliation data as stale...
+12-24 08:20:21.027  2016  3151 I ActivityManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} from uid 2000
+12-24 08:20:21.102  2016  2033 I ActivityManager: Start proc 5846:de.foxloader.app/u0a87 for activity de.foxloader.app/.MainActivity
+12-24 08:20:21.124  5846  5846 I e.foxloader.ap: Late-enabling -Xcheck:jni
+12-24 08:20:21.143  5846  5846 W e.foxloader.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 08:20:21.666  2016  5046 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-24 08:20:21.666  2016  2031 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 08:20:21.666  2016  2031 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 08:20:21.666  2016  2031 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 08:20:21.666  2016  2031 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 08:20:21.666  2016  2031 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.foxloader.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 08:20:21.689  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/os/Trace;->TRACE_TAG_APP:J (light greylist, reflection)
+12-24 08:20:21.689  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (light greylist, reflection)
+12-24 08:20:21.693  5846  5846 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:20:21.712  5846  5846 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-24 08:20:21.712  5846  5846 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:20:21.764  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/graphics/Insets;->left:I (light greylist, linking)
+12-24 08:20:21.764  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/graphics/Insets;->top:I (light greylist, linking)
+12-24 08:20:21.764  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/graphics/Insets;->right:I (light greylist, linking)
+12-24 08:20:21.764  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/graphics/Insets;->bottom:I (light greylist, linking)
+12-24 08:20:21.781  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (light greylist, reflection)
+12-24 08:20:21.781  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (light greylist, reflection)
+12-24 08:20:21.790  5846  5846 I e.foxloader.ap: The ClassLoaderContext is a special shared library.
+12-24 08:20:21.808  5846  5880 E cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed_new": /data/user/0/de.foxloader.app/app_webview/variations_seed_new (No such file or directory)
+12-24 08:20:21.808  5846  5880 E cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed": /data/user/0/de.foxloader.app/app_webview/variations_seed (No such file or directory)
+12-24 08:20:21.814  5846  5846 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 08:20:21.822  5846  5846 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-24 08:20:21.832  2016  2033 I ActivityManager: Start proc 5885:com.android.chrome:sandboxed_process0/u0i2 for webview_service de.foxloader.app/org.chromium.content.app.SandboxedProcessService0
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;-><init>(Landroid/content/Context;I)V (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;->logEvent(Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;)V (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionStarted(I)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(II)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextSelection;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(III)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.895  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(IIILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:20:21.899  5846  5846 D Capacitor: Starting BridgeActivity
+12-24 08:20:21.911  5846  5846 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:20:21.914  5846  5846 D Capacitor: Registering plugin instance: WebView
+12-24 08:20:21.917  5846  5846 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:20:21.919  5846  5846 D Capacitor: Registering plugin instance: Loader
+12-24 08:20:21.935  5846  5846 D Capacitor: Registering plugin instance: Updater
+12-24 08:20:21.953  5846  5846 W Capacitor: Unable to read file at path public/plugins
+12-24 08:20:21.956  5846  5846 D Capacitor: Loading app at https://localhost
+12-24 08:20:21.973  5846  5908 D Capacitor: Handling local request: https://localhost/
+12-24 08:20:21.977  5846  5846 D Capacitor: App started
+12-24 08:20:21.978  5846  5846 D Capacitor: App resumed
+12-24 08:20:22.033  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/view/WindowInsets;->CONSUMED:Landroid/view/WindowInsets; (light greylist, reflection)
+12-24 08:20:22.078  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (light greylist, reflection)
+12-24 08:20:22.079  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (light greylist, reflection)
+12-24 08:20:22.079  5846  5846 W e.foxloader.ap: Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (light greylist, reflection)
+12-24 08:20:22.117  5885  5901 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 08:20:22.525  2016  2039 I ActivityManager: Displayed de.foxloader.app/.MainActivity: +1s470ms
+12-24 08:20:22.533  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:20:22.533  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:20:22.533  5846  5846 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->traceCounter(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:20:22.539  1967  1977 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen de.foxloader.app#0
+12-24 08:20:22.539  1967  1977 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen de.foxloader.app#0
+12-24 08:20:22.633  5846  5876 W cr_CrashFileManager: /data/user/0/de.foxloader.app/cache/WebView/Crash Reports does not exist or is not a directory
+12-24 08:20:22.985  5846  5925 I chatty  : uid=10087(de.foxloader.app) identical 2 lines
+12-24 08:20:23.115  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758343, pluginId: Loader, methodName: addListener
+12-24 08:20:23.115  5846  5941 V Capacitor: callback: 121758343, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:20:23.125  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758344, pluginId: Loader, methodName: addListener
+12-24 08:20:23.125  5846  5941 V Capacitor: callback: 121758344, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:20:23.127  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758345, pluginId: Loader, methodName: addListener
+12-24 08:20:23.127  5846  5941 V Capacitor: callback: 121758345, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:20:23.152  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758346, pluginId: Loader, methodName: addListener
+12-24 08:20:23.152  5846  5941 V Capacitor: callback: 121758346, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:20:23.153  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758347, pluginId: Loader, methodName: dirs
+12-24 08:20:23.153  5846  5941 V Capacitor: callback: 121758347, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:20:23.198  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758348, pluginId: Loader, methodName: addListener
+12-24 08:20:23.199  5846  5941 V Capacitor: callback: 121758348, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:20:23.200  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758349, pluginId: Loader, methodName: addListener
+12-24 08:20:23.200  5846  5941 V Capacitor: callback: 121758349, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:20:23.200  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758350, pluginId: Loader, methodName: addListener
+12-24 08:20:23.200  5846  5941 V Capacitor: callback: 121758350, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:20:23.220  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758351, pluginId: Loader, methodName: addListener
+12-24 08:20:23.220  5846  5941 V Capacitor: callback: 121758351, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:20:23.222  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758352, pluginId: Loader, methodName: addListener
+12-24 08:20:23.222  5846  5941 V Capacitor: callback: 121758352, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:20:23.224  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758353, pluginId: Loader, methodName: dmConfig
+12-24 08:20:23.224  5846  5941 V Capacitor: callback: 121758353, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:20:23.226  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758354, pluginId: Loader, methodName: dmList
+12-24 08:20:23.226  5846  5941 V Capacitor: callback: 121758354, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:20:23.289  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758355, pluginId: Loader, methodName: logins
+12-24 08:20:23.289  5846  5941 V Capacitor: callback: 121758355, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:20:23.292  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758356, pluginId: Loader, methodName: addListener
+12-24 08:20:23.292  5846  5941 V Capacitor: callback: 121758356, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:20:23.292  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758357, pluginId: Loader, methodName: getShared
+12-24 08:20:23.292  5846  5941 V Capacitor: callback: 121758357, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:20:23.389  5846  5925 I chatty  : uid=10087(de.foxloader.app) identical 1 line
+12-24 08:20:23.473  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:23.632  5846  5908 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:20:23.932  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758358, pluginId: Loader, methodName: addListener
+12-24 08:20:23.932  5846  5941 V Capacitor: callback: 121758358, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:20:24.948  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758359, pluginId: Loader, methodName: clip
+12-24 08:20:24.948  5846  5941 V Capacitor: callback: 121758359, pluginId: Loader, methodName: clip, methodData: {}
+12-24 08:20:26.295  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758360, pluginId: Updater, methodName: info
+12-24 08:20:26.295  5846  5941 V Capacitor: callback: 121758360, pluginId: Updater, methodName: info, methodData: {}
+12-24 08:20:26.386  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758361, pluginId: Loader, methodName: dmAdd
+12-24 08:20:26.386  5846  5941 V Capacitor: callback: 121758361, pluginId: Loader, methodName: dmAdd, methodData: {"url":"http:\/\/10.0.2.2:8123\/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip","parts":8}
+12-24 08:20:26.388  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:26.394  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:26.450  5846  5971 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.495  5846  5971 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:26.515  5846  5971 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:26.529  5846  5974 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.543  5846  5975 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.559  5846  5976 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.570  5846  5977 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.583  5846  5978 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.589  5846  5979 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.590  5846  5981 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.593  5846  5985 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:20:26.748  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:27.538  5846  5971 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:27.541  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758362, pluginId: Loader, methodName: dmRemove
+12-24 08:20:27.542  5846  5941 V Capacitor: callback: 121758362, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100426386_1","deleteFile":false}
+12-24 08:20:27.550  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:27.584  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:27.672  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5000|null|10087,booleanState
+12-24 08:20:28.786  5846  5997 D ProfileInstaller: Installing profile for de.foxloader.app
+12-24 08:20:28.879  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758363, pluginId: Loader, methodName: dmAdd
+12-24 08:20:28.881  5846  5941 V Capacitor: callback: 121758363, pluginId: Loader, methodName: dmAdd, methodData: {"type":"hls","url":"http:\/\/10.0.2.2:8123\/ts\/master.m3u8","name":"Stream ts","ext":"mp4","kind":"video"}
+12-24 08:20:28.882  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:28.885  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:28.895  5846  5998 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/master.m3u8'
+12-24 08:20:28.918  5846  5998 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/index.m3u8'
+12-24 08:20:28.961  5846  5998 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:28.997  5846  6000 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s001.ts'
+12-24 08:20:29.045  5846  5999 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s000.ts'
+12-24 08:20:29.063  5846  6001 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s002.ts'
+12-24 08:20:29.063  5846  6003 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s003.ts'
+12-24 08:20:29.068  5846  6002 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s004.ts'
+12-24 08:20:29.069  5846  6004 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s005.ts'
+12-24 08:20:29.096  5846  6000 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s006.ts'
+12-24 08:20:29.117  5846  5999 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s007.ts'
+12-24 08:20:29.123  5846  6002 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s008.ts'
+12-24 08:20:29.125  5846  6004 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/ts/s009.ts'
+12-24 08:20:29.166  5846  5998 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.241  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.548  5846  5998 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.589  5846  5998 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.594  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758364, pluginId: Loader, methodName: dmRemove
+12-24 08:20:29.594  5846  5941 V Capacitor: callback: 121758364, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100428881_2","deleteFile":false}
+12-24 08:20:29.596  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.599  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:29.697  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5001|null|10087,booleanState
+12-24 08:20:29.872  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758365, pluginId: Loader, methodName: dmAdd
+12-24 08:20:29.872  5846  5941 V Capacitor: callback: 121758365, pluginId: Loader, methodName: dmAdd, methodData: {"type":"hls","url":"http:\/\/10.0.2.2:8123\/sep\/master.m3u8","name":"Stream sep","ext":"mp4","kind":"video"}
+12-24 08:20:29.875  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.878  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.882  5846  6015 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/master.m3u8'
+12-24 08:20:29.895  5846  6015 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v.m3u8'
+12-24 08:20:29.903  5846  6015 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a.m3u8'
+12-24 08:20:29.909  5846  6015 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:29.915  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v000.ts'
+12-24 08:20:29.928  5846  6016 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v001.ts'
+12-24 08:20:29.933  5846  6019 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v002.ts'
+12-24 08:20:29.933  5846  6020 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v003.ts'
+12-24 08:20:29.936  5846  6018 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v004.ts'
+12-24 08:20:29.936  5846  6017 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v005.ts'
+12-24 08:20:30.007  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v006.ts'
+12-24 08:20:30.018  5846  6019 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v007.ts'
+12-24 08:20:30.025  5846  6018 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v008.ts'
+12-24 08:20:30.028  5846  6020 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v009.ts'
+12-24 08:20:30.045  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a001.aac'
+12-24 08:20:30.046  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.052  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a002.aac'
+12-24 08:20:30.056  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a003.aac'
+12-24 08:20:30.062  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a004.aac'
+12-24 08:20:30.063  5846  6018 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a005.aac'
+12-24 08:20:30.067  5846  6018 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a006.aac'
+12-24 08:20:30.068  5846  6020 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a007.aac'
+12-24 08:20:30.068  5846  6021 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a008.aac'
+12-24 08:20:30.077  5846  6020 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a009.aac'
+12-24 08:20:30.078  5846  6018 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a010.aac'
+12-24 08:20:30.083  5846  6017 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a000.aac'
+12-24 08:20:30.092  5846  6015 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.511  5846  6015 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.528  5846  6015 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.529  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758366, pluginId: Loader, methodName: dmRemove
+12-24 08:20:30.529  5846  5941 V Capacitor: callback: 121758366, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100429874_3","deleteFile":false}
+12-24 08:20:30.530  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.535  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:30.640  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5002|null|10087,booleanState
+12-24 08:20:30.841  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758367, pluginId: Loader, methodName: dmAdd
+12-24 08:20:30.841  5846  5941 V Capacitor: callback: 121758367, pluginId: Loader, methodName: dmAdd, methodData: {"type":"hls","url":"http:\/\/10.0.2.2:8123\/br\/master.m3u8","name":"Stream br","ext":"mp4","kind":"video"}
+12-24 08:20:30.843  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.845  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.850  5846  6029 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/master.m3u8'
+12-24 08:20:30.854  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.855  5846  6029 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m3u8'
+12-24 08:20:30.874  5846  6029 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m3u8'
+12-24 08:20:30.892  5846  6029 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:30.914  5846  6029 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.925  5846  6029 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:30.942  5846  6035 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.942  5846  6034 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.943  5846  6033 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.943  5846  6032 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.977  5846  6030 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.977  5846  6031 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:30.979  5846  6035 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:31.015  5846  6030 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:31.019  5846  6033 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:31.030  5846  6032 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/v.m4s'
+12-24 08:20:31.037  5846  6034 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.049  5846  6034 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.051  5846  6031 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.056  5846  6034 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.087  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|2147483647|ranker_group|10087|ranker_group,booleanState
+12-24 08:20:31.091  5846  6034 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.091  5846  6031 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.091  5846  6033 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.092  5846  6035 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.092  5846  6032 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.095  5846  6030 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.102  5846  6033 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/br/a.m4s'
+12-24 08:20:31.129  5846  6029 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.302  2016  5919 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/de.foxloader.app-S_PDXaPoRxTXcVk0EoEXTA==/base.apk pkg=de.foxloader.app isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/de.foxloader.app-S_PDXaPoRxTXcVk0EoEXTA==/oat classLoaderContext=PCL[]
+12-24 08:20:31.303  1757  2091 V installed: DexInv: --- BEGIN '/data/app/de.foxloader.app-S_PDXaPoRxTXcVk0EoEXTA==/base.apk' ---
+12-24 08:20:31.310  6041  6041 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/de.foxloader.app-S_PDXaPoRxTXcVk0EoEXTA== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-24 08:20:31.506  5846  6029 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.526  5846  6029 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.528  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758368, pluginId: Loader, methodName: dmRemove
+12-24 08:20:31.528  5846  5941 V Capacitor: callback: 121758368, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100430842_4","deleteFile":false}
+12-24 08:20:31.530  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.536  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:31.639  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5003|null|10087,booleanState
+12-24 08:20:31.750  2292  2292 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:20:31.767  2167  5869 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:de.foxloader.app flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 08:20:31.799  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758369, pluginId: Loader, methodName: dmAdd
+12-24 08:20:31.799  5846  5941 V Capacitor: callback: 121758369, pluginId: Loader, methodName: dmAdd, methodData: {"type":"mux","url":"http:\/\/10.0.2.2:8123\/v.mp4","audio":"http:\/\/10.0.2.2:8123\/a.m4a","name":"Bild und Ton","ext":"mp4","kind":"video","sub":"TikTok"}
+12-24 08:20:31.800  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.802  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.811  5846  6064 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:31.815  5846  6064 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:20:31.819  5846  6064 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:31.821  5846  6065 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:31.821  5846  6067 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:31.825  5846  6066 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:32.017  5846  6071 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:20:32.028  5846  6064 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:32.215  6041  6041 I chatty  : uid=50087(de.foxloader.app) /system/bin/dex2oat identical 9 lines
+12-24 08:20:32.271  5846  6064 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:32.281  5846  6064 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:32.285  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758370, pluginId: Loader, methodName: dmRemove
+12-24 08:20:32.285  5846  5941 V Capacitor: callback: 121758370, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100431799_5","deleteFile":false}
+12-24 08:20:32.289  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:20:32.292  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:32.392  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5004|null|10087,booleanState
+12-24 08:20:32.712  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758371, pluginId: Loader, methodName: download
+12-24 08:20:32.712  5846  5941 V Capacitor: callback: 121758371, pluginId: Loader, methodName: download, methodData: {"id":"mp3t","url":"http:\/\/10.0.2.2:8123\/lang-dash.m4a","name":"fox","kind":"audio","ext":"m4a","chunked":false,"toCache":true}
+12-24 08:20:32.714  5846  6091 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/lang-dash.m4a'
+12-24 08:20:32.717  5846  6091 V Capacitor/LoaderPlugin: Notifying listeners for event progress
+12-24 08:20:32.848  1757  2091 V installed: DexInv: --- END '/data/app/de.foxloader.app-S_PDXaPoRxTXcVk0EoEXTA==/base.apk' (success) ---
+12-24 08:20:32.856  2016  5919 I BackgroundDexOptService: Pinning optimized code {com.google.android.gms, de.foxloader.app}
+12-24 08:20:32.895  5846  6091 V Capacitor/LoaderPlugin: Notifying listeners for event progress
+12-24 08:20:32.897  5846  5912 D Capacitor: Handling local request: https://localhost/lame.js
+12-24 08:20:32.920  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758372, pluginId: Loader, methodName: pcmOpen
+12-24 08:20:32.920  5846  5941 V Capacitor: callback: 121758372, pluginId: Loader, methodName: pcmOpen, methodData: {"id":"mp3t","path":"\/data\/user\/0\/de.foxloader.app\/cache\/conv-mp3t.m4a"}
+12-24 08:20:33.035  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758373, pluginId: Loader, methodName: fileOpen
+12-24 08:20:33.035  5846  5941 V Capacitor: callback: 121758373, pluginId: Loader, methodName: fileOpen, methodData: {"id":"mp3t","name":"Fuchs Lied","kind":"audio","ext":"mp3","sub":""}
+12-24 08:20:33.037  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:33.038  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758374, pluginId: Loader, methodName: image
+12-24 08:20:33.038  5846  5941 V Capacitor: callback: 121758374, pluginId: Loader, methodName: image, methodData: {"url":"http:\/\/10.0.2.2:8123\/cover.jpg"}
+12-24 08:20:33.040  5846  6099 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/cover.jpg'
+12-24 08:20:33.097  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758375, pluginId: Loader, methodName: pcmRead
+12-24 08:20:33.097  5846  5941 V Capacitor: callback: 121758375, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:33.493  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758376, pluginId: Loader, methodName: pcmRead
+12-24 08:20:33.493  5846  5941 V Capacitor: callback: 121758376, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:34.246  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758377, pluginId: Loader, methodName: pcmRead
+12-24 08:20:34.246  5846  5941 V Capacitor: callback: 121758377, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:34.987  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758378, pluginId: Loader, methodName: pcmRead
+12-24 08:20:34.987  5846  5941 V Capacitor: callback: 121758378, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:35.664  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758379, pluginId: Loader, methodName: pcmRead
+12-24 08:20:35.664  5846  5941 V Capacitor: callback: 121758379, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:36.354  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758380, pluginId: Loader, methodName: pcmRead
+12-24 08:20:36.354  5846  5941 V Capacitor: callback: 121758380, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:37.382  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758381, pluginId: Loader, methodName: pcmRead
+12-24 08:20:37.382  5846  5941 V Capacitor: callback: 121758381, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:37.963  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758382, pluginId: Loader, methodName: fileWrite
+12-24 08:20:37.982  5846  5941 V Capacitor: callback: 121758382, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"SUQzAwAAAAFZb1RJVDIAAAAfAAAB\/\/5GAHUAYwBoAHMAIABMAGkAZQBkACAAEyAgAMQAVFBFMQAAAA8AAAH\/\/k0AcgAuAEYAbwB4AEFQSUMAAGyjAAAAaW1hZ2UvanBlZwADAP\/Y\/+AAEEpGSUYAAQEAAAEAAQAA\/9sAQwAEAwMDAwIEAwMDBAQEBQYKBgYFBQYMCAkHCg4MDw4ODA0NDxEWEw8QFRENDRMaExUXGBkZGQ8SGx0bGB0WGBkY\/9sAQwEEBAQGBQYLBgYLGBANEBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY\/8AAEQgCWAJYAwEiAAIRAQMRAf\/EAB0AAQACAwEBAQEAAAAAAAAAAAAHCAECBgUEAwn\/xABaEAABAgMDBggMAgQJCAoDAAAAAQIDBBEFEhMGISIxMkEHFEJRcXKDwggVIyQzNEVGYYWxxFKhFmKBkSU1U1RzgpKT0Rc2Q2OEssPwGERVdKKjwdPi4yaz8f\/EAB0BAQACAgMBAQAAAAAAAAAAAAAGBwUJAwQIAgH\/xABJEQABAgMDBQ0GBQIEBgMBAAAAAQIDBREEITEGEkFRgQcIEyIyNDdhcYOxs8EVRIKRwvAUIzNCoRbRF1Lh8SQlU2JjclRzktL\/2gAMAwEAAhEDEQA\/AKxTD8qrQyvm7JyfbiYULjD1fhtZBY1qK974j6NY1Odyom4\/ZJbhL8eeKVgt4xxTj9\/yGBxe7XGxa4dynKvUrmrU6uxY0pMty3sF0klpzk4lnzEGyUiLDfOwoD0iRmMcnKubk0vwotDruNWb\/ka\/QTxSnjunjH9FuMLj8X47j4GJrxMHk+kpnumGysyztU7tKRYsOrc65qrnZqORFV2jiphgiXYoXIyzWiWWiNDg2hyUV2CqmCqiJ2\/dCFrYtTLawZ9knasRsCI+EyPCo2HEZEY5Ktexzate1edqqgse1MtretB8nZURseIyE+PFq2HDZDY1Kue97qNY1Odyoh2eVkTikrkBYsisDJ+2JGamJri01FvNstsaZbEgYr3Iupt1VRyXkTO5DTJWI+alcv7FnlgZQWpPTUtNcWlot1tqNgzDokfCe1E1tvKl1LypsoYXhWcDwnBJWtMP+7Nr2U42OGml58+17fwmZ+Kf\/wDpdVadtbsDwMDhM8eeKcJuPxTj9\/yGDxe7XGxq4eHTlXqVzVqedbFp5bWDPsk7ViNgRHwmR4So2HEZEY5Ko9j21a5q87VVCZ1mrNXgX\/QDxUnjqnjH9FOMLj8W47xjAxNeJg8n0lM904XKya4lKZA2JIugZP2xIzUea4rNRbzbMSPMtiQMV7kXU26qo5LyJnchwWS0pGiZroCJxlTDFERVR\/Yq3aUvxU548yt7G5zbU\/BF5S4rdTtTH0OSse08tren3ydlRGx4jIT48VVbDhshsalVe97qNa1Odyoh6OBwmePPFOE3H4px+\/5DB4vdrjY1cPDpyr1K5q1PcyTmuOymX1iTzoGUFsT01AmuKysW6200gTLokfCe1E1tvKiNS8qZ2od0k1ZqcC\/6AeKk8dU8Y\/opxhcfi3HOMYGJrxMHk+kpnui1WlIMTNbAReMiYYIqIqv7EW7Ql2KCzzG3xG5zrU\/BV5S4otKdq\/aEMWzamWtgTzJO1YjYER8NkeEt2HEZEY5Ktexzatc1edqqgsa1MtbfnnydlRGx4jIb48VbsOGyGxqVc97nUa1qc7lRDpcvYHGsnsisjJGzuJWuyLNv8TrFvRJRs1HR8CE97qaV27tKjk1uRBkFA4rk\/lrkZPWdx213xZR\/iZIt2JNtlY6vjwmPbXSu3tlVcutqKdrhGfh+E4NM6tMNGdm53ZTjY0pp0nX9qzHhuD\/EvpT\/ADLjStPT0PLwOEzx54pwm4\/FOP3\/ACGBxe7XGxq4dynKvUrmrUYHCZ488U4TcfinH7\/kMDi92uNjVw7lOVepXNWpK3GrN\/yLfoB4pTx1Txj+inGFx+Lcd4xgYmvEweT6Sme6ONWb\/kW\/QDxSnjqnjH9FOMLj8W47xjAxNeJg8n0lM90xn45f+gnLzcP2\/wDU\/wDX+P8AuO9+Ntv\/AMt+FeWuP+Xt+6HhcFVp5a2TwtS2TttxUhy89A4w5iNhRGRmYT3w3siMRUVvxa6m4sSQnkrHlpbLDIKwUk\/Fs7JttKPGslYjoj5KFHV8SCx7l5Vzcul+JEqTYQTK1UdamvRubdo00cqIu1ERU6jw9u5qrsp3RHOznOY1VVcVWlL100S7YAARUpsAAAAAAAAAAAAym0nSWUg+rs6qFa02k6SykH1dnVQi2U3Jh7fQv\/cO98+D6jcAESL\/AAAAAAAAAAAAABvUp34dfuD8w+1Lib1Kd+HX7g\/MPtS\/t7B0kS3vPKeYuc8zf96UKdIirWmegVFSlUpUnrwbdnKb\/Zv+KPCS2cmf9p\/4RtH\/AKtd7d9i8Dd\/mr\/21wp6lYe0P+L\/AAubt2VIEABNzIgAAAAAAAAA3henZ1k+pobwvTs6yfU+X8lT7h8tO0sompDJhNSGSqz3zB\/Tb2IAADkAAAAAAAAAAAAJK4Jva3Y98kojXgm9rdj3ySiATjnj9nghqg3yfSFMO78tgABjCiAAAAAAAAAAAAAAAD+cGWKr+mk10M\/3UPFZEWus9jLH\/O+a6Gf7qHgbyi7Kn5DOxPA2p5Qr\/wAytP8A7u8T7mKvOfsinnsfcPqZGY8+nNVDAPafq+WZG3riHyx5WJB\/o\/xn3s3H0ocXCq04eGc05\/Om8VXnU9uPJQ41\/wDlPxnnTNnx4CvXbh\/jOdkVrjtNtCO6j5Krziq84ByHNUyiqq61PUsewrTt60XyllS+M9sJ8eKt9IbITGpVz3vcqNa1Odyoh5aJpJUk\/g1mJSZyKyssHinjOcm+JTEKykesOJOwoEZYkZjHJyrm5NL8KLQ4LVFdBhZ7UreifNUSuytdhzWdiRH5rvvT\/OB6PBHYlp2Dw7WZJWrL4ESJBdHhLfSIyJDdBe5r2Paqtc1edqqhaUhPJWPKy2V+QdhJJ+LZ2TbaUxFslYjoj5KFHV8SCx7l5Vzcul+JEqTYVFlhFdGtTHuSnFp8nOSvYtKp2nkfdvhozKLNb\/kb97AACIlOgAAAAAAAAAAAGU2k6SykH1dnVQrWm0nSWUg+rs6qEWym5MPb6F\/7h3vnwfUbgAiRf4AAAAAAAAAAAA3qU78Ov3B+YfalxN6lO\/Dr9wfmH2pf29h6SJb3nlPMXOeZv+9KFOUVU1KqBVVdaqoBt8zG1rS8gJkZ9x2HBnYtm5Q8KNmWTasrxmTjYt+HeVt6kJ7kztVF1t5yW+Ezg0yJye4LbUtWyrF4tOQcK4\/Hiuu1jMauZz1TU7mIrM8rLLLrfCl0VrlfEpRUpS9aJpOnHt0ODFbBcl7sPnQrmACWHcAAAAAABvC9OzrJ9TQ3henZ1k+p8v5Kn3D5adpZRNSGTCakMlVnvmD+m3sQAAHIAAAAAAAAAAAASVwTe1ux75JRGvBN7W7HvklEAnHPH7PBDVBvk+kKYd35bAADGFEAAAAAAAAAAAAAAAH89spMm7YtHKWPMy0qjmORLrlc1vJRN6nkfobbypXiTf71n+JKedc4op5phziMxqNREuN3lr3Opfao77REe+rlVVvTFVrqIr\/Q23\/5kz+9Z\/iZ\/Q23\/wCZt\/vWf4kp5ucZuc+vbcbUn3tOv\/hhLf8AqP8Amn\/8kZwMlco2J6k25\/SsPWs3I7KO0ppknAsxHx31utxoaJmz61ciajtt4op8Pm0V2hK7f7nBF3KpY5t0R6Lru\/seXD4HuESImbJ5P2TcH\/3D7WcCnCY\/3eRf9tl\/\/cOuyey4tawVl5dImPIQr3m2i2
+12-24 08:20:37.999  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:38.142  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758383, pluginId: Loader, methodName: pcmRead
+12-24 08:20:38.143  5846  5941 V Capacitor: callback: 121758383, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:38.809  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758384, pluginId: Loader, methodName: pcmRead
+12-24 08:20:38.809  5846  5941 V Capacitor: callback: 121758384, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:39.490  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758385, pluginId: Loader, methodName: pcmRead
+12-24 08:20:39.491  5846  5941 V Capacitor: callback: 121758385, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:40.188  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758386, pluginId: Loader, methodName: pcmRead
+12-24 08:20:40.188  5846  5941 V Capacitor: callback: 121758386, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:40.854  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758387, pluginId: Loader, methodName: pcmRead
+12-24 08:20:40.854  5846  5941 V Capacitor: callback: 121758387, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:41.523  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758388, pluginId: Loader, methodName: pcmRead
+12-24 08:20:41.523  5846  5941 V Capacitor: callback: 121758388, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:42.183  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758389, pluginId: Loader, methodName: fileWrite
+12-24 08:20:42.201  5846  5941 V Capacitor: callback: 121758389, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAN09JbQhP7GaBuwuhSb\/UiEJ2JBC\/sZsohpyCBv4ypWAADAaAFUwJcBYMD2AgTB4wR4xa4dTO6yJNDGQAQ0wecAaPKTDLHIEOZircZsWIoyoHMyOdNPPYSW3HTbpVRCrHMzPnCzplbOydyNj0\/I+GXkWeZec4Xl8\/zeU+ZfVns+fTaJPpxeEXv8OcO\/W9MvsmCYuBEufEetQUSQAGng4AMRCzJh40s9OMeDBQwTExeBF\/N0xCjTBzRkED+l5AxEbADRWCQMDOw\/AWsgBOG6NNHXXoPU13bZSZuMYoLiGkFBV1BQSny7LV3YxB58+WbwOxCAN74ugVfqreJlJUdDyUVIiJOKrrS95FBgKoEoYA8B8gQHCMBVEATBXmAoysB6vMGCERDAuQc0670OcYjtx854KDfYmU3so8bv19lMxnjES1wQNHH4zvDOeqkcz2Bm9Jaab0nnjdpYjIJCeHKVlI0z8kXM5gp8Q5NoWaJTDm02JyohUmZmP+ac\/hGPO5eoJ+MNJeoSm108ITZlnp4HAREOBCOaABG4h56QoYO+AkGR2G7B2XYFCYS2SqmBOhPZgPoGYYBkAvmALgFhgAgAqDQARNF8JBCpazRXk2vNlODho+aSqhseTgU3KDSFJ\/F15iqRGT\/1+ECJ3cqZn0iz\/6xo+0Jsb\/2JNAbtQfSYcHXm9+huyBjCc7B0O4V325emudN7Ph1I9MQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN04EYwov7GaByIohRa\/kkEhmRBE\/sxoovMiCB\/Y1RYAwEUAgBQHqYGuAEmDXALhij4TadSKGgGLWgRpg4gDMei9mlu5jjQAWMwInZBQypKpdhIffNfhRLEttIQJRj0lRiwlni4PIGPaKJYL458aHDARawDsY2czCQuOlVTFYda9kaiEqRc0kYEOWSo6afEzAIPF2QMGMgHNSeO1dMDxBZDFAmvg2YUIKMDXFHzCWQXkwKUB2P7M2UjGDLxLpl1Wms58\/+9\/L9\/3Ws9\/f6KGw0EwWWJTVLHWlyJAJpRI0iNJV7Bs\/CF9Qka9FyXmFyY5BCyog5CgNWKjUNOZRLeAbpKoYDAfgKkwHEEAMCIBvTA6Q+4wr5dnNeCd\/jC\/hB0wKMGkMntzcw86QXOXJj9AoaTX6UuHd\/\/vaJp9r1TSU7trwgkkFaTXaed2divs722jaumnPbpO\/qKbf85X1+yq+5GNnmn3v+8t9bvetdPPq3vHzmbu+6pXfF7qWz9\/31\/hu\/Xp2nOzbX9M\/19d2rcVP4BMIAgAwMAFQuATCABHAIEEYBACGmBOhmRiImx8a0mKyGBBCB5ikoL6YKCBAHDHJoI0Y8DgoWRFanBcass5J0n7CitFIFv6n46zQjFlbuPEL6tJOESmRxpwiK5lkAMewO1M1nc78hHTY57G0OU9qZg2KMJlLktpWnlvoJTpOL0IOWb9iXXS7UzOP0b7ME6TEFNRQMACQgABAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN05IfQgv7GaBu4UhRb\/0iEZGRAg\/sZsomL6CBz4yp8AeAXDAcwD8wNwCkMHHBpTFZCiY7Gg0DMX0B3DB7QO0\/i8N2kDV3UzhqNbKg4DlAcJXI+ZoZ+xm7ioTL9mdpXIT+8fYEaeeOs0hcc5xligoEJJJioygowcJWtdYsRi4jcFxUw55Wth1vf2bDdJFZAw1KGARuIQkGDRgpqYsyGX55gLgSsYKLOFGKUCIBgmQM0fngeZngICidDg+GgRSaY468TrBsekeaLJJTI1pQMkSAeKFW+sq0a25go29p9zTi0P6RSk5ROpckmpLcvaeIMLywGJgN9cq1ZEiMIC4nYUeKmBXgYRgYgIWYIuDeGEBB7Zi+K40eKG67mM6iAhg6wL2b60GeIJyLcck6n3mYcnQLKvzWnHRQf9dSdsERkrY6rGFM+SMaAh0wg4IlpI5rnp2iVMsMbUfdwt1s8iSvgkp6AgTErEgQz074FFFTLRoIZrDc5hBMVnztlI2IopmU9Qy+hJ8+DX5CDGKwnA7pAADAYZMNDQxyXTMieNYzEwXIMiMYDyQDdVhhQwogamMUhBSDA+QFMwF4AWAQCeGADAkABqWLvcuWZwgkzIUZHLKcK5nVU9SIo8pfCQp2GXBczGzLfBlvSHI57aoVR+H92puhUiyQ3Fc865ryFqZPRaP\/Hvx7GjSZrxxH9hKx\/OU0PC4GSs4BAtMmIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07NDQgv7GaJvQvhSb+MqEK2TBC\/sZoobMeDJv4ypIALgGJgIgEAYFKCEmCyBOxiJZ3mccimNGJlhW5gywJwfLnnBwZuy4a2onIDYsORcQcSlJ\/OYTXPkORYqBgaqUZjIzrFJzieV+rLP5\/+\/kGudK++bnJ\/\/fSncjhnab7Atc8aa8ipK5\/g61ettO15xmOvvzv5WV00gAMsAwGYgHGTkppSMcbHmCfAuhi0KtkbgUGMGDlDBRhK4LIYCGAymAEAEgXACUZF5uA\/8bsWy5Mi+tMzNFRRdtFG4TKSGN3e+P0bUtKNchVSe080a+62UvaAEywbUaOj2H9yWFpqfe4acYOn5IAMMCaAkzAxwLAwTIEVMJJCYjGxjo89\/xKmMd4CYTCPwLQ9oYMIfDPos0+KOMPggdh4BleRW2C\/ZWrEwdCZyFhBVEBnlItYZ5GRZNosjxzys2e1NgUyh6EQ7VBeLwRIN\/anPJOE20NjYMUj64Pb1s92c6\/7w5NfUjfimRlvb5w0p5+XRmHyYGRIEWFwEcGch5shEd2emDVAORj+oaic9UDIGEKEKxgQYRIYCABWmALgJhgAgBGCQAwvKsFBs\/CZ4hT+l281qGg4fqUgADkp4jYKf8MlqZRqlLofK\/ITJ+LYjsM7BMmU9f8u8WGGv508rlpVzPW5n+WxWXxbSS3XPy9VMinEeSPFMf86NvSJhMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAP86AnQgP7GaJz4VhAa\/okUXmJBA\/wpoojJiCBv4ypMAdAWACBVmAmAoRgZYXeYVAjjGrKLXZhdgY8YIWCtnZZBvzEcObm3Ex2YMRF8mFk9n58\/TazO9MpYU6kPLPzhfQZnxsy5wSXPWdgEWNLLIr2dxW9zq937oyN6T8bsdV9cEvfxLav3O\/9sEdX\/BBpef\/+TGdACEBgcZM6AN0VP3SMEuBTzGH2rE3xQIPME4GTDCPAcQwKoCROK+M4bMSGLarDRmmlt8lV3G+vcrCXR35W1s7\/evnZo0cyJ+jNYN2xtzWvVg\/+lSXElbH5p\/DvmHdekd+0ObfyEkkr8PT+4e\/xP5YumfcAImBEgMhgZQCyYKeA4GFEAeJjx4yIfvuPPmQqgahhTAAoclR5llVghSGCk+YpJKCaOh6xZFNcplkO52OpSkVJFczJWhq2KjOVnelWM5slmboSyUHiIlsjpdnaxrCySRsxrXop1FlYzjw4Q7lNMptWYcSCK91o8qnLuVWZDnIUzOpXFjbu5kowgFlgarDQABwKIAQhMFPDFHU0X4MDcC8zFMc5c2wgTXEQo4YmoDcGCcASpgQoCIYCAAQmAPgBQGAGUKmzSSM2ksOKQn+8cEUOwq5xp3yYTnLXF2ncweKRhuqhO9zWeW0cRnuyNo6ksP4uu4IyUhiYuVjcexbjnDhaJDGgyuXTH2H333c8pcd7G6cGCqa8QomIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN079Fwgv9GTJuw+hRb+IqkHlxBA\/wZsocKCCBz4ypQA
+12-24 08:20:42.207  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:42.253  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758390, pluginId: Loader, methodName: pcmRead
+12-24 08:20:42.253  5846  5941 V Capacitor: callback: 121758390, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:43.028  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758391, pluginId: Loader, methodName: pcmRead
+12-24 08:20:43.028  5846  5941 V Capacitor: callback: 121758391, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:43.734  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758392, pluginId: Loader, methodName: pcmRead
+12-24 08:20:43.734  5846  5941 V Capacitor: callback: 121758392, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:44.422  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758393, pluginId: Loader, methodName: pcmRead
+12-24 08:20:44.422  5846  5941 V Capacitor: callback: 121758393, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:45.135  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758394, pluginId: Loader, methodName: pcmRead
+12-24 08:20:45.136  5846  5941 V Capacitor: callback: 121758394, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:45.803  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758395, pluginId: Loader, methodName: pcmRead
+12-24 08:20:45.803  5846  5941 V Capacitor: callback: 121758395, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:46.466  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758396, pluginId: Loader, methodName: fileWrite
+12-24 08:20:46.483  5846  5941 V Capacitor: callback: 121758396, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAN079Fwgv9GTJuw+hRb+IqkHlxBA\/wZsocKCCBz4ypQAwEYB1MArAvjAFAVkwAsMWMA6SizC8l74wq0sw0VYxhKkxpDMFIIRHURLoVgxB4w7ER6+fnkp9IOSacTq2Ry2\/TUwel\/Jz78nFP4n2djw45ZGZZlD5lJfPt4p\/0s29qC87Ol3q\/fn8eb+dlsSajbBb9s+kJ8rn6wCE0qBAhGQIZGEsJjWUYBeEogCclMH+ELTBCQIMw8oBaMDSAGzAUQAQFAIIcALIWsedSITeV0bNZH1HBHZZ5hxkZeh724z2pWAESj1tHHg1W1AsPoRoYwULI7n6VBraKMc56iWhfZTJzJkrKlUSZgMwBGYFyACmChAMxhQIJaY7oO8H7IE25kHwLwYVKBvnSG0aMYBlFUmJk4Y9IyAeIT9TK5HoROVwjojQ0SpQZkfAeeSXpQ1ByfcEXnSUj+54xPaSaMjy\/nA3YcfJykKOkJb98tWVW4WTXMZK1xy7oXE+ThifOlDNPuClQTOcHK+LzxmQkgDAAaMLjcxgXjLKlNPTgwUUNVMUw1KTZAxkMwmcXNMVeA\/zBDgDQwGsAHDAFgaAIxoAET7XQ7EvqHmXrt\/SQsgz8Q3pbXfcYi7RF1vTriLHOoS98jcoRw8VYjBn8nf7LCyPfI8lvO23Xnghwv7p4PVuAjWwTygA7qA6UYt5OaU1p\/KSX07HpiCmooGABIQAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN06YaQpP7GaBlwUhRb\/0iEnWZBC\/wxpohMyCBv4ypaQADAUwGowFIChMBtBGjAzAoUwnU9ANTvTcTCswqIwKIEBFV4ibTXxg1ghOVBR4ikIoYyyL3v+ehuVqqtJdwlBYWjwcNDVlonbVDyet6xABmxZrzaWH1AJMTGSODrRefek+cJ6hdSRiTbntNZAm8XasJJRhZgGtgAAMPEzJio0lROInjBMQa8xVRmBNqJDZzB0RcU6sUkxeFowXB8CAMj2wBrbsRinMjU24qoFSQscSSrLq6KipcchbTk2SEEIWnqtVV7DwoXWPgV7Dyb27zRBTvsdFngVtGu5TSGAYgCZgRgDwYImCHmEZBSBjUZ9Gey6nnGOrhbZhNALAdHhJqtgmiEsZjRJpgdhAghtB1Nvf\/Yrdbbmn9z2zTGeC0EwhJQFXfWQu375DZ\/2tXfdfWeehGNu60y5bNL67y1eo+54Lzv32f32P3xlozk\/yXWR83b9ofv327ynlo85D315fa\/lN3su3gqsc4uX187GJeIlA4gMnDTRiI3tDPedjB8wREyQ4n5O0HCqTChSY0wYQJvMAbAxDACAFcAgFAUAERUACVRdCQRa8Z+YqFJwzH5l6SDbkM5HmnnBx6pZHZjgl+lJKC2SYimp987T\/NCQ6\/ppoXhHbOw9GhtZgtKpIzlcoWHVOdLl\/xTfUJ4rFmakz\/5WQveYQJW0mIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07VMwgP7GaJ2A4hAf4JGUGi9CE\/sxooTJiDFv4ypMBuAdzAhQJ4wMgELMF9CWjEeDms5SBJYMTiCbTBZQNQ2wdMJODTE009SOIHhIZh4BbIuklv+zU3J\/4eksdOdnNJaUC\/+kfrf1PmRGn7JyWH76z+ZNMpzYrfLnlXUkJuTOuf5Y37re4zu7d1hn0aKtCfMY\/WxHdILCQAKLADwkAigICGMCGALzBRwPgxmRYgOCfBRjBXRq8+D1TSaUMcEEwuHDAgJLZLCyqzLrLujnpVGPpufZJpacrh3\/zKvfJOukq5p\/n8Ft\/Lb1f8y3K\/\/cJ+GXNfLXI\/\/0Lvq3MBCKe+6PPtqQ01+s9KQCM812hcA+MAxAkTAigSAwTcKpMPSQFjfelJExDYLkMFvBST1tA4R6N\/UTZEQ58UGieKJxry7RuNLvkoJ86RKRMTlFgdq2OaftoEbg7n9EkB+J38tnzPNdm8vGdv3wqK\/Qfo3Zj7f3S3uTD\/DYFmKklXuEf6TLluHO7pCy+9VsX75V0HfqfRCywEBzARIwopMhVDUr8wPMJSMVWqgDbXw+IwGcVRMPrBrTBAQIwwGoA\/MAzAHDAFgAkDABSVsKmY1Sov5Q5fyV+kflEEEKczMjY5viD67XMi4Wa6\/SSzJTpC4fF78Om+Z\/xpZnh\/mk2fluaLzO0rSIPkxobzcwvF3bfJiFKZ\/rlU6NibiYgpqKBgASEAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN03gJQguf2JJ55AhCb+MqETl\/Ag\/wZoocpiCBz5SpQAzaYDSxtN4qo+lfzFfSVo7UUvdMYDBdDB0AFc7kvMZaTFWwyZrNPLS9UZrVfV5vq\/SrxQ8NwI8sV7It74TTZlNObRwz9obu+4RPP++fb9NxV0f7+q03w\/75V19vU46jtsi32\/t7i1nYL\/WgJIPnGQAC5xAGjA8FTswBuMH4wYFQGCVWGxkQok4YHkCAmIggV5ge4BsYDEAJmAVgAQOAIRIAGVa88ToKubkZ51taWWNqmSLEImULkJz5FoKwXEQoAiAu1JhB7cwbsxtJyq3cFgGYIDCzjIWexj1KnRCAODaayi0MWLs1Cd5gKAFGCQRgwEUH9MDUEhjC32wk1vmJ0MMXE2zBOghQ3nKzYaNNrEI1yLTjgHHjA34jSMakqRCU92WI7b+wbd0XGOGeQK2mOEfTFocxEUE6GyEtzVW2locyM2dRTysi3PBycVs1LnorOhvSPZa+au3R7clOEJufgiRnjinZ3ItlOm7mBxKXXGdwpjDIEBobMIDYxSXzJikNEz8wRAOEMRD3UjUJhlQwkITSMWLAqDBIwBUOA6CIBnJgCgmAC04F1uHNXSurFKpqN3O44TRqo6qzWecSO6e77udUZLIRNCPe5WcqIPQxkVmqRLGZzo7rZTji1VPOqsW1C1IGIRqRz2ck8pirz2JOsy7QSN5+xetnfKkxBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAI07sgQhP7GaJm44hib+MqEJi7DU\/1JMIcqeCFv4yplgADAXADkwJUAiMD8AFzB8wB4xeQF7PB2BvAUZ2GEBgI58z4aZCGHvZI6CAwXzNA53vDpPfSiBIYanfOrgiF7jw\/I4x0NinfMyZPVP\/\/W\/r8O\/+LXuxYICPcpN+jz06RaMxromZ3fM7Kx6+tTnzSq3v\/\/NU\/Z2+tIADSC1ZhAcY6SmcJBtsuYHsDQGIwsoRq0QZ0YMQJdGFNggBgMoCCYA0AIAYADTEZ25D\/y+kzhT5t5dpOhQlUGwgzkzvjSpZPQgRTs8XyJDa68DXeLoj+ELIqf48XM2bkt0ZdlGhrhLttaIAMA5AVjAKgI8wCsECMBKCVzBBTkAyQdIdNE54MED7MKhuMQgQFi2AxQiSJkwNTpvJT+x303CWdlMwhSJEbaU0JulDVIBQS4GEJAgYdMqbRpiKhG6\/KCU4NtbcsyObnj\/9vwTLA0GXudIGDhqw69xmcXkENa\/crTAX42UVi+1FVLEJwGIgJlAoaOYm+Kx8M+YPcC7GSBpTh2MQcYYUUS\/GEhhLRgA4F2SgKQoASjIAcQAAK2HDi8hnvOzc0e\/KoALeG4Mq0snKzRsg\/Tr2wEGePWOth46l0w94SCaZJlvSa84de38zBMkY39CznWMtVPMzUkp9oyqnPhj94WW45XdQPDr29GKd8zaYgpqKBgASEAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAP07A8Qgv7GaJuInhRa\/wiEZGJBA\/spooBLiEJv4i
+12-24 08:20:46.490  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:46.536  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758397, pluginId: Loader, methodName: pcmRead
+12-24 08:20:46.536  5846  5941 V Capacitor: callback: 121758397, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:47.263  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758398, pluginId: Loader, methodName: pcmRead
+12-24 08:20:47.263  5846  5941 V Capacitor: callback: 121758398, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:47.933  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758399, pluginId: Loader, methodName: pcmRead
+12-24 08:20:47.933  5846  5941 V Capacitor: callback: 121758399, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:48.670  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758400, pluginId: Loader, methodName: pcmRead
+12-24 08:20:48.670  5846  5941 V Capacitor: callback: 121758400, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:49.545  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758401, pluginId: Loader, methodName: pcmRead
+12-24 08:20:49.545  5846  5941 V Capacitor: callback: 121758401, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:50.286  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758402, pluginId: Loader, methodName: pcmRead
+12-24 08:20:50.286  5846  5941 V Capacitor: callback: 121758402, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:50.997  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758403, pluginId: Loader, methodName: fileWrite
+12-24 08:20:51.018  5846  5941 V Capacitor: callback: 121758403, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAN07UfQgv7GaJmoqhib\/QkEDmNBA\/wZoo5syCBz4ypUAwCwBlC4FoYBKComBDBgxg6qSGZ86umGEThn5gZQK8c3gm8q5wxIbmKgdtJjCFiHiGX8OZ+\/dKxOZNPOWFOGyMbOCDpKJqraA85CODf5EI9n23+xDNVX6atCFTNhj9YCL+oVjf3KVmf1nPfUvvzb\/n03lXq+GkgACyhGCgQUMNLTIlY0WzMCYB\/DCb4Nwy+gO4MFEC0DDPwFowKEABBFwCicKABA4tg4yLoLZW76qD2SoGq54KlntHLAydkesPx7PY1DDaEM969rjHGI44gUzO70HlPjZhTFi85F3MMB+AUzAyQDQwVAApMKPARDHmgc8\/q4JUBSGAYVKAynNFUZsWhh1TkCeBhIVRkgUEcvlaM7ls5cI0PmTrk+\/5J5fQXFPysBrc8\/0zXe2yj6Ip3I8nTZG1eFmtYqcz7SKi9twXh01faIVEThGcP5SLjlLwioxEWh27EIlMyEEEWj8rUSMMEhMxELDIZTM5JA2bETBtgsgx3GqCORwFgjCtCBIxHEHCMC\/AfzAQgDAwBUAPMACAAEJapF3v+\/lPjNZKbzW6ZDAkKg8uXQt2Gd5kKsFz4JxDsPAhHTobtzBQzZZfKkdmZ0v2uc8yeDSY1grn64KFqDNtJvT3UY\/abbm2Lzv08ybJ0MbZDkPG6MzeFtmmIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08hMwgv7GaJ4iEhBb+IqUHVjBA\/wZooTs6DF\/Q1QYAwFMB4MA+AvzAPwVYwGgMRMFLSfDLfV3EwV8M8MAcBTTQJg14cEv43IDDXMmMpMOWc79OTKxCTDNOkQb4imuRKR+eCUiyNJ\/M\/KFJl5dhXesl9CIj+fzmZ9\/kzmnv02h5HkbcXxlod9Njb4fg4iRuW\/7rfpST3LpEAW4Dg8xgIMxHzWDo6dzMF4BEjG4zko4lgJuMIMHRjBuQcgCgRZKAcDgAuOgAibrVH3l87fqjI51bfKxHWku+9LxTParfshyO\/rczSOj3azVozXTaztStqO5kUzT3GWF\/rVzx\/+3kr4cm\/sbr\/oo4fpp5q9uofryxMBXABjArADIwTkCnMJwBsjHVSoU++81qMgRB+zCnARA6a7TTLFMyKYx6mTLxDBwAjYQWZMReqLaRpMvZKUk4pmVNM+VzZluc388gVmRKVMZaChHI2VpJv2fCvTXRqRjZnn+TGPKfMw0OwnIcwRHYuTUpYP7Od0fCkKMDqn1\/o18VerrbC6I8AJEwBgNAMY8BYGBVgBBgyAF+Y8mmbnM\/AMZg6Q\/0YKwESGBGAWJuZxlkphRwMAq3R2jkM8UvkfcodFyigqFhese1hk4gpcllOp8z7FlXOg\/\/kN6Q8PNkKTIi+TNThzM0P\/Rlu65HjQnqPPLx\/R+F9PqffL5ZnS2LJC3drM8SZemOhMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN05caQpP7KaB3ZLhAb+IqUQmLBC\/wZon8kqEJ\/RlQLAADAWAGswF8CaMCEBDTA+wmYwwg6jNlYSqDDSAoUwNsDsMcSzKQQ1YnNTLjjAweGZEK1RU2nX7ujFRkGEeLCDEC0IHD+sBgqKqUeJ68YaGLeRPOSRYqAAslthK3LKtF2sZS9a1MGXsXSGKwIxKtFCFG0lySyxgQOYeLGSG5rMUYHoDqmKUxG5tcQYeYFwKlGGJAyhgaAECYCqAcGASADJgB4AMWhV1As1GaazUqjW6LehSXY\/YvPpRiuam9MYgm+b71q9TO7T\/qP\/2jXOwOk4v5v7Yld\/gBmG+GPU1Ibl1H+H1b27C\/6BnFSGALAFxgPIEuYH0CcGEFhdJjGSNceWYtCmNvBnBhJIMGc+iBrBeGl0aZyPxrEaBgvhwWM7qZP8Svd8fDMOq8ClhQ75DBfL6vvI\/TFSvlUMzFSHl7r6KX55mZtnwv1YFQeTJTO7+2otiJgT6eRpdZTN5yiYWirkbruywUxFWD3qoRA0OePtaMh8vgtSKgBRYAGyAA0IQGcQgaxgHQT6YS3WWmalCKpgU4RUYg4B2GB6AJp4zxrBIGRBwFXzyRy7Tdmdp\/2ftqGBzeLghe6bJWI6Y06Qdk2KPz\/\/9\/hbQbdI0SrTMGkpF00mRPJHDakMFF2klCucD00tlZAc+loaQ8LMGL0k3ECx9SYgpqKBgASEAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08hFQYP7GaJuYnhRb+MqEJ1tBC\/wZooaMiCBz4ypMCFAhjApAKswPsEWMHeCbzFozsY7g9LTMYVCfjBygM0NQhRZNJajUm048tDB6HWv6NqedO5uzqn\/kcTIjN5V\/zlIEdc+yX9IR\/3zsuk82xiInL+Kna94r3eUz+m1zLB+BR+2rqaf2fjVeFqgMsNtY+7+UaTaACY63GATJFAgCjphRsZCzmhaBgR4SiYQpM+mThiKJgrITyYeMASlYGMNASw8AckQAkoSxdxJRM5KyeWRXtTmIFDYNVDGGWjIfQKbRWOeOji0GTYuPLpcX9K0vqre9yzBUe\/QtBFtjJvT3hceRSseUBG5pDAFAG0wCoDWMCXBmTBWg7IxCNY5OMLcRDEvxAMwagHCOFxU1mmzWRiNJk83IGxYiQ+AMm99MN2EN5TOFuSEJ3dothu3AbwLgW\/mSuxfXPm7KeXlal5HXuMP1baqd+SEuiskzlN0hPDBkRui84IKRa8f8UmR1PrGQs\/BHVRqUxfV2VZw6hDmYGChh8YmPiwZtTJsCRGDKhgJjaF1qcJSLpmFPjtJiagMWYG4A1GAogEpgDwAQCgA8vgoOux\/IfwUak8Yh33zHhXj6ZMcX28+9p5\/PzbzevzI5D6NuSbQtc8j5efH6jL0dXPj9z8pDIH9Im+5mGzWHDFOzLZKf1LYWZ7KR8iaZmoXxpNMNTEFNRQMACQgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAJ83YfQzP7GaB3RMhAb+MqUamNAg\/wZso2pCCB\/Q1pADfIAGAlAHZgN4B4YFwAumC3gbhiKQr2chAODGJlAZJguYAccsaGNKQWUzCVAyIcXTkvwueZfNhiRji04LBqSjEu9Fwz6RAlA7jBEUgIfTd4ZeksyizSsnZNR4Jj3ClexxF7I1oqzk32z6Hy9SxZk4GCDFw8zAmNZSTpowwXMFdMayT3zhRww0wg0cfMI6BtTAKgIACgGowAJFUADVQZm+kUo7JmWpJw7ryS8Phm2xTpGpwvIsjPsyfFEvJPPXu25XfKf\/F\/\/WC\/Hao1czZy9dkeu\/xjYVvnsr69i3NHc37n2vmDb+UwGUCuMAqBIwYEDGAwiT5gvDbUZkpGFmDoCdBgaoQmbKjRrY6G1ROa6BgSRiI1tmo7OYWZ0MDal6hCGNic9CWSY8Lgw0JYJXcwasqLTfvcodWIM2CF0kDGDGJFKlXMaY080iBJQkhWPiQsJGcz0QnlTghrCFXhThtUI6aLm6q1BnCbzNS0YqIP2ByrsWkDgAImAIAgBLMBAABDAcQA8wNIAQMHfAWDI6jhY7K8DhMI5JWTAownswH8DMNldMqsMIVBoRNF6qJ7pDvLXe65l\/\/3Dk7juCayFr2+juKM7IRtD2YFBOexilfK5zPOFEPmDzOF7fmVN5+YOQiQ0fEpwisBopjjmtfdUq4sWhr2ksjcdxK8fm50GIBNtcq2mIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAJ069cQrP7EaB3hIhAa+MqEK2ZBC\/sZsoWIuDJ\/RVR
+12-24 08:20:51.030  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:51.030  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758404, pluginId: Loader, methodName: pcmRead
+12-24 08:20:51.030  5846  5941 V Capacitor: callback: 121758404, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:51.743  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758405, pluginId: Loader, methodName: pcmRead
+12-24 08:20:51.743  5846  5941 V Capacitor: callback: 121758405, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:52.386  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758406, pluginId: Loader, methodName: pcmRead
+12-24 08:20:52.386  5846  5941 V Capacitor: callback: 121758406, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:53.078  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758407, pluginId: Loader, methodName: pcmRead
+12-24 08:20:53.078  5846  5941 V Capacitor: callback: 121758407, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:53.736  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758408, pluginId: Loader, methodName: pcmRead
+12-24 08:20:53.736  5846  5941 V Capacitor: callback: 121758408, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:54.392  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758409, pluginId: Loader, methodName: pcmRead
+12-24 08:20:54.393  5846  5941 V Capacitor: callback: 121758409, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:55.090  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758410, pluginId: Loader, methodName: pcmRead
+12-24 08:20:55.090  5846  5941 V Capacitor: callback: 121758410, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:55.433  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758411, pluginId: Loader, methodName: fileWrite
+12-24 08:20:55.451  5846  5941 V Capacitor: callback: 121758411, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAJ04QewzP7GaB6qrhAf0JUEL2BBA\/wZooSJSDFz4ypAC\/IAGAgALJgHIEYYCMB+mBBhJBg0hv2ZwwjgGDeBNZgK4HcYWwgZzNWAzTwoFhBEKycY+d\/zpZ5zzEKGIqYU44E7NnSLSwEGw2WSTNoTWjYKqeGrH4hxckoIPtjCyUVD4UAqxRT+3ssUodtXvRqOPLVCAAJEYAsIgC8KgLhgCQGSYDKEsGGWU5Bon4gwYDIGNmH5gjpgeIC0eBKasYAkIYGVhhdDKrLr1u65KVYj2eP984+zx0Rq6qTY05d0Lai3aojMi0TL2u61XV6VvV2XrItCMJdWZUP1u6MyMxK3H0mWqmwIdPl1xKNigsBEGBPgLJglAG8YSuETmOIGpx82yHSY+IE+GFDgnp0x+GpGIZ5UJlJJGfyADgnDAtIqVe6GVI\/LMETHmDCbqpFEyFlGFiZm0w+sVaRmnl3iOYdKUPxRk5VjIzhKWaQEWkfU2xi42TFcrm6lSIkbglobcstk+bF25JBMeIiJJ5hJRA4uqwVQIQEOhUCCoweTzEiKMjxUwIIMMMGhyrjGvBZQwYwIaMT9AHzBEwAwwG4ABBwDEJAEo8AFKENPhuaqs6mc2LOeMToORmURDP8yMbPhM8pH4Myv2s3O55F8cGR\/KREfLNSnfqJPLcoX+hndFBvhEe4g99fd8iCOR9N832WpST1p7Wwm\/2gtMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN06QXwgv7GaJyAUhAb\/0iUQ2bBC\/wZsoVo6DJv4ypYAwG0B6MB8AqzAtQSQwVIKXMQVPuDhQU+kxFUKoME2A9zSzwyAjNZQDWEc5kZFiKKsXWLznll3OZkyxCmDZpvF2tppbfQmKeKc7\/fWqX80o9jv69r6VqHoH8vy3poNnpylU3j6XfQ7FX+ZTf7jB4u9B8pvpk\/ASGmGEBkp+aM6HA8pgiwTUYlTNlGtPCYxg7QpAf3nsZchyYhAUDgvEgES7YI19\/5YtiUTv\/vT1P777+RT6+Tf\/4WIvHE3PK\/5xN+hBnEn2+xWv8c7\/ZrluTo58u7\/7ILJO6cK792H8of7fuXpQEiFsSAkBFMBiArDA3QV8wdYM2MWJTczuQ2MAxkcOHMIYBnDmMVNarM1EgDQJxNiC0MGjz0VfAvJTME+ZQlcjqf7VQTqSARnoRlFwUYjKa1Vp7KRJLCPKnSBXarpPMczyPx7bo4ewSf5UXcNsQSHhoVQhi5jp5ub1u3XNkz9Xg6HlSyUqyHH2\/P8EGFDAsQwsHMeHDOzk2hmPBwzBogeox1Vw0ORkDsDCeh+owwsHWMBhAjTAFgDgEgCoiAAkt2ANbf+ctKbFPiJL45oHBU8GBi2XaM2YTmeWhtfmPKcvedB66XMHmJJM6MRlwrzyU\/gqHbkZScyL508HpE9V8sD5aqVM5OacWTEO1VLrbXFI3UqcTEFNRQMACQgABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN05IVQpP7GaB0A8hSb\/UiEZldBk\/spsohMiDF\/Q1RZQADAXgFkwH0BsMDGAszBgwZwxIQnPOXKMlDE\/gZcwXsByOKBgIlGQKplqoaoQCQDLgvmeZepexWxZUrUWMqB0ABKkCy4SiYizuJEVF1PEKXyI6TtSlrEmnlmijFz44VJHyd0BzmG1ILplWqesPUWkEElkABZo0Bg4gMlBTRhI4spMFEARDGFQpU3sgFkMGiGYgMv6IDFh\/AwaNABAqAuAg2UV4jyuSJ9nfrZJT2rsbLd66CZqbsqtN0c\/I9gkPjWuaKiKeHFhZIs6LzTm73tYI2uxqZDN5B6VIpTF4ywdYeDbyd0qObgwCUBqMABAxzAWgXQwO0NfML+URDYnmckw1YOgMExBkTzug5R2OdQTgjA88IHj+EU+Fo7s6qxltUYcRYhyiKnFhNBgkYOiDBqHHD0Kpg4crBZ30GqW1GS69DTGehbosh2RGZkZqbjKblIisvd1MhmONyI1EohlY6rZqOpsljbxzWSsVuv+OyX6+x2A9haEHABwKAITAJQAQwEYAfMCPAYjBXAYcxv15lONeCVTBTBzQwo4IIMDIAqTpzDSJTHjAABUGf2NRmeGlc\/733EWsEpwGwMx7xwVcVyHnb+XyqaFlTLiW5WVWx9+T4RvnT8z+qd31iEGu5+WZ5+b05Pm2Fz7mRW5EZ7l8c55x3KoZd8tXGufJsUxBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08BUwgv7EaJsoVhRb\/0iEbWLAg\/wZsocrCCBz4ypsAwGMBIMCWAPzA\/QFAwe4C1MXTEsjv7Recxl0CIMH6ACD22cz99CzwAHMxsxUylIKVEelmRqix3JOtXknymPGmKQraqoyO2e11e7Us7oq9aaz2dlZuV6Mi6U+t1bMjTXmL5bUEa6olTl8ZjY8BOeyth7zPG7iH2lYAv6FwALBoNIDBEUyWcMCKB9zDc4uk0koNLIA2488R4zIFsxPCQwgA0DAsXRWtJpqlvirEFGMQ9o+OhgJECx1Bd4WvaaKrMNuU8u8oovxf2vQE3ToseH7zhqgCnise577F4WGLgNThyHOMMsQYDwBcmAmglBgFwQWYBCJPGBANyZiTEY0YBgJxmAsBBBp+DmqSybQAg9ch8iFYye6in7gowkNhblu4ggJ1HqgnRdDWUpkQaovOdIfijPVUphnMmx+QqEpI8MMDIl3zRJo+cJSMwh0zibuamosQToC8Gl1DP2Iud+zmqmRbe6HCByi6rCw2S5Of0ZaIj44oKAkkDQJGZggsGHU+Y0nBgKYb+COdUwwAYvMGPA0TFpgJQwUQA1MCHAEjAPgAUHAHQkAKpZMkiEf7m0h8WcuPMlcnhjIRS4Tx+\/U7\/lQGcyDobdC7tTpOSJaupfCvdszkWuRahm6m\/1HJLow5RFadzNCKOUyupRjMhKGhYM1l3JkCmGGlcfZ4mIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07VMQgv7EaJyBIhRb+IqkPWRBC\/sZsIariDJv5SpIAwEgAVAQImYHoAlGD0gcJi3gukd8AO0mMwAjRhAYFOftRGyRxm76Ys5GTlyp5Qd+a+RWb59qmnVnaHKin9WqWEerGlmklUlumrqhy57q5kv0Z1VVmVlZOrVtUxbko7O07XrFym5t\/bfs\/oTrK53O7stvhLq31sAo2FggwcbMYNjM2c2DKMDTCNzDfI+s0N8Q1MGXD4zDmgKMwK4AaBQD+LAFA8ADqgZu7kor4L7WRKrY7CQwWCJdUQyGPcmlGr3s4zZJh1dbCpo8hg7TRUbSfspS9Swyku2sWSaoUusEbgylka7fIMdtJIMCJAqjAhgP0wLEGuME+DyzDt1qo3xFzfMQFD9DA\/gYsGzQ1gnNmByB6fWKiyU9s9S53SOai\/0K5+HUEdbeWA0txTvLiKan+Mb3esznKHptSzU4dZICcmIkzZ7E\/B7GRIxNvmXKjsAr4f2U+ClUvb6+jl\/3cx8o2w5iT9AwNS6b2\/BT6jQUPoGRQMwYKMdITOkA2dxO41DBjwisxwCEROJjEYzCZR4Ew4AGzMCCAfDAJwC8wAQAQLdpULnaxGJfSOVWyEX98aNIyMJCcs4qRTA4uhHS6sjLRDsw9TtQqIlc+yyTOcjuVkSntolbM2nmV2zxh3VHoqor+rmZpkZOQrqtnHIirjOA2Vyvbof4\/iYgpqKBgASEAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN081YQgv7EaJyJdhSb+IqED2LBk\/sZoISMiDF\/Q1RYAwB8AHMBkAVjAzQMsw
+12-24 08:20:55.457  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:20:55.800  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758412, pluginId: Loader, methodName: pcmRead
+12-24 08:20:55.800  5846  5941 V Capacitor: callback: 121758412, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:56.580  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758413, pluginId: Loader, methodName: pcmRead
+12-24 08:20:56.580  5846  5941 V Capacitor: callback: 121758413, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:57.364  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758414, pluginId: Loader, methodName: pcmRead
+12-24 08:20:57.364  5846  5941 V Capacitor: callback: 121758414, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:58.120  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758415, pluginId: Loader, methodName: pcmRead
+12-24 08:20:58.120  5846  5941 V Capacitor: callback: 121758415, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:58.766  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758416, pluginId: Loader, methodName: pcmRead
+12-24 08:20:58.766  5846  5941 V Capacitor: callback: 121758416, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:59.526  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758417, pluginId: Loader, methodName: pcmRead
+12-24 08:20:59.526  5846  5941 V Capacitor: callback: 121758417, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:20:59.979  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758418, pluginId: Loader, methodName: fileWrite
+12-24 08:21:00.001  5846  5941 V Capacitor: callback: 121758418, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAANk6YWwpP7GaBzxdhWb+IqEKWLBk\/sZoIYsiDJ\/Q1RZQADAFwAMwFYBIMCxArzBcgbIxG8qFOTlNbjE8weMwZgDmPVqTa3k1RcM5UzXB8SBKdPnka5U+OZewNTBWNQZ0E3AkH2KFQXQpBJKLnk3HGRWLRwncbGNWXOxN3tSLr0OGVhjFS58wgNPrDbh91rgLa0+4i4AjSAAp8OAAERmTBxpJKcckGCjgTZjBg2ObzmDmmDYjNpgfgM2YASA9AgAzC4AkKAAahzYYhFJFYvs6Xq1BcMOilZFCkUnOzgHmFOjb7P2b0RunUGNjkxUhmbHIKPgBEZVWzQgeLKnM8bRsWWuEooifa8YRaQwIICLMCdAujA5gTUwbMK2MUUQWzqQFO4xZwLHMGZA9jfiUw9CNYXTX2A6AmDiWNCRyyn0G\/melFuQUGBlBcBCHAjNBDiIk2JHzD26+GyPIu\/\/royzR5OGxsREfCz58qE3HPK0+brXwVkI3N1rcG5kWefI9eG+n6pTc5oejdPPIU9zhdTKFvg4ANFgCoOAVTAUQAAwJ4A3MF7BTjHfGTw5TEFuMGRHoTCAQhswKsCuOJPM+kMQPAoBTGGrMuvZAjJUP9gmIFuw5jKCrodI9euixgY9ST4ipSLytLamfDhyuf8vTKF7fziEeGrw5m\/nM+\/J\/Tz\/My\/I0fiEpcLzy9GqlsjFv\/92mg1sV0xBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAANk7kgQpP7GaJhw+iHf4NGEOV\/BA\/sZsojMqCBz4ypZUABGAaGATgPpgOwHwYIeEomGqHDxt1SQiYd4FBGCfgjp3Fkbg0G1opqhwcOHDQ3LHLf\/h\/lwq9wZg1I8LbxSM\/TZo12BrE4844C3pf1KjPCJ9a+k3+XdJL5\/LD96Dcctvw\/lqX6+7rE3mckKuPqx86ZV0zbNv2ARxtAABYZOVAUDAAcwAMAeMAcAVzAdQTQwr5YeM5HB+jAJwrk\/6zzPI6MUBMwaAC7Kmziz1WXWcv\/PMlYlegSiBCMsS32cnBc8hhYJKonD225z04v\/2P\/z1Lf78yj+he\/GmBLgQhgZQEuYKCBzGEzA\/ZjkJhEfVme3mPtg9xhMQDufyjmTx5kcoZ1Jm3oYQHRGVXcpK4K1WOkpusIP1kUJ8IOGnevCQc6xxiKpm7LbcimpkXqmlwSVq2Tmd4RGt3Kx2CaZmcp+xBl6WpvZUp8HYiLTPLOEbelh27hXMUA2HSoppTW4+mjpQaCBwMigwBJVMDJYwbMQQGtGDjcqhlkowYYJ4CtmLFgdZgpICkYEQARmAggBgCAPQ4AWRJZPE5JVgel7bpJI+aCpXclvCM1JwZ\/4xp3I1x404IuSEb8s9kNZwJZXTsJPpldOcSw\/Lo2a9hJheiuSTO9BV3f5mpH6ZqcsPbyBoWtIqa0oqoo6a6RMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08xfQgv7GaBxInhRb\/QkEB2NBA\/wZooLsSDBv4ypIAwCwBlC4FoYBKComBDBgxg6qSGZ86umGEThn5gZgK8c3gm8q5wxIbmKgdtJjCFiHkMvyNMz3+pmVMpJtLChIZkxnzkSTtn5TN4RXLv5p5zaT2PI0LUHPzJDn5l33eHctEJf8mrn\/c59z65Jnm3DPO6v0vBoQpEzPtYBRYQhJgA4YmbmVMxqeeYFkEjGFkyuBmyQiEYLsGcGHbgNRgXYAKBcQFGYUEB2xRBcZAzBNlfqoPZJ0DwKuaHQilQbDkspKXicDJVQMfF4SIvgCQ7BauVOb2XiyRAMONRUhcih5aReabcIrTZSNJBLWYD8ApmBkgGhgqABSYUeAiGPNA55\/VwSoCkMAwqUBlOaKozYtDDqnIE8DCQqjHgoI5fK0Z3LalwjQ+ZOuT7\/knl6guKflwGt2z\/TNd7bKeiKdyP3TZG1eEZrWWnM+0iovbcF4dCV9ohUROEZw+ykvHKXhFSLLQ7diESnkIIJqPytRSgwUNMaJDN0U2J6Ox7TBfAmwxoWVQN\/6E0jCXBxIw+MGIMClAbTANgCYwA8AJLMJDrsZ2\/8OU+TXlOz7lkNEK3Ll0LPGM54q7\/xdHMXAhHTobtzBQzZZfKkdmZ5ftf\/yfKTLxX\/lyFrTmkJ6dqjfyZ7meLh36eZeToY2ych43UT8bZpiCmooGABIQAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08NMwgv7EaR4iEhBb+IqUDVjBk\/wZooTs6DF\/Q1QQAwFMB4MA+AwTAPwVYwGgMRMFLSfDLfV3EwV8M8MAcBTTQJg14cEv43IDDXMmMpMKadK6uiaoRiQIMCMUjBtCM7WYrPu4ItrOQ3S+yKiW2rZZ7kXJZn06UZzV6JdJM87mTZ7IahcYoo6EWHWlJSEQjC201e4hcbAiALcBweYwEGYj5rB0dO5mC8AiRjcZyUcSwE3GEGDoxg3IOQBQIslAOBwAXHQARN1qj7y+dv1Rkc6tvlYjrSXfel4pntVv2Q5Hf1uZpHR7tZq0ZrptZ2pW1HcyKZp7jLC\/1q54\/\/byV8OTf2N1\/0UcP0081e3UP15YjIYCSABGBKAFBgh4EeYRAC9GM2knJ6TpeIY4mDcmEjAdRyFmmg1SZURxjNBmThuXYjYQXkxERKi2lyZexGsgKwBHMgZoZl1zFMoPP3mfyzIsjpWyFZGyt0j\/DSFTpqZTzLM\/+E2PP50NDsJyPhH5ZSlLD9nP+mFJQiWiPv6jnxX8zYXRHgBImAMBoBjHgLAwKsAIMGQAvzHk0zc5n4BjMHSH+jBWAiQwIwCxNzOMslMKOBgFW6O0chnil8j7lDouUUFQsL1j2sMnEFLksp1PmfYsq50H\/8hvSHh5shSZEXyZqcOZmh\/6Mt3XI8aE9R55eP6Pwvp9T75fLM6WxZIW7tZniTL0x0JiCmooGABIQAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN83UYwov7GaR3ZLhAb+IqUVmLBC\/wZoolsSCB\/Y1RYAwFgBrMBfAmjAhAQ0wPsJmMMIOozZWEqgw0gKFMDbA7DHEsykENWJzUy44wMHhmRCeyzy3v\/mcJYWCh5oSAygJ8kFzrWCJb9sgRMMJqAyI4dYgExUfHLcvnmLWL1KvtaKWJKWoAjpM5ezdc4i95ckssYEDmHixkhuazFGB6A6pilMRubXEGHmBcCpRhiQMoYGgBAmAqgHBgEgAyYAeADFoVdQLNRmms1Ko1ui3oUl2P2Lz6UYrmpvTGIJvm+9avUzu0\/6j\/9o1zsDpOL+b+2JXf4AZhvhj1NSG5dR\/h9W9uwv+gZxWhgCwBcYDyBLmB9AnBhBYXSYxkjXHlmLQpjbwZwYSSDBnPogawXhpdHmcj8axGgYL4cFk7qah\/ib3AzFYZjVeBSwod4QwPpZVfeR0pipXpVDNx5Dy918QpdzzMzbPhP6sCoPKJTOx\/bUWxEwJ+HkyXWUzdtKsLJVubruysKYusHvVQiBoYLx9rQmHwAAA4hAFioAVkACcOgRoVBIDAVA0MwxXgHNFEFpzA4QtgxVwE8MFGAaziS40IVMfBAcKo1NAgiZlXGsXzXMyGNcGifrZrpFNLHkDl\/\/cSDnhnL8EeuX0K+MeYZjFm1pHSzI3D5OSZnzIJpMH93Tktpabl5r2e\/WI4efnYJI0PcFMRCvl486sCMX4mIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN080gwhP7MaJvI\/hSb+MqEHFrBC\/wZooHHqDJv4ypL
+12-24 08:21:00.006  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:00.279  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758419, pluginId: Loader, methodName: pcmRead
+12-24 08:21:00.279  5846  5941 V Capacitor: callback: 121758419, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:01.035  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758420, pluginId: Loader, methodName: pcmRead
+12-24 08:21:01.035  5846  5941 V Capacitor: callback: 121758420, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:01.694  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758421, pluginId: Loader, methodName: pcmRead
+12-24 08:21:01.694  5846  5941 V Capacitor: callback: 121758421, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:02.339  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758422, pluginId: Loader, methodName: pcmRead
+12-24 08:21:02.339  5846  5941 V Capacitor: callback: 121758422, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:03.012  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758423, pluginId: Loader, methodName: pcmRead
+12-24 08:21:03.012  5846  5941 V Capacitor: callback: 121758423, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:03.660  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758424, pluginId: Loader, methodName: pcmRead
+12-24 08:21:03.660  5846  5941 V Capacitor: callback: 121758424, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:04.070  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758425, pluginId: Loader, methodName: fileWrite
+12-24 08:21:04.088  5846  5941 V Capacitor: callback: 121758425, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAN080gwhP7MaJvI\/hSb+MqEHFrBC\/wZooHHqDJv4ypLQADAcQHIwI4CTMDZA8DBoAiExO8z2OhvQgzFVQiwwZACxDxIYSzPVo0RdN7JQ4Sh2n\/8V836+\/3dXJmvmfKKMYYjdJmTP\/+w+Ff38p\/Wn\/76rkPaw0y74LvfwHu1O\/r7rd8Cl2vTp2\/rfLTcz4AfCa5n1f7WZOQM5tIACZIoEAUdMMNjIWc0LQMCPCUTCFJn0ycMRRMFZCeTDxgCUoBjRoCWHgDkiAElCWLu5KJnJWnkZdt0OEMk2k+GskGMPlJizaKcVWOepSkwZNi60pcXVTSu\/36zC3v0LRagVtA+ng4fHkUx5QI3EiGAKANpgFQGsYEuDMmCtB2RiEaxycYW4iGJfiAZg1AOEcLiprNNmsjEaTJ5uQNixEfsAZI99MC7KN\/KbETkhLu7QSbG7cV2C4rfzJXZD6583ZTyuVpUkhr3GPq21U7OSa2KyT5TdMnzBkRui\/wQSEteP+yVez62Qs\/CN89hJt6HUzaeUZEyzAg4xknM0SjW4M6T6MFhCnzF+KQE3RsUZMJJGfTEOAVcwL4BYMBDAHTAFgAQHAA6Gix2cP5F8CKkcZTfPM4nwXoYmMCCtGpsV3Biv\/5m3me\/IWifSzKbF5Z5Hy8\/+oy5jkP5\/taoWqr0\/qvPucmaxqpf5Hnr5Cn0GGLofYvMdtMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07VDQgP7GaJzZLhSb+MqEd2FBE\/sxoo2pCCB\/Q1pMBoAVTAmQFgwPgCDMHlBJjFohyM7uIkkMY+BDTB6QBw8pMMsdAQ5mKuBmxcj7WXsJp5qXNiJIcuedLpEudOGflxeloUOTybv5+TamVItBzM2Npfy+c707aeUyYy8dwNtxDdK3KVJX0+zemX\/tO\/Q6x+n\/n\/OxNuoADTwUAGIhJlA8aWenHOxgoYJeYu8i4m6ahVJg5Ix6YPkC+mAQANwNAKxwAMRfWw3d9JZR4mZaknDXXkBByCCnBG7bJOkanPxBZf8yfHcOcPHtHRxqpORfc5j0XMGqgZI9qGubIMSx7LbkMsM2PRViU9vWQwFUCUMAiA+woDiGApiBZgozAgZYQ9hmDKCJRgXIOedd6HOMR3I+dAEBvsTK75B0blvr0XT5\/JilLSy9dDJYqOtkPQxTZLIz7WXNPkvt9+\/xteW6q5Vv4O18yMx8e9xvjf7DRDOYzZ2fzLZFXu+IzWeO0U\/xJ+2fttP87+J+vMs762V\/uznisdW+V2vy0gcABEwBAEAJZgIAAIYDiAHmBpACBg74CwZHUcLHZXgcJhHJKyYFGE9mA\/gZhsrplVhhCoNCJovVRPdId5a73XMv\/+4cncdwTWQte30dxRnZCNoezAoJz2MUr5XOZ5woh8weZwvb8ypvPzByESGj4lOEVgNFMcc1r7qlXFi0Ne0lkbjuJXj83OgxAJtrlW0xBTUUDAAkIAAQAAAAAAAAAAAAAAA\/\/u0BAAJ069cQrP7EaB3hIhAa+MqEK2ZBC\/sZsoWIuDJ\/RVRADVAAGAigDwGA9TA1wAcwa4BWMUhCpzqWQ2AxaUCPMHEAZj0X00t3McaACxmBE7SJskibEyM6sRBS6KhlKbOpRLmEu5VosUDcGfpktf+7Hpa6vqr7OiLReq0V\/7rsymP0y0XXqZ7PoTydPvZU0CIhS6ityRYQlxgUBARIyws2KY9W8wRcGaMWueyDdIQnYwOMXVMKzBrzAvwIowEwA9MAhAGDACgActssWXSmNUpjQj9rnmTw2pHwkzv9piPjzplnPxwjJ3HBjmD0HhwBqcrE6XOWQkJsoxZKWrva8whQmFUsUBLlNVWNyrBhdJ56DAfgKkwHMD+MCIBvTA6w+QwtBeNNeud3DC\/BB8wKUGiMltzcw86QXOZJj8ggaTXmostIFQ8jzXIjNabYKELMKQRm83M3SeUI8fMqWey3fanca3I8pWEqhZZEn67TMHZ6MfkR724FXH6WGbhNIuoxknxpY9revDZnZeaII+v3eMmLf77hFiQBIAEFgA8RgDwgAOwSA3GAMAdJgQoWIYd9fQGnYiXxgNgceYkCClmCLgNh8l5tyRmAYQOT5e+PxrEWlZd62R3FxeCGB0FxxlpOR7n1xZ1a6FVUQhEGpsgwrSorOxyk0IN89v7u27oazpmJSc6RN9mNaz14nBwgh\/jV7k+8qPtfjzuzGPAkxBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN08pfwgv7GaJ4hJhBb+IqD\/CDCE\/tBon\/sSDFz4yoYAeAWDAcwD8wNwCkMHFBpTFZiig7EAzzMX4B4jB7QO0\/q8N2kDV3UzhqNbKg4DjAGEd5SvP\/1M94TqceZlCMoRHSn6Gh+91XVtD853O5bQyVvMuRP9f4kkMrlseXxdvIg9\/ly4\/BJfyf\/8\/\/UomsOaKUuQ7duguv2VwC+w6HggiMLQTHHYzvvMByCsjBcbHwxfITUMFiB3DEXQBUwO8AIAwF6GAJwsAOkQAEpw68Tkm3dfeurDHOMchqsRLcO8YkqnArvu+MWLngBRxcE1iW5KVpZseofESK4uBxAFyE01aWtFRzjYqXTPgAc4fY5kwFklroMBtAejAfAKswLMEiMFQCkzEBT5w4U9PtMRZCpjBNAPU0s8MeIzWUA1hFOZGRYiipyy7TERTr9StOOPE4UJDl6YRppBh1utJXAqd2KWMyfONHer\/Uh2du8rk9z9xb23oOAGuv0OylYRP1pPwlNSdiZfXdf+wKb9fyAz7t3f9WiJOAEImFBUYtJplJEGl4OYJ8FoGKh2Ehs5wqMYR0LoGJAgjxga4CKYCcAIAYA7DgAxEdXDX3\/jHQaIeeZ3tNfRafbXvJynbN6X0im8eQ5f+udmV27T7pSiysf\/9smCL9zSSZkc9enmQ\/zLWlc8teZdSQv8\/\/zUMvN9kLg8NTKQOmIKaigYAEhAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07BHQgv7EaJzZJhAb+IqEJmJBA\/sZsoNoSDJv4ypQAKgF5gIgEAYFKCEmCyBORiJ536cc+mFGJphWJgywJwfLnnCwZuy4a6onIDokORcIHIm77Lfs7XZyaK1S2RXtpVEb3ere9Oyk\/pVKqZVneSV+dbEd6Mtzo71Mhmo8E8mrK7dfO\/K8urP3muJsKHvBlPy5+6DmmIGCgJiwoZiXmsKh0dKYLQDZGM1saRv7wdAYQANwGFZgzRgJ4DuYAcAXBUAPQQKrtIduH5ZfZa1vv3kU157qSu9wS1aNQ35gQjFTdZtutDSJodfooBtguD30EB6Ag19KiSj7BcwQcfOFgoiLise0XeYFk0GBMASJgY4FgYJkCKmEjhMhjZR1qfAAlNGO2BM5hH4Fse0MGEPhnkWafFHGHgQMv1Kf5AmvoSOxpFLMuvvRGDQM5rkX\/lJvLqThDceNTbRuDXjnD9AebXe5NIpkp1VuSRnZ9v\/YJoZqQNcmBnt0MeR9LfpTyV\/\/OmXgIctT7XzyEGirLH1somaLC4CPDOQ82QiO9PzBrAGYx\/0MjOeEBiDCBCFYwIEImMBAArzAFwEwwAQAjBIAYXlWCgOfg60prnLzNZjSCwuGEAwxBS9MS4sOn0IdQ58Thv3y+AtJlIczudfI4RT7Msms+HK3CPIS+nah2177i96vGw5rqq8+zPElDX4et7lMsZkxBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAP07lbQgP7GaJ1I+hSf4NEEImdBA\/wZoIOMGDF\/Q1R
+12-24 08:21:04.100  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:04.428  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758426, pluginId: Loader, methodName: pcmRead
+12-24 08:21:04.428  5846  5941 V Capacitor: callback: 121758426, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:05.127  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758427, pluginId: Loader, methodName: pcmRead
+12-24 08:21:05.127  5846  5941 V Capacitor: callback: 121758427, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:05.807  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758428, pluginId: Loader, methodName: pcmRead
+12-24 08:21:05.807  5846  5941 V Capacitor: callback: 121758428, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:06.544  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758429, pluginId: Loader, methodName: pcmRead
+12-24 08:21:06.544  5846  5941 V Capacitor: callback: 121758429, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:07.215  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758430, pluginId: Loader, methodName: pcmRead
+12-24 08:21:07.215  5846  5941 V Capacitor: callback: 121758430, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:07.515  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758431, pluginId: Loader, methodName: pcmRead
+12-24 08:21:07.515  5846  5941 V Capacitor: callback: 121758431, pluginId: Loader, methodName: pcmRead, methodData: {"id":"mp3t"}
+12-24 08:21:07.586  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758432, pluginId: Loader, methodName: fileWrite
+12-24 08:21:07.603  5846  5941 V Capacitor: callback: 121758432, pluginId: Loader, methodName: fileWrite, methodData: {"id":"mp3t","data":"\/\/u0BAAN03gHwpO\/2JJw4ohRb+IqEfWZAg\/wZso3MyCBv5SpJAADF0aDGgkzJs+jSSPzDezaY3TdFzMPNCUjBCgNUz8yMWGzSzQ0o5ODExoWloT\/yc9\/entGASAcQCj2TLbBjDDn\/ktr3c1qr4vCWtc5+Pz0eewv7\/sm3GtJuz\/am9+vfR+tPHS89ii4gH0Qfz\/oYBRwGg5hA0Y6amcMRt+KYHYEPGIIxABp6QgwYNYI7GG4gbBgT4BeYBsACBABGgYrG0x343SZ7L3f0XGLGgEDgkATKVzSy7YVMvnCLUz4NH3oGmMdaqiXDZDHKuJiiWorLmXMZqRQZaHWqkAuiyYiyCQFAVTAcgMwwP8GVMIYDtDGYVhc9Jlw6McfEDzCZAdw6\/PzaLPNeJQ0qgzcg3CCI685noIdZAUjlvEGHJmEaKQIHmoUbMzHKmprIiFzyddG7JkCB0ZsGfAEJg4YUiZcx2iKab6kSQex9SUyPUMWMKbrPqZesYX9bJQ6pXzlakRGVFaHBIXb7BWROo+4iZC3kwUEMNCzJiI0lFN6eD3d8weQIyMhRgIDpaBJAwroj6MOBCHDAcQKMwBwBCAIA6IAAhENVRlb9yyflNJVykMuPkUWbUiOp3aecIVrYiOqs7K+8a7lsrutyHdSnFC2MYq5DIXSqKrGtzOiMxU2VmZlVVFEK6TznOiXRaOdCJjj6z5DM6KtVVRz8fQVO5RMbMKTEFNRQMACQgABAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAP87ArQgP7GaJ5aDhAb+IqEPmdBA\/wZsIdpGCB\/Q1RMBuAaTAkwIAwOYDPMG7B0jFLiy86yA5IMWyBzzBtQIY6IMMAWDKGUzVkNkKA4JlwWfPMiuZHWuvSXLNHXhtYUy8y2j7XKRv9u2SEI9e8JKs6O3\/i\/v\/HSvWfGSFBj2bsBvlgbn0ua3JMKd7rK4kx9GP9v1Av+lIiwWCiwy8JNUGjoTEwWwA2McBC+zizgWYwdAdMMBrB4jANgJUwBEA+MAAAGwqADITWRR+fkNGJfkW+6WscpaZDzJRsTuVHuZTu6SKtV+lkTZ8zXVSNrsq15V1mQtUrjNkJsWclpUilg43GlgcPZRYQIitOLgAk5LEGAXgPxgA4HOYDUDXGCHh8ZhrS4QbgA60mHsCFBgroOabuhhqxFGtyaaaHRu8HDRLeSjqZg5E3w1he3OGlqxWhPZnah\/fLGB9U45lhNSQx080lBQrqSsYxHkWRGSG\/SBTpUKmhfqVRlkoP0heb8NUsNoDQlPh8M7KaTI0N1pll4yFHBmYKvlJjAYAFBQAsAgDEwC0AIMBUAJTApwHAwZIHxMfjiyToSgpswYwg0ML2CVDA5gMU8No1y0yZQwQNFaGY1GZ4ZAZFclO55LTBG0ePcjPhkGI2ka55GuuVKOjx+IR9Uz457mkKls9P8yS1vMlyn9j7KbWR\/otT2grLuX\/Ym24dv1yjtt07ZdS2ON+xFMQU1FAwAJCAAEAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN07U0wgv7GaJ7Y8hBf0NUUNmBBC\/sZooTJ6DBz4ypYAwGMBIMCWAPzA\/QFAwe4CzMXDEdDv+Rfcxl0CIMH6ACj22cz19CzwAHMxkxUymQzwr1NFhfYZX0rKUXcgWSP1vU\/mp\/0i826qpkZfz6UOKe\/9GL9HCN89ifR71U2jn\/ep0nu\/t9p+1448XJ\/2tp9L3EXhd95q6AXBCoAIFABMCgFBgBQCmYBeBbGBUBJJh\/s+ianEHjigfUYdsClGB0ANZ31hqiJkQQQFUug6altpSJImRI\/CFsuOrznOn3MxKwLxt\/+5bMxDOLVzvTWd1p32fYfq3bO4Q\/ORP78uFqfuKgR7fzn8u8\/\/5+tNb9mYiQ3ytBgMwE+YCCCAGAUA5JgEIgUYCgwbmIYPcRgFQiaYCQDjHE8pyaWdoAEaEP\/BQoPmIMsimVOn5ZlSo3krAiIwaI6Fl8lMhgXn2uqxZD1MuT3IygPYE8lzjGjRMygJQbLXXMnMXxZsRDoCjg4bUzavFnbu1fUkTzmtPRSplYbJtoD58SEJGCzIwsAyoFAqKzAhMMLokxVEDARQxcwAXLVMLQFXzBbQLsxPICAMEaALTAcwA4wDQABCAC4WADVCmmQxJa205FVYZ5NCQsrDAZpflMVO2lTyn05me61O38zrUjJbksy96Xnrmm2xYKLC4fmXNkI+KrKhXOXTGKZ77Pimu92\/RE2BGdxy7P+DJExBTUUDAAkIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN05sgwpP7GaB4JfhAb+MqUb2dBC+YbYoHKKDFv4ypaQADAPAA8FAdZgaQB4YNSBkmKICiB04wz+YscB8GDhgR560Uas9GWtJiDAY+TLHmHSPC\/9s9F7UNATtbmCcNaGezPqdpBuMiJyEB9KHNGFahceONpqnVlgihyZ1IYlVIcMTDi8kk8KADMXPE1zFLW8rWZWm6DAwwsjMeQjP3k3LsMD1CkTEBqQE01kTRMHbEbTEHgMEwMoAiMBLAARIA4HgA9IBe7XIYr6c7fYmhflmN5HN6R37TKTzLsvv41\/y4tM\/U516gqNzatHv415g+e8\/y5sm8hH\/WZStJzW3HcW90mtu4ZdjX7\/WnuZIYEWBVGBDAfZgWINcYJ4HjmHbrXhvirnaYgaH8GCAAxYXAmhoDBMCbAMjAkgD8wOsAVFgEp5Q6lvrx3+xr4\/zpoPFZttbVUiJmtWs3uoV6murYUm7UwdsJCPv0FxNDVlJ2ekj39oRwUueRalYZknAcKFHxWhdZOl4+edB\/DaXzHbp2n37HUzpJ0iQmQXtIUzMGCDHSEzg+NlcTuNYwZEIvMcChJTiexM0wj0eJMOABszAggHwwCcAvMAEADgqAApyLnZw\/kP2IoNqUa5b9hrVNwlNeZSIYvl+6nP2lptaTp\/CLX6lIiaVj9L5z\/hn9+xsqqbeXvIeVa+RfGOZpkwK1N266LGfPEUFublsVQVYLpiCmooGABIQAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN84QaQov7GaB1aqhAb+IqUc2JBA\/spootMqCB\/Q1RYAwBcADMBWARjAsQK8wXQGwMR1Khzk4zW4xPEHnMGaA5j1as2t5NSXDOVM14fFgCnCVE8+FLf9DyB5QlkWAwTkOoq9SRddhwcLtpcODClRcbFyoBMzJtxJCHsTrNCy1hJ24km77ugeUNNGoTKjHxQXW8GBhi4GZgKGrlZ0ikYLyBamN1D4pxbIMqYPCOrmCUA65gBoEgAAD0KgDAgAB0tmewBOSKw+69G9yOZNUQZt3Z1MSh9++VJkLSzP9GkWqo2bel6dpadLGuXJt36I1US5GYiNOrsj3ujOkf\/0\/iLchyDyBmlRxgTQFGYFqBsGCFAsZg+oY4YuklbngTL5BjLgZmYOuCPHKFpiqgbU3m4uR3RgGGMPAUWYWQkzHETNOiK4uiqrXmujkRDMhGYxGUphrXKdDDezMpEKiMR0ozkdEmmi9mJUUoa7G1dVKqMyp3U5XEDoh3acUVHIGHItEOjqjvQo\/lRWRV0dkmSLvUjC5Qh74+gUADBgAyHAHQYA2mAwgBBgXACKYNqCsGQ2OWB1GYL4YOiRZmEjhNZgZIGUdS6adcZAqYMIkLEqWHp04CzvaRGdm7vC22LQ8ipg9fMUZFbmwUbqbEDKIatTJuFcX8mUy76lzn3n+Lw24JKeb0sF3cTPMt\/w+I8Xx5VKWbeVh0k3IyUkvCTHZRkMYjEXTEFNRQMACQgABAAAAAAAAAAAAAAAAAAAAAAAAA\/\/u0BAAN06MZwpP7GaBzTHhRb+IqUTFvBA\/spoojL6CBz4ypaAABGAZGA
+12-24 08:21:07.609  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758433, pluginId: Loader, methodName: fileClose
+12-24 08:21:07.609  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:07.609  5846  5941 V Capacitor: callback: 121758433, pluginId: Loader, methodName: fileClose, methodData: {"id":"mp3t"}
+12-24 08:21:07.613  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758434, pluginId: Loader, methodName: pcmClose
+12-24 08:21:07.613  5846  5941 V Capacitor: callback: 121758434, pluginId: Loader, methodName: pcmClose, methodData: {"id":"mp3t"}
+12-24 08:21:07.614  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758435, pluginId: Loader, methodName: cacheDelete
+12-24 08:21:07.614  5846  5941 V Capacitor: callback: 121758435, pluginId: Loader, methodName: cacheDelete, methodData: {"path":"\/data\/user\/0\/de.foxloader.app\/cache\/conv-mp3t.m4a"}
+12-24 08:21:07.619  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:07.619  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:08.105  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758436, pluginId: Loader, methodName: download
+12-24 08:21:08.105  5846  5941 V Capacitor: callback: 121758436, pluginId: Loader, methodName: download, methodData: {"id":"pcmt","url":"http:\/\/10.0.2.2:8123\/lang-dash.m4a","name":"x","kind":"audio","ext":"m4a","toCache":true}
+12-24 08:21:08.107  5846  6365 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/lang-dash.m4a'
+12-24 08:21:08.112  5846  6365 I chatty  : uid=10087(de.foxloader.app) identical 4 lines
+12-24 08:21:08.112  5846  6365 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/lang-dash.m4a'
+12-24 08:21:08.125  5846  6365 V Capacitor/LoaderPlugin: Notifying listeners for event progress
+12-24 08:21:08.275  5846  6365 V Capacitor/LoaderPlugin: Notifying listeners for event progress
+12-24 08:21:08.277  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758437, pluginId: Loader, methodName: pcmOpen
+12-24 08:21:08.277  5846  5941 V Capacitor: callback: 121758437, pluginId: Loader, methodName: pcmOpen, methodData: {"id":"pcmt","path":"\/data\/user\/0\/de.foxloader.app\/cache\/conv-pcmt.m4a"}
+12-24 08:21:08.360  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758438, pluginId: Loader, methodName: pcmRead
+12-24 08:21:08.360  5846  5941 V Capacitor: callback: 121758438, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:08.379  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758439, pluginId: Loader, methodName: pcmRead
+12-24 08:21:08.379  5846  5941 V Capacitor: callback: 121758439, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:08.621  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758440, pluginId: Loader, methodName: pcmRead
+12-24 08:21:08.621  5846  5941 V Capacitor: callback: 121758440, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:08.865  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758441, pluginId: Loader, methodName: pcmRead
+12-24 08:21:08.865  5846  5941 V Capacitor: callback: 121758441, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:09.097  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758442, pluginId: Loader, methodName: pcmRead
+12-24 08:21:09.098  5846  5941 V Capacitor: callback: 121758442, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:09.348  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758443, pluginId: Loader, methodName: pcmRead
+12-24 08:21:09.348  5846  5941 V Capacitor: callback: 121758443, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:09.580  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758444, pluginId: Loader, methodName: pcmRead
+12-24 08:21:09.580  5846  5941 V Capacitor: callback: 121758444, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:09.810  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758445, pluginId: Loader, methodName: pcmRead
+12-24 08:21:09.810  5846  5941 V Capacitor: callback: 121758445, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:10.050  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758446, pluginId: Loader, methodName: pcmRead
+12-24 08:21:10.050  5846  5941 V Capacitor: callback: 121758446, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:10.286  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758447, pluginId: Loader, methodName: pcmRead
+12-24 08:21:10.286  5846  5941 V Capacitor: callback: 121758447, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:10.523  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758448, pluginId: Loader, methodName: pcmRead
+12-24 08:21:10.523  5846  5941 V Capacitor: callback: 121758448, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:10.770  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758449, pluginId: Loader, methodName: pcmRead
+12-24 08:21:10.770  5846  5941 V Capacitor: callback: 121758449, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:11.013  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758450, pluginId: Loader, methodName: pcmRead
+12-24 08:21:11.013  5846  5941 V Capacitor: callback: 121758450, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:11.252  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758451, pluginId: Loader, methodName: pcmRead
+12-24 08:21:11.252  5846  5941 V Capacitor: callback: 121758451, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:11.486  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758452, pluginId: Loader, methodName: pcmRead
+12-24 08:21:11.486  5846  5941 V Capacitor: callback: 121758452, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:11.742  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758453, pluginId: Loader, methodName: pcmRead
+12-24 08:21:11.742  5846  5941 V Capacitor: callback: 121758453, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:11.981  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758454, pluginId: Loader, methodName: pcmRead
+12-24 08:21:11.981  5846  5941 V Capacitor: callback: 121758454, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:12.218  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758455, pluginId: Loader, methodName: pcmRead
+12-24 08:21:12.218  5846  5941 V Capacitor: callback: 121758455, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:12.451  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758456, pluginId: Loader, methodName: pcmRead
+12-24 08:21:12.452  5846  5941 V Capacitor: callback: 121758456, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:12.697  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758457, pluginId: Loader, methodName: pcmRead
+12-24 08:21:12.697  5846  5941 V Capacitor: callback: 121758457, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:12.931  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758458, pluginId: Loader, methodName: pcmRead
+12-24 08:21:12.931  5846  5941 V Capacitor: callback: 121758458, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:13.169  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758459, pluginId: Loader, methodName: pcmRead
+12-24 08:21:13.169  5846  5941 V Capacitor: callback: 121758459, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:13.400  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758460, pluginId: Loader, methodName: pcmRead
+12-24 08:21:13.400  5846  5941 V Capacitor: callback: 121758460, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:13.641  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758461, pluginId: Loader, methodName: pcmRead
+12-24 08:21:13.641  5846  5941 V Capacitor: callback: 121758461, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:13.894  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758462, pluginId: Loader, methodName: pcmRead
+12-24 08:21:13.894  5846  5941 V Capacitor: callback: 121758462, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:14.135  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758463, pluginId: Loader, methodName: pcmRead
+12-24 08:21:14.135  5846  5941 V Capacitor: callback: 121758463, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:14.377  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758464, pluginId: Loader, methodName: pcmRead
+12-24 08:21:14.377  5846  5941 V Capacitor: callback: 121758464, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:14.618  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758465, pluginId: Loader, methodName: pcmRead
+12-24 08:21:14.618  5846  5941 V Capacitor: callback: 121758465, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:14.863  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758466, pluginId: Loader, methodName: pcmRead
+12-24 08:21:14.863  5846  5941 V Capacitor: callback: 121758466, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:15.104  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758467, pluginId: Loader, methodName: pcmRead
+12-24 08:21:15.105  5846  5941 V Capacitor: callback: 121758467, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:15.343  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758468, pluginId: Loader, methodName: pcmRead
+12-24 08:21:15.343  5846  5941 V Capacitor: callback: 121758468, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:15.589  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758469, pluginId: Loader, methodName: pcmRead
+12-24 08:21:15.589  5846  5941 V Capacitor: callback: 121758469, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:15.840  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758470, pluginId: Loader, methodName: pcmRead
+12-24 08:21:15.840  5846  5941 V Capacitor: callback: 121758470, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:16.079  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758471, pluginId: Loader, methodName: pcmRead
+12-24 08:21:16.079  5846  5941 V Capacitor: callback: 121758471, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:16.318  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758472, pluginId: Loader, methodName: pcmRead
+12-24 08:21:16.318  5846  5941 V Capacitor: callback: 121758472, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:16.555  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758473, pluginId: Loader, methodName: pcmRead
+12-24 08:21:16.555  5846  5941 V Capacitor: callback: 121758473, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:16.791  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758474, pluginId: Loader, methodName: pcmRead
+12-24 08:21:16.791  5846  5941 V Capacitor: callback: 121758474, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:17.033  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758475, pluginId: Loader, methodName: pcmRead
+12-24 08:21:17.033  5846  5941 V Capacitor: callback: 121758475, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:17.274  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758476, pluginId: Loader, methodName: pcmRead
+12-24 08:21:17.274  5846  5941 V Capacitor: callback: 121758476, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:17.519  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758477, pluginId: Loader, methodName: pcmRead
+12-24 08:21:17.519  5846  5941 V Capacitor: callback: 121758477, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:17.763  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758478, pluginId: Loader, methodName: pcmRead
+12-24 08:21:17.763  5846  5941 V Capacitor: callback: 121758478, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:18.000  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758479, pluginId: Loader, methodName: pcmRead
+12-24 08:21:18.000  5846  5941 V Capacitor: callback: 121758479, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:18.243  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758480, pluginId: Loader, methodName: pcmRead
+12-24 08:21:18.243  5846  5941 V Capacitor: callback: 121758480, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:18.478  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758481, pluginId: Loader, methodName: pcmRead
+12-24 08:21:18.478  5846  5941 V Capacitor: callback: 121758481, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:18.721  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758482, pluginId: Loader, methodName: pcmRead
+12-24 08:21:18.721  5846  5941 V Capacitor: callback: 121758482, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:18.959  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758483, pluginId: Loader, methodName: pcmRead
+12-24 08:21:18.960  5846  5941 V Capacitor: callback: 121758483, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:19.209  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758484, pluginId: Loader, methodName: pcmRead
+12-24 08:21:19.209  5846  5941 V Capacitor: callback: 121758484, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:19.462  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758485, pluginId: Loader, methodName: pcmRead
+12-24 08:21:19.462  5846  5941 V Capacitor: callback: 121758485, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:19.708  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758486, pluginId: Loader, methodName: pcmRead
+12-24 08:21:19.708  5846  5941 V Capacitor: callback: 121758486, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:19.795  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758487, pluginId: Loader, methodName: pcmRead
+12-24 08:21:19.795  5846  5941 V Capacitor: callback: 121758487, pluginId: Loader, methodName: pcmRead, methodData: {"id":"pcmt"}
+12-24 08:21:19.797  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758488, pluginId: Loader, methodName: pcmClose
+12-24 08:21:19.797  5846  5941 V Capacitor: callback: 121758488, pluginId: Loader, methodName: pcmClose, methodData: {"id":"pcmt"}
+12-24 08:21:19.804  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758489, pluginId: Loader, methodName: cacheDelete
+12-24 08:21:19.804  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:19.804  5846  5941 V Capacitor: callback: 121758489, pluginId: Loader, methodName: cacheDelete, methodData: {"path":"\/data\/user\/0\/de.foxloader.app\/cache\/conv-pcmt.m4a"}
+12-24 08:21:19.806  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:19.810  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758490, pluginId: Loader, methodName: dmAdd
+12-24 08:21:19.810  5846  5941 V Capacitor: callback: 121758490, pluginId: Loader, methodName: dmAdd, methodData: {"url":"http:\/\/10.0.2.2:8123\/file?size=31457357&slow=120","name":"Langsam","ext":"zip","parts":4}
+12-24 08:21:19.811  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:19.812  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:19.815  5846  6424 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:19.817  5846  6424 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:19.823  5846  6424 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:19.827  5846  6424 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:19.832  5846  6426 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:19.834  5846  6427 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:19.835  5846  6428 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:19.835  5846  6425 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:20.475  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:21.276  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:22.081  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:22.882  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:23.689  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:23.771  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758491, pluginId: Loader, methodName: dmPause
+12-24 08:21:23.771  5846  5941 V Capacitor: callback: 121758491, pluginId: Loader, methodName: dmPause, methodData: {"id":"j1798100479810_6"}
+12-24 08:21:23.772  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:23.776  5846  6424 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:23.782  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:24.991  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758492, pluginId: Loader, methodName: dmResume
+12-24 08:21:24.991  5846  5941 V Capacitor: callback: 121758492, pluginId: Loader, methodName: dmResume, methodData: {"id":"j1798100479810_6"}
+12-24 08:21:24.992  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:24.994  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:25.000  5846  6447 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:25.001  5846  6449 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:25.003  5846  6448 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:25.006  5846  6450 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&slow=120'
+12-24 08:21:25.011  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:25.291  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:26.092  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:26.899  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:27.700  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:28.505  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:29.307  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:30.113  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:30.914  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:31.719  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:32.520  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:33.326  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:34.127  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:34.931  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:35.733  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:35.761  5846  6446 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:35.764  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758493, pluginId: Loader, methodName: dmRemove
+12-24 08:21:35.764  5846  5941 V Capacitor: callback: 121758493, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100479810_6","deleteFile":false}
+12-24 08:21:35.765  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:35.769  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:35.843  2016  2016 I NotificationService: Cannot find enqueued record for key: 0|de.foxloader.app|4242|null|10087
+12-24 08:21:35.869  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5005|null|10087,booleanState
+12-24 08:21:36.291  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758494, pluginId: Loader, methodName: dmAdd
+12-24 08:21:36.291  5846  5941 V Capacitor: callback: 121758494, pluginId: Loader, methodName: dmAdd, methodData: {"url":"http:\/\/10.0.2.2:8123\/file?size=31457357&stall=300000","name":"Stockt","ext":"zip","parts":3}
+12-24 08:21:36.292  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:36.293  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:36.295  5846  6462 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:36.298  5846  6462 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:36.302  5846  6462 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:36.307  5846  6465 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:36.307  5846  6463 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:36.307  5846  6464 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:36.541  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:37.342  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:38.147  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:38.948  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:39.309  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758495, pluginId: Loader, methodName: dmPause
+12-24 08:21:39.309  5846  5941 V Capacitor: callback: 121758495, pluginId: Loader, methodName: dmPause, methodData: {"id":"j1798100496292_7"}
+12-24 08:21:39.310  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:39.313  5846  6462 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:39.314  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:39.729  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758496, pluginId: Loader, methodName: dmList
+12-24 08:21:39.729  5846  5941 V Capacitor: callback: 121758496, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:21:41.034  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758497, pluginId: Loader, methodName: dmResume
+12-24 08:21:41.034  5846  5941 V Capacitor: callback: 121758497, pluginId: Loader, methodName: dmResume, methodData: {"id":"j1798100496292_7"}
+12-24 08:21:41.034  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:41.036  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:41.043  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:41.044  5846  6474 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.044  5846  6472 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.047  5846  6473 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.360  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:41.690  5846  6472 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.691  5846  6473 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.725  5846  6474 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=31457357&stall=300000'
+12-24 08:21:41.832  5846  6471 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:41.834  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758498, pluginId: Loader, methodName: dmRemove
+12-24 08:21:41.834  5846  5941 V Capacitor: callback: 121758498, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100496292_7","deleteFile":false}
+12-24 08:21:41.839  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:41.841  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:41.947  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5006|null|10087,booleanState
+12-24 08:21:42.284  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758499, pluginId: Loader, methodName: dmConfig
+12-24 08:21:42.284  5846  5941 V Capacitor: callback: 121758499, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":2097152,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:21:42.292  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758500, pluginId: Loader, methodName: dmAdd
+12-24 08:21:42.292  5846  5941 V Capacitor: callback: 121758500, pluginId: Loader, methodName: dmAdd, methodData: {"url":"http:\/\/10.0.2.2:8123\/file?size=8388608","name":"Limit","ext":"epub"}
+12-24 08:21:42.294  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:42.294  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:42.295  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:42.298  5846  6479 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.301  5846  6479 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:42.310  5846  6479 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:42.340  5846  6483 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.341  5846  6482 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.341  5846  6480 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.361  5846  6484 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.364  5846  6481 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.393  5846  6486 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.395  5846  6487 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.405  5846  6485 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=8388608'
+12-24 08:21:42.961  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:43.763  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:44.568  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:45.369  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:46.174  5846  5921 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:46.363  5846  6479 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:46.365  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758501, pluginId: Loader, methodName: dmRemove
+12-24 08:21:46.365  5846  5941 V Capacitor: callback: 121758501, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100502294_8","deleteFile":false}
+12-24 08:21:46.366  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:46.369  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:46.474  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5007|null|10087,booleanState
+12-24 08:21:46.657  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758502, pluginId: Loader, methodName: dmConfig
+12-24 08:21:46.657  5846  5941 V Capacitor: callback: 121758502, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:21:46.784  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:48.080  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758503, pluginId: Loader, methodName: remove
+12-24 08:21:48.080  5846  5941 V Capacitor: callback: 121758503, pluginId: Loader, methodName: remove, methodData: {"uri":"content:\/\/de.foxloader.app.foxupdate\/ext\/Download\/Fox%20Loader\/Limit.epub"}
+12-24 08:21:48.098  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758504, pluginId: Loader, methodName: remove
+12-24 08:21:48.098  5846  5941 V Capacitor: callback: 121758504, pluginId: Loader, methodName: remove, methodData: {"uri":"content:\/\/de.foxloader.app.foxupdate\/ext\/Download\/Fox%20Loader\/Stockt.zip"}
+12-24 08:21:48.098  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:48.132  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:48.223  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758505, pluginId: Loader, methodName: remove
+12-24 08:21:48.223  5846  5941 V Capacitor: callback: 121758505, pluginId: Loader, methodName: remove, methodData: {"uri":"content:\/\/de.foxloader.app.foxupdate\/ext\/Download\/Fox%20Loader\/Limit.epub"}
+12-24 08:21:48.228  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:48.367  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758506, pluginId: Loader, methodName: dmConfig
+12-24 08:21:48.367  5846  5941 V Capacitor: callback: 121758506, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":true,"from":"08:23","to":"09:23"}}
+12-24 08:21:48.371  5846  5846 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:21:49.173  5846  5941 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 121758507, pluginId: Loader, methodName: dmAdd
+12-24 08:21:49.173  5846  5941 V Capacitor: callback: 121758507, pluginId: Loader, methodName: dmAdd, methodData: {"url":"http:\/\/10.0.2.2:8123\/file?size=2000000","name":"Nachts","ext":"bin","meta":"{\"p\":\"web\",\"name\":\"Nachts\"}"}
+12-24 08:21:49.174  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:49.175  5846  5916 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:21:50.994  6537  6537 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:51.030  6537  6537 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 08:21:51.035  5846  5846 D Capacitor: App paused
+12-24 08:21:51.038  6537  6537 D AndroidRuntime: Shutting down VM
+12-24 08:21:51.042  5846  5846 D Capacitor: App stopped
+12-24 08:21:51.043  5846  5846 D Capacitor: Saving instance state!
+12-24 08:21:51.317  1967  1970 W SurfaceFlinger: Attempting to set client state on removed layer: de.foxloader.app/de.foxloader.app.MainActivity#0
+12-24 08:21:51.317  1967  1970 W SurfaceFlinger: Attempting to destroy on removed layer: de.foxloader.app/de.foxloader.app.MainActivity#0
+12-24 08:21:51.318  1967  1970 W SurfaceFlinger: Attempting to set client state on removed layer: de.foxloader.app/de.foxloader.app.MainActivity#0
+12-24 08:21:51.318  1967  1970 W SurfaceFlinger: Attempting to destroy on removed layer: de.foxloader.app/de.foxloader.app.MainActivity#0
+12-24 08:21:52.577  2016  2767 I ActivityManager: Killing 5846:de.foxloader.app/u0a87 (adj 700): kill background
+12-24 08:21:52.634  2016  2087 W InputDispatcher: channel 'ceab7a4 de.foxloader.app/de.foxloader.app.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-24 08:21:52.634  2016  2087 E InputDispatcher: channel 'ceab7a4 de.foxloader.app/de.foxloader.app.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-24 08:21:52.637  2016  2166 I WindowManager: WIN DEATH: Window{ceab7a4 u0 de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:21:52.637  2016  2166 W InputDispatcher: Attempted to unregister already unregistered input channel 'ceab7a4 de.foxloader.app/de.foxloader.app.MainActivity (server)'
+12-24 08:23:05.375  6697  6697 I e.foxloader.ap: Late-enabling -Xcheck:jni
+12-24 08:23:05.380  2016  2033 I ActivityManager: Start proc 6697:de.foxloader.app/u0a87 for broadcast de.foxloader.app/.SchedReceiver
+12-24 08:23:05.384  6697  6697 W e.foxloader.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 08:23:05.409  6697  6697 W e.foxloader.ap: Accessing hidden field Landroid/os/Trace;->TRACE_TAG_APP:J (light greylist, reflection)
+12-24 08:23:05.409  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (light greylist, reflection)
+12-24 08:23:05.411  6697  6697 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:23:05.415  6697  6697 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-24 08:23:05.415  6697  6697 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:23:05.537  2016  2016 I NotificationService: Cannot find enqueued record for key: 0|de.foxloader.app|4242|null|10087
+12-24 08:23:05.543  2016  2016 I NotificationService: Cannot find enqueued record for key: 0|de.foxloader.app|4242|null|10087
+12-24 08:23:05.642  2016  2016 D ZenLog  : disable_effects: 0|de.foxloader.app|5000|null|10087,booleanState
+12-24 08:23:05.994  2016  2752 I ActivityManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} from uid 2000
+12-24 08:23:06.045  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (light greylist, reflection)
+12-24 08:23:06.045  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (light greylist, reflection)
+12-24 08:23:06.066  6697  6697 I e.foxloader.ap: The ClassLoaderContext is a special shared library.
+12-24 08:23:06.136  6697  6697 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 08:23:06.158  6697  6697 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-24 08:23:06.165  2016  2033 I ActivityManager: Start proc 6745:com.android.chrome:sandboxed_process0/u0i3 for webview_service de.foxloader.app/org.chromium.content.app.SandboxedProcessService0
+12-24 08:23:06.199  6697  6697 I chromium: [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;-><init>(Landroid/content/Context;I)V (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker;->logEvent(Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;)V (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionStarted(I)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(II)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionModified(IILandroid/view/textclassifier/TextSelection;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(III)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.391  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent;->selectionAction(IIILandroid/view/textclassifier/TextClassification;)Landroid/view/textclassifier/logging/SmartSelectionEventTracker$SelectionEvent; (light greylist, reflection)
+12-24 08:23:06.395  6697  6697 D Capacitor: Starting BridgeActivity
+12-24 08:23:06.403  6697  6697 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:23:06.406  6697  6697 D Capacitor: Registering plugin instance: WebView
+12-24 08:23:06.408  6697  6697 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:23:06.410  6697  6697 D Capacitor: Registering plugin instance: Loader
+12-24 08:23:06.414  6697  6697 D Capacitor: Registering plugin instance: Updater
+12-24 08:23:06.443  6697  6697 W Capacitor: Unable to read file at path public/plugins
+12-24 08:23:06.445  6697  6697 D Capacitor: Loading app at https://localhost
+12-24 08:23:06.470  6697  6697 D Capacitor: App started
+12-24 08:23:06.474  6697  6772 D Capacitor: Handling local request: https://localhost/
+12-24 08:23:06.474  6697  6697 D Capacitor: App resumed
+12-24 08:23:06.559  6697  6697 W e.foxloader.ap: Accessing hidden field Landroid/view/WindowInsets;->CONSUMED:Landroid/view/WindowInsets; (light greylist, reflection)
+12-24 08:23:06.560  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (light greylist, reflection)
+12-24 08:23:06.560  6697  6697 W e.foxloader.ap: Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (light greylist, reflection)
+12-24 08:23:06.560  6697  6697 W e.foxloader.ap: Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (light greylist, reflection)
+12-24 08:23:06.585  6745  6764 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 08:23:06.906  1967  1970 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen de.foxloader.app#0
+12-24 08:23:06.906  1967  1970 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen de.foxloader.app#0
+12-24 08:23:06.915  2016  2039 I ActivityManager: Displayed de.foxloader.app/.MainActivity: +889ms
+12-24 08:23:06.953  6697  6741 W cr_CrashFileManager: /data/user/0/de.foxloader.app/cache/WebView/Crash Reports does not exist or is not a directory
+12-24 08:23:07.029  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:23:07.029  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:23:07.029  6697  6697 W e.foxloader.ap: Accessing hidden method Landroid/os/Trace;->traceCounter(JLjava/lang/String;I)V (light greylist, reflection)
+12-24 08:23:07.244  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934162, pluginId: Loader, methodName: addListener
+12-24 08:23:07.244  6697  6798 V Capacitor: callback: 97934162, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:23:07.252  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934163, pluginId: Loader, methodName: addListener
+12-24 08:23:07.252  6697  6798 V Capacitor: callback: 97934163, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:23:07.252  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934164, pluginId: Loader, methodName: addListener
+12-24 08:23:07.252  6697  6798 V Capacitor: callback: 97934164, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:23:07.254  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934165, pluginId: Loader, methodName: addListener
+12-24 08:23:07.254  6697  6798 V Capacitor: callback: 97934165, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:23:07.256  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934166, pluginId: Loader, methodName: dirs
+12-24 08:23:07.256  6697  6798 V Capacitor: callback: 97934166, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:23:07.284  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934167, pluginId: Loader, methodName: addListener
+12-24 08:23:07.284  6697  6798 V Capacitor: callback: 97934167, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:23:07.292  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934168, pluginId: Loader, methodName: addListener
+12-24 08:23:07.293  6697  6798 V Capacitor: callback: 97934168, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:23:07.294  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934169, pluginId: Loader, methodName: addListener
+12-24 08:23:07.294  6697  6798 V Capacitor: callback: 97934169, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:23:07.306  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934170, pluginId: Loader, methodName: addListener
+12-24 08:23:07.306  6697  6798 V Capacitor: callback: 97934170, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:23:07.307  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934171, pluginId: Loader, methodName: addListener
+12-24 08:23:07.307  6697  6798 V Capacitor: callback: 97934171, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:23:07.310  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934172, pluginId: Loader, methodName: dmConfig
+12-24 08:23:07.310  6697  6798 V Capacitor: callback: 97934172, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":true,"from":"08:23","to":"09:23"}}
+12-24 08:23:07.320  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934173, pluginId: Loader, methodName: dmList
+12-24 08:23:07.320  6697  6798 V Capacitor: callback: 97934173, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:23:07.345  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934174, pluginId: Loader, methodName: logins
+12-24 08:23:07.345  6697  6798 V Capacitor: callback: 97934174, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:23:07.346  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934175, pluginId: Loader, methodName: addListener
+12-24 08:23:07.346  6697  6798 V Capacitor: callback: 97934175, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:23:07.347  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934176, pluginId: Loader, methodName: getShared
+12-24 08:23:07.347  6697  6798 V Capacitor: callback: 97934176, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:23:07.965  6697  6773 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:23:08.632  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934177, pluginId: Loader, methodName: addListener
+12-24 08:23:08.632  6697  6798 V Capacitor: callback: 97934177, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:23:08.644  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934178, pluginId: Loader, methodName: dmRemove
+12-24 08:23:08.644  6697  6798 V Capacitor: callback: 97934178, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100509173_9","deleteFile":false}
+12-24 08:23:08.647  6697  6779 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:23:08.828  6697  6697 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:23:09.427  6697  6697 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
+12-24 08:23:10.178  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934179, pluginId: Loader, methodName: clip
+12-24 08:23:10.178  6697  6798 V Capacitor: callback: 97934179, pluginId: Loader, methodName: clip, methodData: {}
+12-24 08:23:10.734  6697  6798 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 97934180, pluginId: Loader, methodName: dmConfig
+12-24 08:23:10.734  6697  6798 V Capacitor: callback: 97934180, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"08:23","to":"09:23"}}
+12-24 08:23:10.750  6697  6697 I Capacitor/Console: File: https://localhost/ - Line 356 - Msg: undefined
