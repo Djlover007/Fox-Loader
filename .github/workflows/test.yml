@@ -65,6 +65,7 @@ jobs:
         include:
           - { name: a34, api: 34, nur: "update,laden" }
           - { name: b34, api: 34, art: default, nur: "browser" }
+          - { name: f34, api: 34, art: default, gpu: swangle_indirect, nur: "browser,vollbild" }
           - { name: c34, api: 34, art: default, nur: "ordner,zeitplan,glocke" }
           - { name: d34, api: 34, art: default, nur: "netz" }
           - { name: e34, api: 34, art: default, nur: "vollbild" }
@@ -98,7 +99,7 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           sdcard-path-or-size: 512M
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -HardwareDecoder
+          emulator-options: -no-window -gpu ${{ matrix.gpu || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -HardwareDecoder
           disable-animations: true
           script: timeout 1200 node test/android.mjs "${{ matrix.nur }}" || true
       - name: Bilder und Ergebnis in den Zweig "test-ergebnis-…" legen
