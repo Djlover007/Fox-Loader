@@ -1,0 +1,17 @@
+Android 14 API 34 ABI x86_64,arm64-v8a
+
+== Schluesselwechsel: Version 28 -> neue Version mit neuem Schluessel
+ok    alte Version installiert (b28.apk)
+ok    laeuft als 28  | {"versionCode":28,"versionName":"1.28"}
+ok    App nimmt die Datei an  | ok
+ok    Update installiert  |     versionCode=901 minSdk=22 targetSdk=34 ~     signatures=PackageSignatures{224a0e4 version:3, signatures:[c9f64632], past signatures:[bf85f60b flags: 17, c9f64632 flags: 17]} ~ 
+ok    laeuft als neue Version, Daten noch da  | {"versionCode":901,"versionName":"1.902"}
+ok    APK mit altem, oeffentlichem Schluessel wird abgelehnt  | Performing Streamed Install ~ adb: failed to install alt902.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package de.foxloader.app signatures do not match newer version; ignoring!] ~  ~ 
+  (25 s)
+ok    Neue Version installiert
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+  (1 s)
+
+ALLES GUT

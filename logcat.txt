@@ -1,0 +1,248 @@
+12-24 08:20:25.338  1081  1081 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:20:25.355  1081  1407 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:20:25.417  1739  1739 I AiAiEcho: AppFetcherImplV2 updateApps package:[de.foxloader.app], userId:[0], reason:[package is added.].
+12-24 08:20:25.467   531  2044 V SplashScreenExceptionList: SplashScreen checking exception for package de.foxloader.app (target sdk:34) -> false
+12-24 08:20:25.469   871   915 V WindowManagerShell: Transition requested: android.os.BinderProxy@7ebcb3c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=90715 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3ba00c5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{fcc8a1a de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:20:25.483   531  2044 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 08:20:25.559  6155  6155 I e.foxloader.app: Late-enabling -Xcheck:jni
+12-24 08:20:25.595   531   562 I ActivityManager: Start proc 6155:de.foxloader.app/u0a193 for next-top-activity {de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:20:25.613   531  2321 D CoreBackPreview: Window{65d7cc3 u0 Splash Screen de.foxloader.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ca72c34, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:25.662  6155  6155 I e.foxloader.app: Using CollectorTypeCC GC.
+12-24 08:20:25.662  6155  6155 W e.foxloader.app: Unexpected CPU variant for x86: x86_64.
+12-24 08:20:25.662  6155  6155 W e.foxloader.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 08:20:25.738  6155  6155 W ziparchive: Unable to open '/data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/base.dm': No such file or directory
+12-24 08:20:25.738  6155  6155 W ziparchive: Unable to open '/data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/base.dm': No such file or directory
+12-24 08:20:25.872   531   551 V WindowManager: Sent Transition #13 createdAt=12-24 08:20:25.412 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=90715 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8dd916e Task{9ce19a4 #11 type=standard A=10193:de.foxloader.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{1baa00f de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:20:25.872   531   551 V WindowManager:     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8dd916e Task{9ce19a4 #11 type=standard A=10193:de.foxloader.app}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x80ee570 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{fcfe3fb Task{153cd6a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbf4df38 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 08:20:26.099  5721  5864 I BlockstoreStorage: Clearing Blockstore Data for package de.foxloader.app [CONTEXT service_id=258 ]
+12-24 08:20:26.241  6155  6155 D nativeloader: Configuring clns-6 for other apk /data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/lib/x86_64:/data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.foxloader.app
+12-24 08:20:26.292  6155  6155 V GraphicsEnvironment: ANGLE GameManagerService for de.foxloader.app: false
+12-24 08:20:26.292  6155  6155 V GraphicsEnvironment: de.foxloader.app is not listed in per-application setting
+12-24 08:20:26.293  5710  6004 I FontLog : Package de.foxloader.app has no metadata [CONTEXT service_id=132 ]
+12-24 08:20:26.310  6155  6155 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:20:26.338  6155  6155 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-24 08:20:26.338  6155  6155 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:20:26.433  1739  1739 I AiAiEcho: AppFetcherImpl onPackageChanged de.foxloader.app.
+12-24 08:20:26.434  1739  2766 I AiAiEcho: AppIndexer Package:[de.foxloader.app] UserProfile:[0] Enabled:[true].
+12-24 08:20:26.435  1739  2766 I AiAiEcho: AppFetcherImplV2 updateApps package:[de.foxloader.app], userId:[0], reason:[package is updated.].
+12-24 08:20:26.480  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+12-24 08:20:26.480  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-24 08:20:26.497  6155  6155 W e.foxloader.app: Entry not found
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{a58744d com.android.cts.priv.ctsshim/10179} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ba72b02 com.google.android.youtube/10139} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ad41c13 com.android.internal.display.cutout.emulation.corner/10039} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{68fee50 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{7c50849 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8e0f54e com.google.android.onetimeinitializer/10125} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ada666f com.google.android.ext.shared/10100} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{30d9f7c com.android.internal.systemui.navbar.gestural_wide_back/10006} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{94ce005 com.android.virtualmachine.res/10191} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{adb185a com.google.android.federatedcompute/10177} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{50fa8b com.android.managedprovisioning.auto_generated_rro_product__/10022} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{1533768 com.android.carrierconfig.auto_generated_rro_vendor__/10080} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{dc07781 com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{e226026 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{152b467 com.android.systemui.emulation.pixel_fold/10008} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{1d86214 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{67c0abd com.android.htmlviewer/10114} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{94458b2 com.google.android.health.connect.backuprestore/10188} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{cc3003 com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{2e38b80 com.google.android.apps.messaging/10131} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{46395b9 com.google.android.soundpicker/10137} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c1b4dfe com.google.android.marvin.talkbackoverlay/10076} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{9d7c95f com.google.android.configupdater/10129} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{eb5dfac com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{89ed475 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{7da4c0a com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{4d99c7b com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{774a98 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{51542f1 com.android.internal.emulation.pixel_4a/10010} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{bd91ed6 com.android.internal.emulation.pixel_6a/10041} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{25b8557 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{be27844 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8aa1d2d com.google.android.hotspot2.osulogin/10171} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{3205262 com.android.simappdialog/10112} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{7a91ff3 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{3b0d4b0 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{3385f29 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{eb532ae com.android.camera2/10142} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{92bc84f com.android.systemui.auto_generated_rro_vendor__/10075} BLOCKED
+12-24 08:20:26.501   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ac68bdc com.google.android.deskclock/10153} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d4ec4e5 com.android.internal.systemui.navbar.twobutton/10034} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8a5cbba com.google.android.as/10127} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{e869a6b com.google.android.gm/10146} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c1e89c8 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{fabca61 com.android.systemui.emulation.pixel_3/10019} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{bd4e986 com.android.systemui.emulation.pixel_4/10035} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c727247 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{5767a74 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{679ab9d com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c861812 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{59ebe3 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{bac9e0 com.android.printspooler/10104} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c4a6499 com.android.emergency.auto_generated_rro_product__/10043} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{da9a35e com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{9b5633f com.android.dreams.basic/10103} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{832a40c com.google.android.networkstack.tethering.emulator/10020} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8d3b155 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ee8976a com.google.android.as.oss/10120} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d26f45b com.android.traceur.auto_generated_rro_product__/10013} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{16bf4f8 com.google.android.devicelockcontroller/10184} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f6b0dd1 com.google.android.dialer/10130} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f70c036 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d567b37 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ae768a4 com.android.internal.emulation.pixel_5/10011} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{941b60d com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{180a9c2 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{58d93d3 com.android.internal.emulation.pixel_8/10036} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8846b10 com.google.android.captiveportallogin/10115} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{760a609 com.android.musicfx/10088} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{98b0583 com.google.android.apps.maps/10152} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ab3a00e com.google.android.modulemetadata/10147} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{2139a2f com.google.android.markup/10135} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{aad283c com.android.providers.settings.auto_generated_rro_vendor__/10077} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{86499c5 com.google.android.rkpdapp/10185} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d0daf1a com.google.android.contacts/10154} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{249aa4b com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c428c28 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{dfa0d41 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{4c7a2e6 com.google.android.apps.customization.pixel/10144} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{86a027 com.google.android.tag/10083} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{34842d4 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{e193c7d com.google.android.partnersetup/10124} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{6db0772 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{bb317c3 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{50b840 com.google.android.nearby.halfsheet/10190} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c022379 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c4e28be com.google.android.safetycenter.resources/10173} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ea56d1f com.android.internal.display.cutout.emulation.waterfall/10037} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{8a9186c com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{4f87e35 com.google.android.connectivity.resources/10189} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{64012ca com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{13dbc3b com.google.android.feedback/10162} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{7454f58 com.google.android.printservice.recommendation/10109} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{cbfc8b1 com.google.android.documentsui/10098} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{6b49196 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f41e117 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{6c0904 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{5d73eed com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{a203122 com.google.mainline.telemetry/10151} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f977b3 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{422b170 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{175dce9 com.android.wallpaper.livepicker/10090} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{db43d6e com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{189dc0f com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{b59749c com.google.mainline.adservices/10136} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{3465ea5 com.android.imsserviceentitlement/10117} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{e6ac27a com.google.android.healthconnect.controller/10187} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f122a2b com.android.internal.emulation.pixel_2_xl/10014} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{bd73e88 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{4e34021 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{cd28c46 com.android.internal.emulation.pixel_fold/10005} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{873e07 com.android.bookmarkprovider/10113} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ee5bb34 com.google.android.overlay.pixelconfigcommon/10015} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{512bd5d com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{19b26d2 com.android.systemui.emulation.pixel_3a/10012} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d4fb3a3 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{6bd56a0 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ec2d259 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ee0de1e com.google.android.settings.intelligence/10118} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{186ad06 com.google.android.projection.gearhead/10123} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{29fe6ff com.google.android.uwb.resources/10175} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{7b3afc7 com.android.cts.ctsshim/10180} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{eb13ccc com.google.android.wifi.resources/10170} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{3c53b15 com.google.android.wifi.dialog/10172} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{a38be2a com.google.android.apps.wallpaper/10161} BLOCKED
+12-24 08:20:26.502   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{295f41b com.google.android.odad/10122} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{21b59b8 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{74b7391 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{b7c92f6 com.google.android.apps.youtube.music/10156} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{915b6f7 com.android.bluetoothmidiservice/10107} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{6085964 com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{422b7cd com.google.android.cellbroadcastreceiver/10186} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{c56e882 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{264cb93 android.auto_generated_rro_product__/10069} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{1a3a7d0 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{ab003c9 com.google.android.inputmethod.latin/10145} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{48f0ace android.auto_generated_rro_vendor__/10081} BLOCKED
+12-24 08:20:26.503   531   609 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{f868def com.google.android.apps.restore/10119} BLOCKED
+12-24 08:20:26.524  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 08:20:26.524  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 08:20:26.524  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 08:20:26.524  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:20:26.524  6155  6155 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:20:26.540  6155  6188 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed_new"
+12-24 08:20:26.540  6155  6188 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed"
+12-24 08:20:26.550  4378  5091 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f49c24f9-91d3-41bc-8dd5-5d5ec914fa95, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker, MDD.CELLULAR.CHARGING.PERIODIC.TASK } ]
+12-24 08:20:26.598   531   562 I ActivityManager: Start proc 6197:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {de.foxloader.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 08:20:26.625   531   584 I AppsFilter: interaction: PackageSetting{5c537e4 de.foxloader.app/10193} -> PackageSetting{d0daf1a com.google.android.contacts/10154} BLOCKED
+12-24 08:20:26.663  1081  1081 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:20:26.691  1081  1407 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:20:26.693   531   824 D ConnectivityService: requestNetwork for uid/pid:10193/6155 activeRequest: null callbackRequest: 151 [NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:20:26.695   531   794 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.695   531   794 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.695   531   794 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.695   531   794 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.697  6197  6197 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 08:20:26.720  6155  6155 D Capacitor: Starting BridgeActivity
+12-24 08:20:26.735  6155  6155 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:20:26.739  6155  6155 D Capacitor: Registering plugin instance: WebView
+12-24 08:20:26.740  6155  6155 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:20:26.742  6155  6155 D Capacitor: Registering plugin instance: Loader
+12-24 08:20:26.753   531  2645 D ConnectivityService: requestNetwork for uid/pid:10193/6155 activeRequest: null callbackRequest: 154 [NetworkRequest [ REQUEST id=155, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:20:26.756  6155  6155 D Capacitor: Registering plugin instance: Updater
+12-24 08:20:26.762   531   794 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=155, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.762   531   794 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=155, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.765   531   794 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=155, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.767   531   794 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=155, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:20:26.767  1739  1739 I AiAiEcho: AppFetcherImpl onPackageChanged de.foxloader.app.
+12-24 08:20:26.770  1739  3462 I AiAiEcho: AppIndexer Package:[de.foxloader.app] UserProfile:[0] Enabled:[true].
+12-24 08:20:26.770  1739  3462 I AiAiEcho: AppFetcherImplV2 updateApps package:[de.foxloader.app], userId:[0], reason:[package is updated.].
+12-24 08:20:26.801  6155  6155 W Capacitor: Unable to read file at path public/plugins
+12-24 08:20:26.807  6155  6155 D Capacitor: Loading app at https://localhost
+12-24 08:20:26.840  6155  6155 D Capacitor: App started
+12-24 08:20:26.848  6155  6155 D Capacitor: App resumed
+12-24 08:20:26.887  6155  6199 D Capacitor: Handling local request: https://localhost/
+12-24 08:20:26.920   531  2645 D CoreBackPreview: Window{96ee994 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1873430, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:27.210   531   551 W ziparchive: Unable to open '/data/app/~~k1NzoKjqZd3cm2T7jIAJ6A==/de.foxloader.app-nuDrBE84tEJDHfte7L63pw==/base.dm': No such file or directory
+12-24 08:20:27.213   531   551 I ActivityTaskManager: Displayed de.foxloader.app/.MainActivity for user 0: +1s820ms
+12-24 08:20:27.293   531  2321 W InputManager-JNI: Input channel object '65d7cc3 Splash Screen de.foxloader.app (client)' was disposed without first being removed with the input manager!
+12-24 08:20:27.348   531   859 I ImeTracker: de.foxloader.app:909c3a8b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:20:27.348   531   859 I ImeTracker: de.foxloader.app:909c3a8b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:27.500  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=de.foxloader.app fieldId=0 fieldName=null extras=null}, false)
+12-24 08:20:27.738  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215341, pluginId: Loader, methodName: addListener
+12-24 08:20:27.739  6155  6155 V Capacitor: callback: 22215341, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:20:27.739  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215342, pluginId: Loader, methodName: addListener
+12-24 08:20:27.740  6155  6155 V Capacitor: callback: 22215342, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:20:27.740  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215343, pluginId: Loader, methodName: addListener
+12-24 08:20:27.740  6155  6155 V Capacitor: callback: 22215343, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:20:27.741  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215344, pluginId: Loader, methodName: addListener
+12-24 08:20:27.741  6155  6155 V Capacitor: callback: 22215344, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:20:27.741  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215345, pluginId: Loader, methodName: dirs
+12-24 08:20:27.741  6155  6155 V Capacitor: callback: 22215345, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:20:27.742  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215346, pluginId: Loader, methodName: addListener
+12-24 08:20:27.742  6155  6155 V Capacitor: callback: 22215346, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:20:27.742  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215347, pluginId: Loader, methodName: addListener
+12-24 08:20:27.742  6155  6155 V Capacitor: callback: 22215347, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:20:27.743  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215348, pluginId: Loader, methodName: addListener
+12-24 08:20:27.743  6155  6155 V Capacitor: callback: 22215348, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:20:27.744  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215349, pluginId: Loader, methodName: addListener
+12-24 08:20:27.744  6155  6155 V Capacitor: callback: 22215349, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:20:27.747  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215350, pluginId: Loader, methodName: addListener
+12-24 08:20:27.747  6155  6155 V Capacitor: callback: 22215350, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:20:27.747  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215351, pluginId: Loader, methodName: dmConfig
+12-24 08:20:27.748  6155  6155 V Capacitor: callback: 22215351, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:20:27.748  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215352, pluginId: Loader, methodName: dmList
+12-24 08:20:27.748  6155  6155 V Capacitor: callback: 22215352, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:20:27.756  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215353, pluginId: Loader, methodName: logins
+12-24 08:20:27.756  6155  6155 V Capacitor: callback: 22215353, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:20:27.756  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215354, pluginId: Loader, methodName: addListener
+12-24 08:20:27.756  6155  6155 V Capacitor: callback: 22215354, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:20:27.757  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215355, pluginId: Loader, methodName: getShared
+12-24 08:20:27.757  6155  6155 V Capacitor: callback: 22215355, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:20:27.826  6155  6155 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:20:28.023  6155  6199 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:20:28.051  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215356, pluginId: Loader, methodName: addListener
+12-24 08:20:28.052  6155  6155 V Capacitor: callback: 22215356, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:20:30.481  6155  6155 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 22215357, pluginId: Loader, methodName: clip
+12-24 08:20:30.500  6155  6155 V Capacitor: callback: 22215357, pluginId: Loader, methodName: clip, methodData: {}
