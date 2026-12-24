@@ -6,7 +6,7 @@ on:
     branches: [test]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: test
@@ -70,9 +70,12 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: timeout 2400 node test/android.mjs "$(cat test/nur.txt)"
-      - uses: actions/upload-artifact@v4
+      - name: Bilder und Ergebnis in den Zweig "test-ergebnis" legen
         if: always()
-        with:
-          name: ergebnis
-          path: ergebnis
-          retention-days: 5
+        run: |
+          [ -d ergebnis ] || exit 0
+          cd ergebnis
+          for f in *.png; do [ -f "$f" ] && ffmpeg -hide_banner -loglevel error -y -i "$f" -vf scale=540:-2 -q:v 4 "${f%.png}.jpg" && rm "$f"; done
+          git init -q -b test-ergebnis && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Testlauf ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-ergebnis

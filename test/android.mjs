@@ -51,7 +51,15 @@ async function job(spec, ms = 90000) { const id = (await app.ev(`L.dmAdd(${JSON.
 const where = uri => (/_data=(.*)/.exec(sh(`content query --uri '${uri}' --projection _data`)) || [])[1]?.trim() || '';
 function pull(p, n) { const f = path.join(OUT, '..', 'geholt-' + n); try { adb('pull', p, f); return f; } catch (e) { return ''; } }
 const probe = f => { try { return execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name:format=duration', '-of', 'csv=p=0', f]).toString().trim().replace(/\n/g, ' '); } catch (e) { return 'defekt ' + String(e.stderr || '').slice(0, 200); } };
-const step = async (n, f) => { say('\n== ' + n); try { await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } };
+// Abstuerze sofort zeigen, mit allem, was das System in den Sekunden davor gemeldet hat
+let crashN = 0;
+function crashes() {
+  const c = adb('logcat', '-b', 'crash', '-d'); if (!new RegExp(PKG).test(c)) return false; crashN++; bad++;
+  say('FEHLT ABSTURZ:\n' + c.split('\n').slice(0, 70).join('\n')); const l = adb('logcat', '-d', '-t', '3000').split('\n'), i = l.findIndex(x => /FATAL EXCEPTION|Fatal signal|has died/.test(x) && 1);
+  say('--- davor:\n' + l.slice(Math.max(0, i - 45), i + 12).map(x => x.slice(0, 260)).join('\n')); adb('logcat', '-b', 'crash', '-c'); return true;
+}
+async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (sh('pidof ' + PKG).trim() || 'keiner')); say(sh(`dumpsys activity exit-info ${PKG} | head -40`)); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
+const step = async (n, f) => { say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n)) crashes(); };
 
 const nur = (process.argv[2] || '').split(',').filter(Boolean), want = n => !nur.length || nur.includes(n);
 await srv.start(8123);
@@ -164,7 +172,7 @@ if (want('glocke')) await step('Glocke: neue Videos bei geschlossener App', asyn
 });
 
 await step('Abstuerze', async () => {
-  const c = adb('logcat', '-b', 'crash', '-d'); fs.writeFileSync(OUT + '/abstuerze.txt', c); T('keine Abstuerze', !new RegExp(PKG).test(c), c.slice(0, 1500)); fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d').split('\n').filter(l => /foxloader|Capacitor|AndroidRuntime|chromium|WM-/i.test(l)).slice(-1500).join('\n'));
+  T('keine Abstuerze', !crashN, crashN); fs.writeFileSync(OUT + '/logcat.txt', adb('logcat', '-d').split('\n').filter(l => /foxloader|Capacitor|AndroidRuntime|chromium|WM-/i.test(l)).slice(-1500).join('\n'));
 });
 say(bad ? `\n${bad} FEHLER` : '\nALLES GUT');
 process.exit(0);
