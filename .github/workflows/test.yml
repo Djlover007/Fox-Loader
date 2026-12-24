@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - api: 34
-            nur: update,laden,browser,ordner,zeitplan,netz,glocke
+            nur: update,laden,browser,ordner,zeitplan,netz,glocke,vollbild
           - api: 28
             nur: update,laden,zeitplan
     steps:

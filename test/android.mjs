@@ -50,7 +50,7 @@ async function until(f, ms = 15000, step = 300) { const e = Date.now() + ms; for
 async function job(spec, ms = 90000) { const id = (await app.ev(`L.dmAdd(${JSON.stringify(spec)})`)).id, j = await until(async () => { const j = await app.ev(`window.__snap[${JSON.stringify(id)}]||null`); return j && (j.state === 'done' || j.state === 'error') ? j : null; }, ms, 400); return j || Object.assign({ state: 'zeit' }, await app.ev(`window.__snap[${JSON.stringify(id)}]||{}`)); }
 const pidOf = () => { const x = sh('pidof ' + PKG).trim(); return /^\d/.test(x) ? x : ''; };
 const API = +sh('getprop ro.build.version.sdk').trim();
-const where = uri => /foxupdate\/ext\//.test(uri) ? '/sdcard/' + decodeURIComponent(uri.split('/foxupdate/ext/')[1]) : (/_data=(.*)/.exec(sh(`content query --uri '${uri}' --projection _data`)) || [])[1]?.trim() || '';
+const where = uri => /foxupdate\/ext\//.test(uri) ? '/sdcard/' + decodeURIComponent(uri.split('foxupdate/ext/')[1]) : (/_data=(.*)/.exec(sh(`content query --uri '${uri}' --projection _data`)) || [])[1]?.trim() || '';
 function pull(p, n) { const f = path.join(OUT, '..', 'geholt-' + n); try { adb('pull', p, f); return f; } catch (e) { return ''; } }
 const probe = f => { try { return execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name:format=duration', '-of', 'csv=p=0', f]).toString().trim().replace(/\n/g, ' '); } catch (e) { return 'defekt ' + String(e.stderr || '').slice(0, 200); } };
 // Abstuerze sofort zeigen, mit allem, was das System in den Sekunden davor gemeldet hat
@@ -60,7 +60,7 @@ function crashes() {
   say('FEHLT ABSTURZ:\n' + c.split('\n').slice(0, 70).join('\n')); const l = adb('logcat', '-d', '-t', '3000').split('\n'), i = l.findIndex(x => /FATAL EXCEPTION|Fatal signal|has died/.test(x) && 1);
   say('--- davor:\n' + l.slice(Math.max(0, i - 45), i + 12).map(x => x.slice(0, 260)).join('\n')); adb('logcat', '-b', 'crash', '-c'); return true;
 }
-async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (pidOf() || 'keiner')); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
+async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (pidOf() || 'keiner')); say(sh(`dumpsys activity exit-info ${PKG} | grep -vE 'sandboxed|ISOLATED' | head -14`)); say(sh(`logcat -d -t 4000 | grep -iE 'Killing [0-9]+:${PKG}|Force stopping ${PKG}|am_kill|lowmemorykiller' | tail -8`)); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
 let weg = false;
 const da = () => { try { return execFileSync('adb', ['shell', 'echo da'], { timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'da'; } catch (e) { return false; } };
 const step = async (n, f) => { if (weg) return; if (!da()) { weg = true; bad++; say('\nEMULATOR WEG vor: ' + n); return; } say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n) && da()) crashes(); };
@@ -127,8 +127,7 @@ if (want('browser')) await step('Browser', async () => {
   // lang druecken
   n = await see(a => /Zweite Seite/.test(a.text || a['content-desc'])); if (n) { const x = (n.b[0] + n.b[2]) >> 1, y = (n.b[1] + n.b[3]) >> 1; sh(`input swipe ${x} ${y} ${x} ${y} 900`); await sleep(600); shot('b10-lang'); T('Neuer Tab ueber langes Druecken', await tap('In neuem Tab öffnen') && await see('Hier ist Seite zwei', 8000)); }
   T('drei Tabs', ((await see('Tabs')) || {}).text === '3'); await tap('Tabs'); await sleep(300); const del = ui().filter(a => a['content-desc'] === 'Entfernen'); T('Schliessen-Knoepfe', del.length === 3, del.length); if (del[1]) { sh(`input tap ${(del[1].b[0] + del[1].b[2]) >> 1} ${(del[1].b[1] + del[1].b[3]) >> 1}`); await sleep(500); } key(4); await sleep(500); T('ein Tab zu', ((await see('Tabs')) || {}).text === '2');
-  // Vollbild
-  await tap('Tabs'); await tap(a => a.text === 'Fuchs Testseite'); await see('Hallo Fuchs', 6000); const pg = await attach(t => /\/seite$/.test(t.url), 10000); await pg.ev("document.getElementById('v').requestFullscreen().then(function(){return document.getElementById('v').play()})").catch(e => say('  ' + e.message)); await sleep(2000); shot('b11-vollbild'); T('Vollbild', await pg.ev('!!document.fullscreenElement')); key(4); await sleep(1200); T('Zurueck beendet Vollbild', !(await pg.ev('!!document.fullscreenElement')) && await see('Neu laden', 5000)); shot('b12-nach-vollbild'); await pg.ev("document.getElementById('v').pause();1");
+  await tap('Tabs'); await tap(a => a.text === 'Fuchs Testseite'); await see('Hallo Fuchs', 6000); const pg = await attach(t => /\/seite$/.test(t.url), 10000);
   // Tastatur verdeckt das Feld nicht
   await pg.ev("document.getElementById('feld').scrollIntoView();1"); await sleep(500); n = await see(a => a.class === 'android.widget.EditText' && a.b[1] > 400, 5000); if (n) { sh(`input tap ${(n.b[0] + n.b[2]) >> 1} ${(n.b[1] + n.b[3]) >> 1}`); await sleep(1800); shot('b13-tastatur'); type('hallo'); T('Tippen in der Seite', await pg.ev("document.getElementById('feld').value") === 'hallo'); const r = await pg.ev("(function(){var r=document.getElementById('feld').getBoundingClientRect();return {b:r.bottom,h:visualViewport.height};})()"); T('Feld sichtbar ueber der Tastatur', r.b <= r.h + 2, r); key(4); await sleep(500); } else T('Eingabefeld', false);
   pg.close();
@@ -174,6 +173,12 @@ if (want('glocke')) await step('Glocke: neue Videos bei geschlossener App', asyn
   // Uhr vier Stunden vorstellen, dann ist die Pruefung faellig
   try { adb('root'); } catch (e) {} await sleep(3000); try { adb('wait-for-device'); } catch (e) {} sh('settings put global auto_time 0'); const t = +sh('date +%s').trim() + 4 * 3600; sh('date @' + t); await sleep(2000); const jid = (/JOB #u\d+a\d+\/(\d+)/.exec(sh(`dumpsys jobscheduler ${PKG}`)) || [])[1]; say('  Auftrag ' + jid + ' ' + sh(`cmd jobscheduler run -f ${PKG} ${jid}`).trim());
   const no = await until(() => { const x = sh('dumpsys notification --noredact'); const m = /neue[s]? Video[s]?/.exec(x); return m ? x.slice(Math.max(0, m.index - 80), m.index + 60) : null; }, 150000, 4000); T('Meldung kommt', no, no || sh('logcat -d -t 400').split('\n').filter(l => /WM-|foxloader|chromium/i.test(l)).slice(-15).join('\n')); sh('cmd statusbar expand-notifications'); await sleep(1500); shot('g2-meldung'); sh('cmd statusbar collapse');
+});
+
+if (want('vollbild')) await step('Vollbild-Video im Browser', async () => {
+  await app.ev(`window.__b=null;L.browse({url:'https://example.com/',adblock:true,marks:[],sites:[]}).then(function(r){window.__b=r;});1`); await see('Tabs', 10000); await tap(a => a.class === 'android.widget.EditText' && a.b[1] < 400); type(B + '/seite'); key(66); await see('Hallo Fuchs', 10000); const pg = await attach(t => /\/seite$/.test(t.url), 10000);
+  await pg.ev("document.getElementById('v').requestFullscreen()").catch(e => say('  ' + e.message)); await sleep(1500); T('Vollbild', await pg.ev('!!document.fullscreenElement')); shot('v1-vollbild'); key(4); await sleep(1200); T('Zurueck beendet Vollbild', !(await pg.ev('!!document.fullscreenElement')) && await see('Neu laden', 5000)); shot('v2-danach');
+  await pg.ev("document.getElementById('v').requestFullscreen().then(function(){return document.getElementById('v').play()})", 15000).catch(e => say('  ' + e.message)); await sleep(2500); shot('v3-spielt'); T('Video spielt im Vollbild', await pg.ev("document.getElementById('v').currentTime>0.5"), await pg.ev("document.getElementById('v').currentTime")); key(4);
 });
 
 await step('Abstuerze', async () => {
