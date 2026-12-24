@@ -51,6 +51,7 @@ import androidx.media3.exoplayer.source.MergingMediaSource;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
 import androidx.media3.ui.PlayerView;
 
+import androidx.activity.result.ActivityResult;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
@@ -62,6 +63,7 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.io.ByteArrayOutputStream;
@@ -96,6 +98,19 @@ public class LoaderPlugin extends Plugin {
 
     private final Set<String> cancelled = Collections.synchronizedSet(new HashSet<String>());
     private String pendingShare = null;
+    static volatile boolean visible = false;   // Oberflaeche gerade zu sehen (dann prueft sie die Favoriten selbst)
+
+    @Override
+    protected void handleOnResume() {
+        super.handleOnResume();
+        visible = true;
+    }
+
+    @Override
+    protected void handleOnPause() {
+        super.handleOnPause();
+        visible = false;
+    }
 
     // ---------------- Teilen an Fox Loader ----------------
 
@@ -249,7 +264,7 @@ public class LoaderPlugin extends Plugin {
             call.reject("storage");
             return;
         }
-        eng().resume(call.getString("id", ""));
+        eng().resume(call.getString("id", ""), Boolean.TRUE.equals(call.getBoolean("now", false)));
         call.resolve();
     }
 
@@ -282,7 +297,106 @@ public class LoaderPlugin extends Plugin {
         DownloadEngine e = eng();
         e.config(call.getInt("parts", e.defParts), call.getInt("maxActive", e.maxActive),
                 Boolean.TRUE.equals(call.getBoolean("wifiOnly", e.wifiOnly)), !Boolean.FALSE.equals(call.getBoolean("autoResume", e.autoResume)));
+        JSObject sc = call.getObject("sched", null);
+        long limit = e.throttle.rate();
+        try {
+            if (call.getData().has("limit")) {
+                limit = Math.max(0, call.getData().getLong("limit"));
+            }
+        } catch (Exception ignored) {
+            // egal
+        }
+        boolean on = sc == null ? e.schedOn : sc.optBoolean("on", false);
+        String from = sc == null ? e.schedFrom : sc.optString("from", "01:00");
+        String to = sc == null ? e.schedTo : sc.optString("to", "06:00");
+        if (limit != e.throttle.rate() || on != e.schedOn || !from.equals(e.schedFrom) || !to.equals(e.schedTo)) {
+            e.limits(limit, on, from, to);
+        }
         call.resolve();
+    }
+
+    /** Frische Adresse fuer einen Download, dessen Link abgelaufen ist. */
+    @PluginMethod
+    public void dmUpdate(PluginCall call) {
+        JSObject o = new JSObject();
+        o.put("ok", eng().update(call.getString("id", ""), call.getString("url", ""), call.getString("audio", null), call.getObject("headers", null)));
+        call.resolve(o);
+    }
+
+    // ---------------- Speicherort ----------------
+
+    @PluginMethod
+    public void dirs(PluginCall call) {
+        JSObject o = new JSObject();
+        o.put("folder", Store.treeName(getContext()));
+        call.resolve(o);
+    }
+
+    /** Eigenen Ordner waehlen (auch SD-Karte); reset = wieder Galerie und Downloads. */
+    @PluginMethod
+    public void pickDir(PluginCall call) {
+        if (Boolean.TRUE.equals(call.getBoolean("reset", false))) {
+            Store.setTree(getContext(), null);
+            JSObject o = new JSObject();
+            o.put("folder", "");
+            call.resolve(o);
+            return;
+        }
+        try {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+            startActivityForResult(call, i, "dirPicked");
+        } catch (Exception e) {
+            call.reject("Auf diesem Handy gibt es keine Ordner-Auswahl.");
+        }
+    }
+
+    @ActivityCallback
+    private void dirPicked(PluginCall call, ActivityResult r) {
+        if (call == null) {
+            return;
+        }
+        Uri u = r.getData() == null ? null : r.getData().getData();
+        JSObject o = new JSObject();
+        if (u == null) {
+            o.put("canceled", true);
+            call.resolve(o);
+            return;
+        }
+        try {
+            Store.setTree(getContext(), u);
+            o.put("folder", Store.treeName(getContext()));
+            call.resolve(o);
+        } catch (Exception e) {
+            call.reject("Android erlaubt diesen Ordner nicht. Nimm einen anderen.");
+        }
+    }
+
+    // ---------------- Kleine Helfer ----------------
+
+    @PluginMethod
+    public void copy(PluginCall call) {
+        ClipboardManager cm = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("Fox Loader", call.getString("text", "")));
+        }
+        call.resolve();
+    }
+
+    /** Angaben zum Geraet fuer den Fehlerbericht (keine Namen, keine Konten). */
+    @PluginMethod
+    public void sysInfo(PluginCall call) {
+        String wv = "?";
+        try {
+            android.content.pm.PackageInfo pi = Build.VERSION.SDK_INT >= 26 ? WebView.getCurrentWebViewPackage() : null;
+            wv = pi == null ? "?" : pi.versionName;
+        } catch (Throwable ignored) {
+            // egal
+        }
+        JSObject o = new JSObject();
+        o.put("text", "Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ") · " + Build.MANUFACTURER + " " + Build.MODEL + " · WebView " + wv);
+        call.resolve(o);
     }
 
     /** Adresse pruefen: Groesse, Typ, Dateiname, Laden in Teilen moeglich? */
@@ -372,7 +486,11 @@ public class LoaderPlugin extends Plugin {
             i.setAction(Intent.ACTION_MAIN); // nur einmal verarbeiten
             return tf;
         }
-        String t = null;
+        String t = i.getStringExtra("fox_open");
+        if (t != null) {
+            i.removeExtra("fox_open"); // nur einmal verarbeiten
+            return t;
+        }
         if (Intent.ACTION_SEND.equals(act)) {
             t = i.getStringExtra(Intent.EXTRA_TEXT);
             if (t == null) {
@@ -427,6 +545,22 @@ public class LoaderPlugin extends Plugin {
         boolean cookies = false;
     }
 
+    static Req reqOf(JSONObject a) {
+        Req r = new Req();
+        r.method = a.optString("method", "GET");
+        r.body = a.has("body") && !a.isNull("body") ? a.optString("body") : null;
+        JSONObject h = a.optJSONObject("headers");
+        if (h != null) {
+            try {
+                r.headers = new JSObject(h.toString());
+            } catch (Exception ignored) {
+                // ohne Kopfzeilen
+            }
+        }
+        r.cookies = a.optBoolean("cookies", false);
+        return r;
+    }
+
     private Req reqOf(PluginCall call) {
         Req r = new Req();
         r.method = call.getString("method", "GET");
@@ -449,7 +583,7 @@ public class LoaderPlugin extends Plugin {
     }
 
     // Verbindung oeffnen, Weiterleitungen (Kurzlinks) selbst verfolgen
-    private HttpURLConnection open(String url, Req r, String range) throws Exception {
+    private static HttpURLConnection open(String url, Req r, String range) throws Exception {
         String u = url;
         String method = r == null ? "GET" : r.method;
         for (int i = 0; i < 8; i++) {
@@ -504,64 +638,70 @@ public class LoaderPlugin extends Plugin {
         throw new Exception("Zu viele Weiterleitungen");
     }
 
+    /** Abruf mit eigenen Kopfzeilen; auch vom Hintergrund-Auftrag benutzt. */
+    static JSObject fetch(JSONObject a) throws Exception {
+        String url = a.optString("url", "");
+        if (!url.startsWith("https://")) {
+            throw new Exception("Ungültige Adresse");
+        }
+        Req r = reqOf(a);
+        HttpURLConnection c = null;
+        try {
+            c = open(url, r, null);
+            int code = c.getResponseCode();
+            String body = "";
+            if (!"HEAD".equals(r.method)) {
+                InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                if (in != null) {
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    byte[] buf = new byte[32768];
+                    int n;
+                    while ((n = in.read(buf)) > 0 && bo.size() < 12000000) {
+                        bo.write(buf, 0, n);
+                    }
+                    in.close();
+                    body = bo.toString("UTF-8");
+                }
+            }
+            StringBuilder sc = new StringBuilder();
+            List<String> cookies = c.getHeaderFields().get("Set-Cookie");
+            if (cookies == null) {
+                cookies = c.getHeaderFields().get("set-cookie");
+            }
+            if (cookies != null) {
+                for (String s : cookies) {
+                    String p = s.split(";", 2)[0];
+                    if (sc.length() > 0) {
+                        sc.append("; ");
+                    }
+                    sc.append(p);
+                }
+            }
+            JSObject o = new JSObject();
+            o.put("status", code);
+            o.put("body", body);
+            o.put("url", c.getURL().toString());
+            o.put("cookies", sc.toString());
+            o.put("type", c.getContentType() == null ? "" : c.getContentType());
+            o.put("length", c.getContentLength());
+            return o;
+        } catch (Exception e) {
+            throw new Exception("Keine Verbindung: " + DownloadEngine.errText(e));
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+    }
+
     @PluginMethod
     public void get(final PluginCall call) {
-        final String url = call.getString("url", "");
-        if (url == null || !url.startsWith("https://")) {
-            call.reject("Ungueltige Adresse");
-            return;
-        }
-        final Req r = reqOf(call);
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                HttpURLConnection c = null;
-                try {
-                    c = open(url, r, null);
-                    int code = c.getResponseCode();
-                    String body = "";
-                    if (!"HEAD".equals(r.method)) {
-                        InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
-                        if (in != null) {
-                            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                            byte[] buf = new byte[32768];
-                            int n;
-                            while ((n = in.read(buf)) > 0 && bo.size() < 12000000) {
-                                bo.write(buf, 0, n);
-                            }
-                            in.close();
-                            body = bo.toString("UTF-8");
-                        }
-                    }
-                    StringBuilder sc = new StringBuilder();
-                    List<String> cookies = c.getHeaderFields().get("Set-Cookie");
-                    if (cookies == null) {
-                        cookies = c.getHeaderFields().get("set-cookie");
-                    }
-                    if (cookies != null) {
-                        for (String s : cookies) {
-                            String p = s.split(";", 2)[0];
-                            if (sc.length() > 0) {
-                                sc.append("; ");
-                            }
-                            sc.append(p);
-                        }
-                    }
-                    JSObject o = new JSObject();
-                    o.put("status", code);
-                    o.put("body", body);
-                    o.put("url", c.getURL().toString());
-                    o.put("cookies", sc.toString());
-                    o.put("type", c.getContentType() == null ? "" : c.getContentType());
-                    o.put("length", c.getContentLength());
-                    call.resolve(o);
-                } catch (Exception e) {
-                    call.reject("Keine Verbindung: " + e.getMessage());
-                } finally {
-                    if (c != null) {
-                        c.disconnect();
-                    }
-                }
+        final JSObject a = call.getData();
+        new Thread(() -> {
+            try {
+                call.resolve(fetch(a));
+            } catch (Exception e) {
+                call.reject(e.getMessage());
             }
         }).start();
     }
@@ -1621,29 +1761,58 @@ public class LoaderPlugin extends Plugin {
     }
 
     // Einzelnes Cookie lesen (z. B. ct0 fuer X)
-    @PluginMethod
-    public void cookie(PluginCall call) {
-        String all = webCookies(call.getString("url", "https://x.com"));
-        String name = call.getString("name", "");
+    static String cookieOf(String url, String name) {
         String val = "";
-        for (String part : all.split(";")) {
+        for (String part : webCookies(url).split(";")) {
             String[] kv = part.trim().split("=", 2);
             if (kv.length == 2 && kv[0].equals(name)) {
                 val = kv[1];
             }
         }
-        JSObject o = new JSObject();
-        o.put("value", val);
-        call.resolve(o);
+        return val;
     }
 
     @PluginMethod
-    public void logins(PluginCall call) {
+    public void cookie(PluginCall call) {
+        JSObject o = new JSObject();
+        o.put("value", cookieOf(call.getString("url", "https://x.com"), call.getString("name", "")));
+        call.resolve(o);
+    }
+
+    static JSObject loginState() {
         JSObject o = new JSObject();
         o.put("instagram", loggedIn("instagram"));
         o.put("facebook", loggedIn("facebook"));
         o.put("x", loggedIn("x"));
-        call.resolve(o);
+        return o;
+    }
+
+    @PluginMethod
+    public void logins(PluginCall call) {
+        call.resolve(loginState());
+    }
+
+    // ---------------- Favoriten beobachten ----------------
+
+    /** Regelmaessig im Hintergrund nachsehen, ob Favoriten Neues haben. */
+    @PluginMethod
+    public void watch(PluginCall call) {
+        int h = Boolean.TRUE.equals(call.getBoolean("on", false)) ? Math.max(1, call.getInt("hours", 3)) : 0;
+        if (h > 0) {
+            needStorage(); // fragt auch nach der Erlaubnis fuer Benachrichtigungen
+        }
+        try {
+            WatchWorker.plan(getContext(), h, Boolean.TRUE.equals(call.getBoolean("wifi", false)));
+            call.resolve();
+        } catch (Throwable e) {
+            call.reject("Hintergrund-Prüfung nicht möglich");
+        }
+    }
+
+    @PluginMethod
+    public void notify(PluginCall call) {
+        DownloadService.note(getContext(), call.getString("title", ""), call.getString("text", ""), call.getString("open", ""));
+        call.resolve();
     }
 
     @PluginMethod
@@ -2089,139 +2258,40 @@ public class LoaderPlugin extends Plugin {
         notifyListeners("progress", p);
     }
 
+    /** Datei nur zwischenspeichern (z. B. Ton fuer die MP3-Umwandlung in der App). */
     @PluginMethod
     public void download(final PluginCall call) {
         final String id = call.getString("id", "x");
         final String url = call.getString("url", "");
-        final String audio = call.getString("audio", null);
-        final String kind = call.getString("kind", "video");
-        final String extIn = call.getString("ext", "");
+        final String ext = call.getString("ext", "m4a").toLowerCase().replaceAll("[^a-z0-9]", "");
         final boolean chunked = Boolean.TRUE.equals(call.getBoolean("chunked", false));
-        final boolean toCache = Boolean.TRUE.equals(call.getBoolean("toCache", false));
-        final boolean hls = Boolean.TRUE.equals(call.getBoolean("hls", false));
-        final String name = clean(call.getString("name", "fox"));
         final Req r = reqOf(call);
         r.method = "GET";
         r.body = null;
-        if (url == null || !url.startsWith("https://") || (audio != null && !audio.startsWith("https://"))) {
-            call.reject("Ungueltige Adresse");
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 29
-                && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            if (getActivity() != null) {
-                ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4711);
-            }
-            call.reject("storage");
+        if (url == null || !url.startsWith("https://")) {
+            call.reject("Ungültige Adresse");
             return;
         }
         cancelled.remove(id);
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                String ext = extIn == null || extIn.isEmpty()
-                        ? ("image".equals(kind) ? "jpg" : "audio".equals(kind) ? "m4a" : "mp4") : extIn.toLowerCase();
-                String mime = mimeOf(ext);
-                String file = name + "." + ext;
-                File tmpV = new File(getContext().getCacheDir(), "dl-" + id + ".v");
-                File tmpA = new File(getContext().getCacheDir(), "dl-" + id + ".a");
-                File tmpM = new File(getContext().getCacheDir(), "dl-" + id + ".mp4");
-                Saved sv = null;
+        new Thread(() -> {
+            File cf = new File(getContext().getCacheDir(), "conv-" + id.replaceAll("[^A-Za-z0-9_-]", "_") + "." + ext);
+            try {
+                long size;
+                FileOutputStream fo = new FileOutputStream(cf);
                 try {
-                    long size;
-                    if (hls) {
-                        // Stream aus vielen Stuecken: alle laden, zusammensetzen, in MP4 umpacken
-                        hlsFetch(id, url, r, tmpV);
-                        progress(id, 97, tmpV.length(), "mux");
-                        remuxAll(tmpV, tmpM);
-                        tmpV.delete();
-                        sv = newFile(kind, file, mime, name, ext);
-                        FileInputStream fi = new FileInputStream(tmpM);
-                        byte[] b = new byte[65536];
-                        int n;
-                        size = 0;
-                        while ((n = fi.read(b)) > 0) {
-                            sv.out.write(b, 0, n);
-                            size += n;
-                        }
-                        fi.close();
-                        sv.out.close();
-                        tmpM.delete();
-                        String result = finish(sv, mime);
-                        JSObject res = new JSObject();
-                        res.put("uri", result);
-                        res.put("size", size);
-                        res.put("mime", mime);
-                        res.put("file", file);
-                        call.resolve(res);
-                        return;
-                    }
-                    if (toCache) {
-                        // nur zwischenspeichern (z. B. fuer MP3-Umwandlung in der App)
-                        File cf = new File(getContext().getCacheDir(), "conv-" + id.replaceAll("[^A-Za-z0-9_-]", "_") + "." + ext);
-                        FileOutputStream fo = new FileOutputStream(cf);
-                        try {
-                            size = fetchTo(id, url, r, chunked, fo, (g, t) -> progress(id, t > 0 ? (int) (g * 100 / t) : -1, g, "load"));
-                        } finally {
-                            fo.close();
-                        }
-                        JSObject res = new JSObject();
-                        res.put("path", cf.getAbsolutePath());
-                        res.put("size", size);
-                        call.resolve(res);
-                        return;
-                    }
-                    if (audio == null) {
-                        sv = newFile(kind, file, mime, name, ext);
-                        size = fetchTo(id, url, r, chunked, sv.out, (g, t) -> progress(id, t > 0 ? (int) (g * 100 / t) : -1, g, "load"));
-                        sv.out.close();
-                    } else {
-                        // Video und Ton getrennt laden und zusammenfuegen
-                        final long[] vt = {0};
-                        FileOutputStream fv = new FileOutputStream(tmpV);
-                        long gv = fetchTo(id, url, r, chunked, fv, (g, t) -> {
-                            vt[0] = t;
-                            progress(id, t > 0 ? (int) (g * 85 / t) : -1, g, "video");
-                        });
-                        fv.close();
-                        FileOutputStream fa = new FileOutputStream(tmpA);
-                        fetchTo(id, audio, r, chunked, fa, (g, t) -> progress(id, 85 + (t > 0 ? (int) (g * 10 / t) : 0), gv + g, "audio"));
-                        fa.close();
-                        progress(id, 96, gv, "mux");
-                        mux(tmpV, tmpA, tmpM);
-                        tmpV.delete();
-                        tmpA.delete();
-                        sv = newFile(kind, file, mime, name, ext);
-                        FileInputStream fi = new FileInputStream(tmpM);
-                        byte[] b = new byte[65536];
-                        int n;
-                        size = 0;
-                        while ((n = fi.read(b)) > 0) {
-                            sv.out.write(b, 0, n);
-                            size += n;
-                        }
-                        fi.close();
-                        sv.out.close();
-                        tmpM.delete();
-                    }
-                    String result = finish(sv, mime);
-                    JSObject res = new JSObject();
-                    res.put("uri", result);
-                    res.put("size", size);
-                    res.put("mime", mime);
-                    res.put("file", file);
-                    call.resolve(res);
-                } catch (Throwable e) {
-                    if (sv != null) {
-                        sv.abort(getContext().getContentResolver());
-                    }
-                    call.reject(e instanceof InterruptedException ? "abgebrochen" : String.valueOf(e.getMessage()));
+                    size = fetchTo(id, url, r, chunked, fo, (g, t) -> progress(id, t > 0 ? (int) (g * 100 / t) : -1, g, "load"));
                 } finally {
-                    tmpV.delete();
-                    tmpA.delete();
-                    tmpM.delete();
-                    cancelled.remove(id);
+                    fo.close();
                 }
+                JSObject res = new JSObject();
+                res.put("path", cf.getAbsolutePath());
+                res.put("size", size);
+                call.resolve(res);
+            } catch (Throwable e) {
+                cf.delete();
+                call.reject(e instanceof InterruptedException ? "abgebrochen" : DownloadEngine.errText(e));
+            } finally {
+                cancelled.remove(id);
             }
         }).start();
     }
@@ -2236,7 +2306,7 @@ public class LoaderPlugin extends Plugin {
     public void fileOpen(PluginCall call) {
         String id = call.getString("id", "x");
         String kind = call.getString("kind", "video");
-        String ext = call.getString("ext", "mp4").toLowerCase();
+        String ext = call.getString("ext", "mp4").toLowerCase().replaceAll("[^a-z0-9]", "");
         String name = clean(call.getString("name", "fox"));
         if (Build.VERSION.SDK_INT < 29
                 && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
@@ -2248,7 +2318,7 @@ public class LoaderPlugin extends Plugin {
         }
         try {
             String mime = mimeOf(ext);
-            Saved sv = newFile(kind, name + "." + ext, mime, name, ext);
+            Saved sv = newFile(kind, call.getString("sub", ""), mime, name, ext);
             synchronized (parts) {
                 parts.put(id, sv);
                 partInfo.put(id, new String[]{mime, name + "." + ext});
@@ -2308,7 +2378,7 @@ public class LoaderPlugin extends Plugin {
             o.put("size", sz[0]);
             call.resolve(o);
         } catch (Exception e) {
-            sv.abort(getContext().getContentResolver());
+            sv.abort();
             call.reject(String.valueOf(e.getMessage()));
         }
     }
@@ -2323,7 +2393,7 @@ public class LoaderPlugin extends Plugin {
             partSize.remove(id);
         }
         if (sv != null) {
-            sv.abort(getContext().getContentResolver());
+            sv.abort();
         }
         call.resolve();
     }
@@ -2343,17 +2413,21 @@ public class LoaderPlugin extends Plugin {
                 return "audio/mp4";
             case "mp3":
                 return "audio/mpeg";
+            case "srt":
+                return "application/x-subrip";
+            case "txt":
+                return "text/plain";
             default:
                 return "video/mp4";
         }
     }
 
     private static class Saved {
-        Uri uri;
-        File legacy;
+        Store.Ref ref;
+        Context ctx;
         OutputStream out;
 
-        void abort(ContentResolver cr) {
+        void abort() {
             try {
                 if (out != null) {
                     out.close();
@@ -2361,165 +2435,33 @@ public class LoaderPlugin extends Plugin {
             } catch (Exception ignored) {
                 // egal
             }
-            if (uri != null) {
-                try {
-                    cr.delete(uri, null, null);
-                } catch (Exception ignored) {
-                    // egal
-                }
-            }
-            if (legacy != null) {
-                legacy.delete();
+            try {
+                Store.delete(ctx, ref.uri, ref.path);
+            } catch (Exception ignored) {
+                // egal
             }
         }
     }
 
-    private Saved newFile(String kind, String file, String mime, String name, String ext) throws Exception {
+    private Saved newFile(String kind, String sub, String mime, String name, String ext) throws Exception {
         Saved s = new Saved();
-        boolean img = "image".equals(kind);
-        boolean aud = "audio".equals(kind);
-        String dirName = img ? Environment.DIRECTORY_PICTURES : aud ? Environment.DIRECTORY_MUSIC : Environment.DIRECTORY_MOVIES;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ContentResolver cr = getContext().getContentResolver();
-            ContentValues v = new ContentValues();
-            v.put(MediaStore.MediaColumns.DISPLAY_NAME, file);
-            v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, dirName + "/" + FOLDER);
-            v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-            Uri col = img ? MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-                    : aud ? MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-                    : MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-            s.uri = cr.insert(col, v);
-            if (s.uri == null) {
-                throw new Exception("Galerie nimmt die Datei nicht an");
-            }
-            s.out = cr.openOutputStream(s.uri);
+        s.ctx = getContext();
+        String k = "image".equals(kind) || "audio".equals(kind) || "file".equals(kind) ? kind : "video";
+        s.ref = Store.create(s.ctx, k, sub == null || sub.isEmpty() ? "" : clean(sub), name, ext, mime);
+        if (s.ref.path.isEmpty()) {
+            s.out = s.ctx.getContentResolver().openOutputStream(Uri.parse(s.ref.uri), "w");
         } else {
-            File dir = new File(Environment.getExternalStoragePublicDirectory(dirName), FOLDER);
-            dir.mkdirs();
-            File f = new File(dir, file);
-            int k = 1;
-            while (f.exists()) {
-                f = new File(dir, name + " (" + (k++) + ")." + ext);
-            }
-            s.legacy = f;
-            s.out = new FileOutputStream(f);
+            s.out = new FileOutputStream(s.ref.path);
+        }
+        if (s.out == null) {
+            throw new Exception("Datei lässt sich nicht anlegen");
         }
         return s;
     }
 
     private String finish(Saved s, String mime) {
-        if (s.uri != null) {
-            ContentValues v = new ContentValues();
-            v.put(MediaStore.MediaColumns.IS_PENDING, 0);
-            getContext().getContentResolver().update(s.uri, v, null, null);
-            return s.uri.toString();
-        }
-        MediaScannerConnection.scanFile(getContext(), new String[]{s.legacy.getAbsolutePath()}, new String[]{mime}, null);
-        return FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".foxupdate", s.legacy).toString();
-    }
-
-    private String readText(String url, Req r) throws Exception {
-        HttpURLConnection c = open(url, r, null);
-        try {
-            if (c.getResponseCode() != 200) {
-                throw new Exception("Server antwortet mit " + c.getResponseCode());
-            }
-            InputStream in = c.getInputStream();
-            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-            byte[] buf = new byte[16384];
-            int n;
-            while ((n = in.read(buf)) > 0 && bo.size() < 4000000) {
-                bo.write(buf, 0, n);
-            }
-            in.close();
-            return bo.toString("UTF-8") + "\n#URL " + c.getURL().toString();
-        } finally {
-            c.disconnect();
-        }
-    }
-
-    // HLS: Wiedergabeliste lesen, alle Stuecke nacheinander in eine Datei schreiben
-    private void hlsFetch(String id, String url, Req r, File out) throws Exception {
-        String pl = readText(url, r);
-        String base = pl.substring(pl.lastIndexOf("\n#URL ") + 6).trim();
-        if (pl.contains("#EXT-X-STREAM-INF")) {
-            // Hauptliste: hoechste Bandbreite waehlen
-            String[] ls = pl.split("\n");
-            long best = -1;
-            String pick = null;
-            for (int i = 0; i < ls.length - 1; i++) {
-                if (ls[i].startsWith("#EXT-X-STREAM-INF")) {
-                    Matcher m = Pattern.compile("BANDWIDTH=(\\d+)").matcher(ls[i]);
-                    long bw = m.find() ? Long.parseLong(m.group(1)) : 0;
-                    String u = ls[i + 1].trim();
-                    if (!u.startsWith("#") && bw > best) {
-                        best = bw;
-                        pick = u;
-                    }
-                }
-            }
-            if (pick == null) {
-                throw new Exception("Stream-Liste leer");
-            }
-            url = new URL(new URL(base), pick).toString();
-            pl = readText(url, r);
-            base = pl.substring(pl.lastIndexOf("\n#URL ") + 6).trim();
-        }
-        if (pl.contains("#EXT-X-KEY") && !pl.contains("METHOD=NONE")) {
-            throw new Exception("Der Stream ist verschluesselt, das geht leider nicht.");
-        }
-        List<String> segs = new ArrayList<>();
-        String init = null;
-        for (String line : pl.split("\n")) {
-            String l = line.trim();
-            if (l.startsWith("#EXT-X-MAP")) {
-                Matcher m = Pattern.compile("URI=\"([^\"]+)\"").matcher(l);
-                if (m.find()) {
-                    init = new URL(new URL(base), m.group(1)).toString();
-                }
-            } else if (!l.isEmpty() && !l.startsWith("#")) {
-                segs.add(new URL(new URL(base), l).toString());
-            }
-        }
-        if (segs.isEmpty()) {
-            throw new Exception("Keine Stream-Stuecke gefunden");
-        }
-        FileOutputStream fo = new FileOutputStream(out);
-        try {
-            long got = 0;
-            if (init != null) {
-                got += fetchTo(id, init, r, false, fo, (g, t) -> { });
-            }
-            for (int i = 0; i < segs.size(); i++) {
-                if (cancelled.contains(id)) {
-                    throw new InterruptedException("abgebrochen");
-                }
-                final int idx = i;
-                final long before = got;
-                Exception last = null;
-                long n = 0;
-                for (int tries = 0; tries < 3; tries++) {
-                    try {
-                        n = fetchTo(id, segs.get(i), r, false, fo, (g, t) -> { });
-                        last = null;
-                        break;
-                    } catch (InterruptedException ie) {
-                        throw ie;
-                    } catch (Exception e) {
-                        last = e;
-                        Thread.sleep(800);
-                    }
-                }
-                if (last != null) {
-                    throw last;
-                }
-                got += n;
-                progress(id, (int) ((idx + 1) * 95L / segs.size()), before + n, "hls");
-            }
-        } finally {
-            fo.close();
-        }
+        Store.finish(s.ctx, s.ref, mime);
+        return s.ref.uri;
     }
 
     // Alle Spuren (Bild + Ton) einer Datei in eine normale MP4 umpacken (ohne Neukodieren)
@@ -2549,7 +2491,7 @@ public class LoaderPlugin extends Plugin {
             for (int k = 0; k < src.size(); k++) {
                 ex.selectTrack(src.get(k));
                 ex.seekTo(0, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
-                copy(ex, mm, dst.get(k), bb);
+                copy(ex, mm, dst.get(k), bb, 0);
                 ex.unselectTrack(src.get(k));
             }
             mm.stop();
@@ -2592,9 +2534,18 @@ public class LoaderPlugin extends Plugin {
             }
             mm.start();
             ByteBuffer bb = ByteBuffer.allocate(8 * 1024 * 1024);
-            copy(ev, mm, ov, bb);
+            // Streams beginnen oft nicht bei 0. Liegen Bild und Ton nah beieinander, bleibt ihr Abstand erhalten,
+            // sonst (z. B. Ton ohne Zeitangabe) beginnt beides gemeinsam am Anfang.
+            long bv0 = Math.max(0, ev.getSampleTime());
+            long ba0 = oa >= 0 ? Math.max(0, ea.getSampleTime()) : bv0;
+            if (Math.abs(bv0 - ba0) < 3000000L) {
+                long m0 = Math.min(bv0, ba0);
+                bv0 = m0 < 500000L ? 0 : m0;
+                ba0 = bv0;
+            }
+            copy(ev, mm, ov, bb, bv0);
             if (oa >= 0) {
-                copy(ea, mm, oa, bb);
+                copy(ea, mm, oa, bb, ba0);
             }
             mm.stop();
         } finally {
@@ -2621,7 +2572,7 @@ public class LoaderPlugin extends Plugin {
     }
 
     @SuppressLint("WrongConstant")
-    private static void copy(MediaExtractor ex, MediaMuxer mm, int outTrack, ByteBuffer bb) {
+    private static void copy(MediaExtractor ex, MediaMuxer mm, int outTrack, ByteBuffer bb, long base) {
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         while (true) {
             bb.clear();
@@ -2631,7 +2582,7 @@ public class LoaderPlugin extends Plugin {
             }
             info.offset = 0;
             info.size = n;
-            info.presentationTimeUs = ex.getSampleTime();
+            info.presentationTimeUs = Math.max(0, ex.getSampleTime() - base);
             int f = ex.getSampleFlags();
             info.flags = (f & MediaExtractor.SAMPLE_FLAG_SYNC) != 0 ? MediaCodec.BUFFER_FLAG_KEY_FRAME : 0;
             mm.writeSampleData(outTrack, bb, info);
@@ -2684,7 +2635,7 @@ public class LoaderPlugin extends Plugin {
     @PluginMethod
     public void remove(PluginCall call) {
         try {
-            getContext().getContentResolver().delete(Uri.parse(call.getString("uri", "")), null, null);
+            Store.delete(getContext(), call.getString("uri", ""), "");
             call.resolve();
         } catch (Exception e) {
             call.reject(String.valueOf(e.getMessage()));

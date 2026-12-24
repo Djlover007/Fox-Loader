@@ -120,6 +120,23 @@ class TorrentHub {
         }
     };
 
+    private static volatile int rate = 0;   // Tempolimit in Bytes pro Sekunde, 0 = ohne
+
+    /** Tempolimit auch fuer Torrents uebernehmen (sofort, falls gerade einer laeuft). */
+    static void limit(long bytes) {
+        rate = (int) Math.max(0, Math.min(Integer.MAX_VALUE, bytes));
+        try {
+            TorrentHub h = get();
+            synchronized (h) {
+                if (h.sm != null) {
+                    h.sm.downloadRateLimit(rate);
+                }
+            }
+        } catch (Throwable ignored) {
+            // egal
+        }
+    }
+
     private synchronized SessionManager acquire() throws Exception {
         while (stopping != null) {
             wait(500);
@@ -130,6 +147,7 @@ class TorrentHub {
             sp.activeSeeds(50);
             sp.activeLimit(100);
             sp.connectionsLimit(200);
+            sp.downloadRateLimit(rate);
             SessionParams params = new SessionParams(sp);
             params.setPosixDiskIO(); // einfache Datei-Zugriffe: auf Handys am zuverlaessigsten
             SessionManager s = new SessionManager(false);

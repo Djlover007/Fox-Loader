@@ -55,7 +55,6 @@ public class DownloadEngine {
     }
 
     static final String UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
-    static final String FOLDER = "Fox Loader";
     private static final long CHUNK = 8L * 1024 * 1024;   // hoechstens 8 MB pro Anfrage (manche Server drosseln sonst)
     private static final long MIN_PART = 1024L * 1024;     // Teile nicht kleiner als 1 MB
 
@@ -137,8 +136,14 @@ public class DownloadEngine {
         int nparts = 8;
         List<Part> parts = new ArrayList<>();
         List<Part> partsA = new ArrayList<>();
-        List<String> segs = new ArrayList<>();
+        List<String> segs = new ArrayList<>();   // Adresse oder "Adresse<Tab>bytes=a-b"; erst Bild, dann getrennter Ton
+        int nv = 0;                 // so viele Stuecke gehoeren zum Bild, der Rest ist Ton
         String init = "";
+        String initA = "";
+        String sub = "";            // Unterordner (z. B. Name der Seite)
+        int code = 0;               // HTTP-Fehler (403 = Adresse abgelaufen)
+        boolean now = false;        // trotz Zeitplan sofort laden
+        boolean recheck = false;    // neue Adresse bekommen: Groesse nochmal pruefen
         boolean[] segDone = new boolean[0];
         long segBytes = 0;
         // Torrent
@@ -235,6 +240,12 @@ public class DownloadEngine {
             o.put("inited", inited);
             o.put("nparts", nparts);
             o.put("init", init);
+            o.put("initA", initA);
+            o.put("nv", nv);
+            o.put("sub", sub);
+            o.put("code", code);
+            o.put("now", now);
+            o.put("recheck", recheck);
             o.put("segBytes", segBytes);
             o.put("ih", ih);
             o.put("tdone", tdone);
@@ -316,6 +327,11 @@ public class DownloadEngine {
             j.inited = o.optBoolean("inited", false);
             j.nparts = o.optInt("nparts", 8);
             j.init = o.optString("init", "");
+            j.initA = o.optString("initA", "");
+            j.sub = o.optString("sub", "");
+            j.code = o.optInt("code", 0);
+            j.now = o.optBoolean("now", false);
+            j.recheck = o.optBoolean("recheck", false);
             j.segBytes = o.optLong("segBytes", 0);
             j.ih = o.optString("ih", "");
             j.tdone = o.optLong("tdone", 0);
@@ -348,6 +364,7 @@ public class DownloadEngine {
                     j.segs.add(s.optString(i));
                 }
             }
+            j.nv = o.optInt("nv", j.segs.size());
             String sd = o.optString("segDone", "");
             j.segDone = new boolean[j.segs.size()];
             for (int i = 0; i < j.segDone.length && i < sd.length(); i++) {
@@ -371,6 +388,41 @@ public class DownloadEngine {
     int maxActive = 3;
     boolean wifiOnly = false;
     boolean autoResume = true;
+    final Throttle throttle = new Throttle();
+    boolean schedOn = false;
+    String schedFrom = "01:00";
+    String schedTo = "06:00";
+
+    /** Tempolimit fuer alle Downloads zusammen. */
+    static class Throttle {
+        private volatile long rate = 0;   // Bytes pro Sekunde, 0 = ohne Limit
+        private long next = 0;
+
+        synchronized void set(long r) {
+            rate = Math.max(0, r);
+            next = 0;
+        }
+
+        long rate() {
+            return rate;
+        }
+
+        void take(int n) throws InterruptedException {
+            if (rate <= 0) {
+                return;
+            }
+            long wait;
+            synchronized (this) {
+                long now = System.nanoTime();
+                long at = Math.max(now, next);
+                next = at + n * 1000000000L / Math.max(1, rate);
+                wait = (at - now) / 1000000L;
+            }
+            if (wait > 3) {
+                Thread.sleep(wait);
+            }
+        }
+    }
 
     private DownloadEngine(Context c) {
         ctx = c;
@@ -398,6 +450,73 @@ public class DownloadEngine {
         maxActive = p.getInt("maxActive", 3);
         wifiOnly = p.getBoolean("wifiOnly", false);
         autoResume = p.getBoolean("autoResume", true);
+        throttle.set(p.getLong("limit", 0));
+        if (throttle.rate() > 0) {
+            TorrentHub.limit(throttle.rate());
+        }
+        schedOn = p.getBoolean("schedOn", false);
+        schedFrom = p.getString("schedFrom", "01:00");
+        schedTo = p.getString("schedTo", "06:00");
+    }
+
+    /** Tempolimit (Bytes pro Sekunde, 0 = aus) und Zeitplan (nur in diesem Zeitraum laden). */
+    public void limits(long limit, boolean on, String from, String to) {
+        throttle.set(limit);
+        synchronized (this) {
+            schedOn = on;
+            schedFrom = from;
+            schedTo = to;
+        }
+        ctx.getSharedPreferences("foxdm", Context.MODE_PRIVATE).edit().putLong("limit", limit)
+                .putBoolean("schedOn", on).putString("schedFrom", from).putString("schedTo", to).apply();
+        TorrentHub.limit(limit);
+        checkWindow();
+        SchedReceiver.plan(ctx, this);
+        schedule();
+    }
+
+    static int minutes(String t) {
+        try {
+            String[] x = t.split(":");
+            return Integer.parseInt(x[0].trim()) * 60 + Integer.parseInt(x[1].trim());
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    synchronized boolean inWindow() {
+        if (!schedOn) {
+            return true;
+        }
+        int a = minutes(schedFrom);
+        int b = minutes(schedTo);
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        int n = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE);
+        return a == b || (a < b ? n >= a && n < b : n >= a || n < b);
+    }
+
+    /** Ausserhalb des Zeitplans laufende Downloads anhalten (ausser "Jetzt laden"). */
+    private void checkWindow() {
+        if (inWindow()) {
+            return;
+        }
+        synchronized (this) {
+            for (Job j : jobs) {
+                if (j.runner != null && "run".equals(j.state) && !j.now) {
+                    j.stopReason = "wait";
+                    j.stop = true;
+                }
+            }
+        }
+    }
+
+    synchronized boolean hasWaiting() {
+        for (Job j : jobs) {
+            if ("wait".equals(j.state)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public synchronized void config(int parts, int max, boolean wifi, boolean auto) {
@@ -521,6 +640,8 @@ public class DownloadEngine {
         JSONObject h = spec.optJSONObject("headers");
         j.headers = h == null ? new JSONObject() : h;
         j.cookies = spec.optBoolean("cookies", false);
+        j.sub = clean(spec.optString("sub", ""));
+        j.now = spec.optBoolean("now", false);
         int np = spec.optInt("parts", 0);
         j.nparts = np > 0 ? Math.min(32, np) : defParts;
         j.created = System.currentTimeMillis();
@@ -736,19 +857,54 @@ public class DownloadEngine {
     }
 
     public void resume(String id) {
+        resume(id, false);
+    }
+
+    public void resume(String id, boolean now) {
         Job j = find(id);
         if (j == null) {
             return;
         }
         synchronized (this) {
-            if (!"pause".equals(j.state) && !"error".equals(j.state)) {
+            if (!"pause".equals(j.state) && !"error".equals(j.state) && !(now && "wait".equals(j.state))) {
                 return;
             }
             j.state = "wait";
             j.error = "";
+            j.code = 0;
+            j.note = "";
+            if (now) {
+                j.now = true;
+            }
         }
         changed(j);
         schedule();
+    }
+
+    /** Frische Adresse fuer einen Download, dessen Link abgelaufen ist; macht an derselben Stelle weiter. */
+    public boolean update(String id, String url, String audio, JSONObject headers) {
+        Job j = find(id);
+        if (j == null) {
+            return false;
+        }
+        synchronized (this) {
+            if (j.runner != null || "done".equals(j.state) || "removed".equals(j.state)) {
+                return false;
+            }
+            if (url != null && !url.isEmpty()) {
+                j.url = url;
+            }
+            if (audio != null) {
+                j.audio = audio;
+            }
+            if (headers != null) {
+                j.headers = headers;
+            }
+            j.recheck = j.inited;
+            j.state = "pause";
+        }
+        resume(id, j.now);
+        return true;
     }
 
     public void pauseAll() {
@@ -856,11 +1012,20 @@ public class DownloadEngine {
     synchronized void schedule() {
         int running = runningCount();
         boolean netOk = !wifiOnly || !isMetered();
+        boolean win = inWindow();
         for (Job j : jobs) {
             if (running >= maxActive) {
                 break;
             }
             if ("wait".equals(j.state) && j.runner == null) {
+                if (!win && !j.now) {
+                    String n = "Wartet bis " + schedFrom + " Uhr (Zeitplan)";
+                    if (!n.equals(j.note)) {
+                        j.note = n;
+                        emit(j);
+                    }
+                    continue;
+                }
                 if (!netOk) {
                     if (!"Wartet auf WLAN".equals(j.note)) {
                         j.note = "Wartet auf WLAN";
@@ -878,6 +1043,7 @@ public class DownloadEngine {
     private void start(final Job j) {
         j.state = "run";
         j.error = "";
+        j.code = 0;
         j.note = "";
         j.stop = false;
         j.stopReason = "";
@@ -922,18 +1088,36 @@ public class DownloadEngine {
                 return;
             } else if (stopped && "wait".equals(reason)) {
                 j.state = "wait";
-                j.note = "Wartet auf WLAN";
+                j.note = "";
             } else if (stopped) {
                 j.state = "pause";
             } else {
                 j.state = "error";
-                String m = e.getMessage();
-                j.error = m == null || m.isEmpty() ? e.getClass().getSimpleName() : m;
+                j.code = e instanceof HttpErr ? ((HttpErr) e).code : 0;
+                j.error = errText(e);
             }
             changed(j);
         } finally {
             schedule();
         }
+    }
+
+    /** Fehlermeldungen, mit denen man etwas anfangen kann. */
+    static String errText(Throwable e) {
+        String m = e.getMessage() == null ? "" : e.getMessage();
+        if (e instanceof java.net.UnknownHostException || m.contains("Unable to resolve host")) {
+            return "Adresse nicht gefunden (kein Internet?)";
+        }
+        if (e instanceof java.net.SocketTimeoutException || m.contains("timeout") || m.contains("timed out")) {
+            return "Zeitüberschreitung";
+        }
+        if (m.contains("ENOSPC") || m.contains("No space left")) {
+            return "Der Speicher ist voll.";
+        }
+        if (m.contains("Connection reset") || m.contains("unexpected end of stream") || m.contains("Software caused connection abort")) {
+            return "Verbindung abgebrochen";
+        }
+        return m.isEmpty() ? e.getClass().getSimpleName() : m;
     }
 
     // ---------------- Netz ----------------
@@ -981,9 +1165,19 @@ public class DownloadEngine {
         }
     }
 
+    private long lastWindow = 0;
+
     private void tick() {
         try {
             long now = System.currentTimeMillis();
+            if (schedOn && now - lastWindow > 15000) {
+                lastWindow = now;
+                if (inWindow()) {
+                    schedule();
+                } else {
+                    checkWindow();
+                }
+            }
             List<Job> run = new ArrayList<>();
             synchronized (this) {
                 for (Job j : jobs) {
@@ -1240,10 +1434,43 @@ public class DownloadEngine {
         return list;
     }
 
+    /** Nach neuer Adresse: ist es noch dieselbe Datei (gleiche Groesse)? Sonst von vorn. */
+    private List<Part> recheck(Job j, String url, long size, boolean res, List<Part> parts, int n, boolean audio) throws Exception {
+        JSONObject p = probe(j, url);
+        int code = p.optInt("status");
+        if (code != 200 && code != 206) {
+            throw new HttpErr(code, 0);
+        }
+        long ns = p.optLong("size", -1);
+        boolean nr = p.optBoolean("resumable", false);
+        if (ns == size && (nr || !res)) {
+            return parts;
+        }
+        if (audio) {
+            j.sizeA = ns;
+            j.resumableA = nr;
+        } else {
+            j.size = ns;
+            j.resumable = nr;
+        }
+        return split(ns, nr, n);
+    }
+
+    private static long endOf(List<Part> parts) {
+        long e = 0;
+        for (Part p : parts) {
+            e = Math.max(e, p.start + p.done);
+        }
+        return e;
+    }
+
     private void runFile(Job j) throws Exception {
         if (!j.inited || j.parts.isEmpty()) {
             initFile(j);
+        } else if (j.recheck) {
+            j.parts = recheck(j, j.url, j.size, j.resumable, j.parts, j.nparts, false);
         }
+        j.recheck = false;
         Out out = openOut(j);
         try {
             try {
@@ -1256,13 +1483,22 @@ public class DownloadEngine {
                 changed(j);
                 runParts(j, j.url, j.parts, false, out.ch);
             }
+            if (!j.stop) {
+                checkComplete(j, j.parts, j.size);
+                try {
+                    if (out.ch.size() > endOf(j.parts)) {
+                        out.ch.truncate(endOf(j.parts));
+                    }
+                } catch (Exception ignored) {
+                    // manche Speicher koennen nicht kuerzen
+                }
+            }
         } finally {
             out.close();
         }
         if (j.stop) {
             throw new StopEx();
         }
-        checkComplete(j, j.parts, j.size);
         finishOut(j);
     }
 
@@ -1272,7 +1508,7 @@ public class DownloadEngine {
             got += p.done;
         }
         if (size > 0 && got < size) {
-            throw new Exception("Download unvollstaendig (" + (got / 1048576) + " von " + (size / 1048576) + " MB)");
+            throw new Exception("Download unvollständig (" + (got / 1048576) + " von " + (size / 1048576) + " MB)");
         }
         if (got == 0) {
             throw new Exception("Leere Datei");
@@ -1381,6 +1617,7 @@ public class DownloadEngine {
                     if (len <= 0) {
                         break;
                     }
+                    throttle.take(len);
                     int w = 0;
                     while (w < len) {
                         w += ch.write(ByteBuffer.wrap(buf, w, len - w), pos + w);
@@ -1399,7 +1636,9 @@ public class DownloadEngine {
                 if (j.stop) {
                     return;
                 }
-                fails = 0;
+                if (resumable) {
+                    fails = 0;
+                }
                 if (!resumable) {
                     if (p.end < 0) {
                         p.end = p.start + p.done - 1;
@@ -1435,12 +1674,14 @@ public class DownloadEngine {
                 }
                 if (!resumable) {
                     p.done = 0;   // ohne Fortsetzen: neu von vorn
+                } else if (got > 0) {
+                    fails = 0;    // es kam etwas an: weiter versuchen
                 }
                 fails++;
                 if (fails > 6) {
                     throw e;
                 }
-                long wait = Math.min(30000, 1000L << fails);
+                long wait = Math.min(30000, 500L << fails);
                 long until = System.currentTimeMillis() + wait;
                 while (!j.stop && System.currentTimeMillis() < until) {
                     Thread.sleep(200);
@@ -1487,33 +1728,43 @@ public class DownloadEngine {
             }
             j.inited = true;
             changed(j);
+        } else if (j.recheck) {
+            int half = Math.max(1, j.nparts / 2);
+            j.parts = recheck(j, j.url, j.size, j.resumable, j.parts, half, false);
+            j.partsA = recheck(j, j.audio, j.sizeA, j.resumableA, j.partsA, half, true);
         }
-        RandomAccessFile rv = new RandomAccessFile(fv, "rw");
-        try {
-            runParts(j, j.url, j.parts, j.resumable, rv.getChannel());
-        } finally {
-            rv.close();
-        }
-        if (j.stop) {
-            throw new StopEx();
-        }
-        checkComplete(j, j.parts, j.size);
-        RandomAccessFile ra = new RandomAccessFile(fa, "rw");
-        try {
-            runParts(j, j.audio, j.partsA, j.resumableA, ra.getChannel());
-        } finally {
-            ra.close();
-        }
-        if (j.stop) {
-            throw new StopEx();
-        }
-        checkComplete(j, j.partsA, j.sizeA);
+        j.recheck = false;
+        partsTo(j, fv, j.url, j.parts, j.resumable, j.size);
+        partsTo(j, fa, j.audio, j.partsA, j.resumableA, j.sizeA);
         j.state = "merge";
         emit(j);
         File out = new File(dir, "out.mp4");
         LoaderPlugin.mux(fv, fa, out);
         copyToOut(j, out);
         deleteTemp(j);
+    }
+
+    private void partsTo(Job j, File f, String url, List<Part> parts, boolean resumable, long size) throws Exception {
+        if (!f.exists()) {
+            for (Part p : parts) {
+                p.done = 0;
+            }
+        }
+        RandomAccessFile r = new RandomAccessFile(f, "rw");
+        try {
+            runParts(j, url, parts, resumable, r.getChannel());
+            if (!j.stop) {
+                checkComplete(j, parts, size);
+                if (r.length() > endOf(parts)) {
+                    r.setLength(endOf(parts));
+                }
+            }
+        } finally {
+            r.close();
+        }
+        if (j.stop) {
+            throw new StopEx();
+        }
     }
 
     // ---------------- HLS-Streams (viele Stuecke) ----------------
@@ -1539,52 +1790,153 @@ public class DownloadEngine {
         }
     }
 
-    private void initHls(Job j) throws Exception {
-        String pl = readText(j, j.url);
-        String base = pl.substring(pl.lastIndexOf("\n#URL ") + 6).trim();
-        if (pl.contains("#EXT-X-STREAM-INF")) {
-            String[] ls = pl.split("\n");
-            long best = -1;
-            String pick = null;
-            for (int i = 0; i < ls.length - 1; i++) {
-                if (ls[i].startsWith("#EXT-X-STREAM-INF")) {
-                    Matcher m = Pattern.compile("BANDWIDTH=(\\d+)").matcher(ls[i]);
-                    long bw = m.find() ? Long.parseLong(m.group(1)) : 0;
-                    String u = ls[i + 1].trim();
-                    if (!u.isEmpty() && !u.startsWith("#") && bw > best) {
-                        best = bw;
-                        pick = u;
-                    }
+    /** Eigenschaften einer Zeile wie #EXT-X-MEDIA:TYPE=AUDIO,URI="..." */
+    static java.util.HashMap<String, String> attrs(String line) {
+        java.util.HashMap<String, String> o = new java.util.HashMap<>();
+        Matcher m = Pattern.compile("([A-Z0-9-]+)=(\"[^\"]*\"|[^,]*)").matcher(line.substring(line.indexOf(':') + 1));
+        while (m.find()) {
+            String v = m.group(2);
+            if (v.length() >= 2 && v.startsWith("\"")) {
+                v = v.substring(1, v.length() - 1);
+            }
+            o.put(m.group(1), v);
+        }
+        return o;
+    }
+
+    /** Hauptliste: beste Stufe und dazu den getrennten Ton (falls es einen gibt). */
+    static String[] pickMaster(String pl, String base) throws Exception {
+        String[] ls = pl.split("\n");
+        long best = -1;
+        String pick = null;
+        String group = "";
+        for (int i = 0; i < ls.length; i++) {
+            if (!ls[i].startsWith("#EXT-X-STREAM-INF")) {
+                continue;
+            }
+            int k = i + 1;
+            while (k < ls.length && (ls[k].trim().isEmpty() || ls[k].startsWith("#"))) {
+                k++;
+            }
+            if (k >= ls.length) {
+                continue;
+            }
+            java.util.HashMap<String, String> a = attrs(ls[i].trim());
+            long bw = 0;
+            try {
+                bw = Long.parseLong(a.get("BANDWIDTH"));
+            } catch (Exception ignored) {
+                // ohne Angabe
+            }
+            if (bw > best) {
+                best = bw;
+                pick = ls[k].trim();
+                group = a.get("AUDIO") == null ? "" : a.get("AUDIO");
+            }
+        }
+        if (pick == null) {
+            throw new Exception("Stream-Liste leer");
+        }
+        String audio = "";
+        int rank = -1;
+        if (!group.isEmpty()) {
+            for (String l : ls) {
+                if (!l.startsWith("#EXT-X-MEDIA:")) {
+                    continue;
+                }
+                java.util.HashMap<String, String> a = attrs(l.trim());
+                if (!"AUDIO".equals(a.get("TYPE")) || !group.equals(a.get("GROUP-ID")) || a.get("URI") == null) {
+                    continue;
+                }
+                int r = "YES".equals(a.get("DEFAULT")) ? 2 : "YES".equals(a.get("AUTOSELECT")) ? 1 : 0;
+                if (r > rank) {
+                    rank = r;
+                    audio = new URL(new URL(base), a.get("URI")).toString();
                 }
             }
-            if (pick == null) {
-                throw new Exception("Stream-Liste leer");
-            }
-            String u2 = new URL(new URL(base), pick).toString();
-            pl = readText(j, u2);
-            base = pl.substring(pl.lastIndexOf("\n#URL ") + 6).trim();
         }
-        if (pl.contains("#EXT-X-KEY") && !pl.contains("METHOD=NONE")) {
-            throw new Exception("Der Stream ist verschluesselt, das geht leider nicht.");
+        return new String[]{new URL(new URL(base), pick).toString(), audio};
+    }
+
+    private static String range(String v, String u, java.util.HashMap<String, Long> off) {
+        Matcher m = Pattern.compile("^(\\d+)(?:@(\\d+))?").matcher(v.trim());
+        if (!m.find()) {
+            return "";
         }
-        j.segs.clear();
-        j.init = "";
+        long n = Long.parseLong(m.group(1));
+        Long last = off.get(u);
+        long o = m.group(2) != null ? Long.parseLong(m.group(2)) : last == null ? 0 : last;
+        off.put(u, o + n);
+        return "\tbytes=" + o + "-" + (o + n - 1);
+    }
+
+    /** Stueckliste lesen; out[0] = Kopfstueck, segs = Stuecke. */
+    static String parseMedia(String pl, String base, List<String> segs) throws Exception {
+        if (pl.contains("#EXT-X-KEY") && Pattern.compile("METHOD=(?!NONE)").matcher(pl).find()) {
+            throw new Exception("Der Stream ist verschlüsselt, das geht leider nicht.");
+        }
+        String init = "";
+        String br = null;
+        java.util.HashMap<String, Long> off = new java.util.HashMap<>();
         for (String line : pl.split("\n")) {
             String l = line.trim();
             if (l.startsWith("#EXT-X-MAP")) {
-                Matcher m = Pattern.compile("URI=\"([^\"]+)\"").matcher(l);
-                if (m.find()) {
-                    j.init = new URL(new URL(base), m.group(1)).toString();
+                java.util.HashMap<String, String> a = attrs(l);
+                if (a.get("URI") != null && init.isEmpty()) {
+                    String u = new URL(new URL(base), a.get("URI")).toString();
+                    init = u + (a.get("BYTERANGE") == null ? "" : range(a.get("BYTERANGE"), u, off));
                 }
+            } else if (l.startsWith("#EXT-X-BYTERANGE:")) {
+                br = l.substring(17);
             } else if (!l.isEmpty() && !l.startsWith("#")) {
-                j.segs.add(new URL(new URL(base), l).toString());
+                String u = new URL(new URL(base), l).toString();
+                segs.add(u + (br == null ? "" : range(br, u, off)));
+                br = null;
             }
         }
-        if (j.segs.isEmpty()) {
-            throw new Exception("Keine Stream-Stuecke gefunden");
+        return init;
+    }
+
+    private static String baseOf(String pl) {
+        return pl.substring(pl.lastIndexOf("\n#URL ") + 6).trim();
+    }
+
+    private void initHls(Job j) throws Exception {
+        String pl = readText(j, j.url);
+        String audio = j.audio;
+        if (!pl.contains("#EXTM3U")) {
+            throw new Exception("Das ist keine Stream-Liste.");
         }
-        j.segDone = new boolean[j.segs.size()];
-        j.segBytes = 0;
+        if (pl.contains("#EXT-X-STREAM-INF")) {
+            String[] m = pickMaster(pl, baseOf(pl));
+            pl = readText(j, m[0]);
+            if (audio.isEmpty()) {
+                audio = m[1];
+            }
+        }
+        List<String> v = new ArrayList<>();
+        String init = parseMedia(pl, baseOf(pl), v);
+        if (v.isEmpty()) {
+            throw new Exception("Keine Stream-Stücke gefunden");
+        }
+        int nv = v.size();
+        String initA = "";
+        if (!audio.isEmpty()) {
+            String pa = readText(j, audio);
+            initA = parseMedia(pa, baseOf(pa), v);
+        }
+        // nach neuer Adresse: gleiche Stueckzahl -> Geladenes behalten
+        boolean same = j.recheck && j.segs.size() == v.size() && j.nv == nv;
+        synchronized (this) {
+            j.segs = v;
+            j.nv = nv;
+            j.init = init;
+            j.initA = initA;
+            if (!same) {
+                j.segDone = new boolean[v.size()];
+                j.segBytes = 0;
+            }
+        }
         if (j.ext.isEmpty()) {
             j.ext = "mp4";
         }
@@ -1595,10 +1947,21 @@ public class DownloadEngine {
             j.kind = "video";
         }
         j.inited = true;
+        j.recheck = false;
         changed(j);
     }
 
-    void fetchWhole(Job j, String url, File f) throws Exception {
+    void fetchWhole(Job j, String seg, File f) throws Exception {
+        int tab = seg.indexOf('\t');
+        String url = tab > 0 ? seg.substring(0, tab) : seg;
+        String range = tab > 0 ? seg.substring(tab + 1) : null;
+        long from = 0;
+        long want = -1;
+        if (range != null) {
+            String[] x = range.substring(range.indexOf('=') + 1).split("-");
+            from = Long.parseLong(x[0]);
+            want = Long.parseLong(x[1]) - from + 1;
+        }
         int fails = 0;
         while (true) {
             if (j.stop) {
@@ -1607,12 +1970,21 @@ public class DownloadEngine {
             HttpURLConnection c = null;
             long got = 0;
             try {
-                c = open(j, url, null, "GET");
+                c = open(j, url, range, "GET");
                 int code = c.getResponseCode();
                 if (code != 200 && code != 206) {
                     throw new HttpErr(code, 0);
                 }
                 InputStream in = c.getInputStream();
+                if (range != null && code == 200) {
+                    // Server ignoriert den Bereich: bis zur richtigen Stelle ueberspringen
+                    long sk = from;
+                    byte[] d = new byte[65536];
+                    int r;
+                    while (sk > 0 && (r = in.read(d, 0, (int) Math.min(d.length, sk))) > 0) {
+                        sk -= r;
+                    }
+                }
                 File tmp = new File(f.getPath() + ".tmp");
                 FileOutputStream fo = new FileOutputStream(tmp);
                 byte[] b = new byte[65536];
@@ -1624,16 +1996,23 @@ public class DownloadEngine {
                         tmp.delete();
                         throw new StopEx();
                     }
+                    if (want >= 0 && got + n > want) {
+                        n = (int) (want - got);
+                    }
+                    if (n <= 0) {
+                        break;
+                    }
+                    throttle.take(n);
                     fo.write(b, 0, n);
                     got += n;
                     j.live.addAndGet(n);
                 }
                 fo.close();
                 in.close();
-                long cl = contentLength(c);
+                long cl = want >= 0 ? want : contentLength(c);
                 if (cl > 0 && got < cl) {
                     tmp.delete();
-                    throw new Exception("Stueck unvollstaendig");
+                    throw new Exception("Stück unvollständig");
                 }
                 tmp.renameTo(f);
                 j.live.addAndGet(-got);
@@ -1663,13 +2042,17 @@ public class DownloadEngine {
     }
 
     private void runHls(final Job j) throws Exception {
-        if (!j.inited || j.segs.isEmpty()) {
+        if (!j.inited || j.segs.isEmpty() || j.recheck) {
             initHls(j);
         }
         final File dir = tempDir(j);
         final File initF = new File(dir, "init.seg");
+        final File initFA = new File(dir, "initA.seg");
         if (!j.init.isEmpty() && !initF.exists()) {
             fetchWhole(j, j.init, initF);
+        }
+        if (!j.initA.isEmpty() && !initFA.exists()) {
+            fetchWhole(j, j.initA, initFA);
         }
         final AtomicInteger next = new AtomicInteger(0);
         final Exception[] err = {null};
@@ -1726,37 +2109,79 @@ public class DownloadEngine {
         }
         for (boolean b : j.segDone) {
             if (!b) {
-                throw new Exception("Nicht alle Stream-Stuecke geladen");
+                throw new Exception("Nicht alle Stream-Stücke geladen");
             }
         }
         j.state = "merge";
         emit(j);
         // alles hintereinander in eine Datei, dann in MP4 umpacken
         File all = new File(dir, "all.ts");
-        FileOutputStream fo = new FileOutputStream(all);
-        byte[] b = new byte[65536];
-        try {
-            if (initF.exists()) {
-                appendFile(initF, fo, b);
-            }
-            for (int i = 0; i < j.segs.size(); i++) {
-                appendFile(new File(dir, String.format(Locale.ROOT, "s%06d.seg", i)), fo, b);
-            }
-        } finally {
-            fo.close();
-        }
+        join(all, dir, initF, 0, j.nv, false);
         File out = new File(dir, "out.mp4");
         try {
-            LoaderPlugin.remuxAll(all, out);
+            if (j.segs.size() > j.nv) {
+                File allA = new File(dir, "all.aud");
+                join(allA, dir, initFA, j.nv, j.segs.size(), true);
+                LoaderPlugin.mux(all, allA, out);
+            } else {
+                LoaderPlugin.remuxAll(all, out);
+            }
         } catch (Exception e) {
-            throw new Exception("Stream liess sich nicht in MP4 umpacken: " + e.getMessage());
+            throw new Exception("Stream ließ sich nicht in MP4 umpacken: " + e.getMessage());
         }
         copyToOut(j, out);
         deleteTemp(j);
     }
 
-    private static void appendFile(File f, OutputStream o, byte[] b) throws Exception {
+    private static void join(File to, File dir, File init, int from, int end, boolean audio) throws Exception {
+        FileOutputStream fo = new FileOutputStream(to);
+        byte[] b = new byte[65536];
+        try {
+            if (init.exists()) {
+                appendFile(init, fo, b, false);
+            }
+            for (int i = from; i < end; i++) {
+                appendFile(new File(dir, String.format(Locale.ROOT, "s%06d.seg", i)), fo, b, audio);
+            }
+        } finally {
+            fo.close();
+        }
+    }
+
+    /** Laenge der ID3-Kennzeichen am Anfang eines Ton-Stuecks (stoeren beim Zusammenhaengen). */
+    static long id3Len(File f) {
+        long p = 0;
+        try {
+            RandomAccessFile r = new RandomAccessFile(f, "r");
+            try {
+                byte[] h = new byte[10];
+                while (p + 10 < r.length()) {
+                    r.seek(p);
+                    r.readFully(h);
+                    if (h[0] != 'I' || h[1] != 'D' || h[2] != '3') {
+                        break;
+                    }
+                    p += 10 + ((h[6] & 127) << 21 | (h[7] & 127) << 14 | (h[8] & 127) << 7 | (h[9] & 127)) + ((h[5] & 16) != 0 ? 10 : 0);
+                }
+            } finally {
+                r.close();
+            }
+        } catch (Exception e) {
+            return 0;
+        }
+        return p;
+    }
+
+    private static void appendFile(File f, OutputStream o, byte[] b, boolean noId3) throws Exception {
+        long skip = noId3 ? id3Len(f) : 0;
         FileInputStream in = new FileInputStream(f);
+        while (skip > 0) {
+            long k = in.skip(skip);
+            if (k <= 0) {
+                break;
+            }
+            skip -= k;
+        }
         int n;
         while ((n = in.read(b)) > 0) {
             o.write(b, 0, n);
@@ -1769,19 +2194,11 @@ public class DownloadEngine {
     static class Out {
         FileChannel ch;
         ParcelFileDescriptor pfd;
-        RandomAccessFile raf;
 
         void close() {
             try {
                 if (ch != null) {
                     ch.close();
-                }
-            } catch (Exception ignored) {
-                // egal
-            }
-            try {
-                if (raf != null) {
-                    raf.close();
                 }
             } catch (Exception ignored) {
                 // egal
@@ -1837,127 +2254,46 @@ public class DownloadEngine {
         return t;
     }
 
-    private String dirFor(String kind) {
-        if ("video".equals(kind)) {
-            return Environment.DIRECTORY_MOVIES;
-        }
-        if ("image".equals(kind)) {
-            return Environment.DIRECTORY_PICTURES;
-        }
-        if ("audio".equals(kind)) {
-            return Environment.DIRECTORY_MUSIC;
-        }
-        return Environment.DIRECTORY_DOWNLOADS;
-    }
-
-    private Uri collectionFor(String kind) {
-        if ("video".equals(kind)) {
-            return MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-        }
-        if ("image".equals(kind)) {
-            return MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-        }
-        if ("audio".equals(kind)) {
-            return MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-        }
-        return MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-    }
-
-    private String fileName(Job j) {
-        String n = j.name.isEmpty() ? "download" : j.name;
-        return j.ext.isEmpty() ? n : n + "." + j.ext;
+    private static Store.Ref refOf(Job j) {
+        Store.Ref r = new Store.Ref();
+        r.uri = j.uri;
+        r.path = j.path;
+        r.kind = j.kind;
+        return r;
     }
 
     /** Neue Zieldatei anlegen (ausstehend) oder die angefangene wieder oeffnen. */
     private Out openOut(Job j) throws Exception {
         Out o = new Out();
-        if (Build.VERSION.SDK_INT >= 29) {
-            ContentResolver cr = ctx.getContentResolver();
-            if (!j.uri.isEmpty()) {
-                try {
-                    o.pfd = cr.openFileDescriptor(Uri.parse(j.uri), "rw");
-                } catch (Exception e) {
-                    o.pfd = null;
-                }
-                if (o.pfd == null) {
-                    // Datei verschwunden: neu anfangen
-                    j.uri = "";
-                    for (Part p : j.parts) {
-                        p.done = 0;
-                    }
-                }
-            }
+        if (!j.uri.isEmpty() || !j.path.isEmpty()) {
+            o.pfd = Store.open(ctx, refOf(j), "rw");
             if (o.pfd == null) {
-                ContentValues v = new ContentValues();
-                v.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName(j));
-                v.put(MediaStore.MediaColumns.MIME_TYPE, j.mime.isEmpty() ? "application/octet-stream" : j.mime);
-                v.put(MediaStore.MediaColumns.RELATIVE_PATH, dirFor(j.kind) + "/" + FOLDER);
-                v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-                Uri u = null;
-                try {
-                    u = cr.insert(collectionFor(j.kind), v);
-                } catch (Exception e) {
-                    u = null;
-                }
-                if (u == null && !"file".equals(j.kind)) {
-                    // passt nicht in Galerie/Musik: in den Download-Ordner
-                    j.kind = "file";
-                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER);
-                    u = cr.insert(collectionFor("file"), v);
-                }
-                if (u == null) {
-                    throw new Exception("Speicher nimmt die Datei nicht an");
-                }
-                j.uri = u.toString();
-                changed(j);
-                o.pfd = cr.openFileDescriptor(u, "rw");
-                if (o.pfd == null) {
-                    throw new Exception("Datei laesst sich nicht oeffnen");
-                }
+                j.uri = "";
+                j.path = "";
             }
-            o.ch = new FileOutputStream(o.pfd.getFileDescriptor()).getChannel();
-        } else {
-            File f;
-            if (!j.path.isEmpty() && new File(j.path).exists()) {
-                f = new File(j.path);
-            } else {
-                File dir = new File(Environment.getExternalStoragePublicDirectory(dirFor(j.kind)), FOLDER);
-                dir.mkdirs();
-                String fn = fileName(j);
-                f = new File(dir, fn);
-                int k = 1;
-                while (f.exists()) {
-                    f = new File(dir, (j.name.isEmpty() ? "download" : j.name) + " (" + (k++) + ")" + (j.ext.isEmpty() ? "" : "." + j.ext));
-                }
-                for (Part p : j.parts) {
-                    p.done = 0;
-                }
-                j.path = f.getAbsolutePath();
-                changed(j);
-            }
-            o.raf = new RandomAccessFile(f, "rw");
-            o.ch = o.raf.getChannel();
         }
+        if (o.pfd == null) {
+            for (Part p : j.parts) {
+                p.done = 0;   // neue oder verschwundene Datei: von vorn
+            }
+            Store.Ref r = Store.create(ctx, j.kind, j.sub, j.name, j.ext, j.mime);
+            j.uri = r.uri;
+            j.path = r.path;
+            j.kind = r.kind;
+            changed(j);
+            o.pfd = Store.open(ctx, r, "rw");
+            if (o.pfd == null) {
+                throw new Exception("Datei lässt sich nicht öffnen");
+            }
+        }
+        o.ch = new FileOutputStream(o.pfd.getFileDescriptor()).getChannel();
         return o;
     }
 
     private void finishOut(Job j) {
-        if (Build.VERSION.SDK_INT >= 29 && !j.uri.isEmpty()) {
-            try {
-                ContentValues v = new ContentValues();
-                v.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                ctx.getContentResolver().update(Uri.parse(j.uri), v, null, null);
-            } catch (Exception ignored) {
-                // egal
-            }
-        } else if (!j.path.isEmpty()) {
-            MediaScannerConnection.scanFile(ctx, new String[]{j.path}, new String[]{j.mime}, null);
-            try {
-                j.uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".foxupdate", new File(j.path)).toString();
-            } catch (Exception ignored) {
-                j.uri = Uri.fromFile(new File(j.path)).toString();
-            }
-        }
+        Store.Ref r = refOf(j);
+        Store.finish(ctx, r, j.mime);
+        j.uri = r.uri;
     }
 
     /** Fertige Datei (aus dem Zwischenordner) in die Galerie / den Download-Ordner kopieren. */
@@ -2103,8 +2439,7 @@ public class DownloadEngine {
             j.live.set(sum);
             if (multi) {
                 j.kind = "file";
-                String top = cleanDirs(tname == null ? "" : tname);
-                j.path = Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + (top.isEmpty() ? "" : "/" + top);
+                j.path = "";
                 j.note = j.outs.length() + (j.outs.length() == 1 ? " Datei" : " Dateien");
             } else {
                 j.kind = kindOf(j.mime);
@@ -2115,71 +2450,35 @@ public class DownloadEngine {
     }
 
     private String[] copyToStore(Job j, File src, String fname, String mime, String kind, String sub) throws Exception {
-        String rel = sub.isEmpty() ? dirFor(kind) + "/" + FOLDER : Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + "/" + sub;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ContentResolver cr = ctx.getContentResolver();
-            ContentValues v = new ContentValues();
-            v.put(MediaStore.MediaColumns.DISPLAY_NAME, fname);
-            v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, rel);
-            v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-            Uri u;
-            try {
-                u = cr.insert(sub.isEmpty() ? collectionFor(kind) : collectionFor("file"), v);
-            } catch (Exception e) {
-                u = null;
-            }
-            if (u == null && (sub.isEmpty() && !"file".equals(kind))) {
-                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER);
-                u = cr.insert(collectionFor("file"), v);
-            }
-            if (u == null) {
-                throw new Exception("Speicher nimmt die Datei nicht an: " + fname);
-            }
-            ParcelFileDescriptor pfd = cr.openFileDescriptor(u, "w");
-            if (pfd == null) {
-                throw new Exception("Datei laesst sich nicht anlegen: " + fname);
-            }
-            try {
-                FileOutputStream out = new FileOutputStream(pfd.getFileDescriptor());
-                copyChannel(j, src, out.getChannel());
-                out.close();
-            } finally {
-                try {
-                    pfd.close();
-                } catch (Exception ignored) {
-                    // egal
-                }
-            }
-            ContentValues d = new ContentValues();
-            d.put(MediaStore.MediaColumns.IS_PENDING, 0);
-            cr.update(u, d, null, null);
-            return new String[]{u.toString(), ""};
-        }
-        File dir = new File(Environment.getExternalStorageDirectory(), rel);
-        dir.mkdirs();
         int dot = fname.lastIndexOf('.');
         String bn = dot > 0 ? fname.substring(0, dot) : fname;
-        String ex = dot > 0 ? fname.substring(dot) : "";
-        File f = new File(dir, fname);
-        int k = 1;
-        while (f.exists()) {
-            f = new File(dir, bn + " (" + (k++) + ")" + ex);
+        String ex = dot > 0 ? fname.substring(dot + 1) : "";
+        String where = j.sub.isEmpty() ? sub : sub.isEmpty() ? j.sub : j.sub + "/" + sub;
+        Store.Ref r = Store.create(ctx, kind, where, bn, ex, mime);
+        ParcelFileDescriptor pfd = Store.open(ctx, r, "w");
+        if (pfd == null) {
+            throw new Exception("Datei lässt sich nicht anlegen: " + fname);
         }
-        FileOutputStream out = new FileOutputStream(f);
         try {
+            FileOutputStream out = new FileOutputStream(pfd.getFileDescriptor());
             copyChannel(j, src, out.getChannel());
-        } finally {
             out.close();
-        }
-        MediaScannerConnection.scanFile(ctx, new String[]{f.getAbsolutePath()}, new String[]{mime}, null);
-        String uri;
-        try {
-            uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".foxupdate", f).toString();
         } catch (Exception e) {
-            uri = Uri.fromFile(f).toString();
+            try {
+                Store.delete(ctx, r.uri, r.path);
+            } catch (Exception ignored) {
+                // egal
+            }
+            throw e;
+        } finally {
+            try {
+                pfd.close();
+            } catch (Exception ignored) {
+                // egal
+            }
         }
-        return new String[]{uri, f.getAbsolutePath()};
+        Store.finish(ctx, r, mime);
+        return new String[]{r.uri, r.path};
     }
 
     private void copyChannel(Job j, File src, FileChannel oc) throws Exception {
@@ -2255,13 +2554,7 @@ public class DownloadEngine {
                     continue;
                 }
                 try {
-                    String u = o.optString("u", "");
-                    String f = o.optString("f", "");
-                    if (Build.VERSION.SDK_INT >= 29 && u.startsWith("content://media")) {
-                        ctx.getContentResolver().delete(Uri.parse(u), null, null);
-                    } else if (!f.isEmpty()) {
-                        new File(f).delete();
-                    }
+                    Store.delete(ctx, o.optString("u", ""), o.optString("f", ""));
                 } catch (Exception ignored) {
                     // egal
                 }
@@ -2269,11 +2562,7 @@ public class DownloadEngine {
             return;
         }
         try {
-            if (Build.VERSION.SDK_INT >= 29 && !j.uri.isEmpty() && j.uri.startsWith("content://media")) {
-                ctx.getContentResolver().delete(Uri.parse(j.uri), null, null);
-            } else if (!j.path.isEmpty()) {
-                new File(j.path).delete();
-            }
+            Store.delete(ctx, j.uri, j.path);
         } catch (Exception ignored) {
             // egal
         }

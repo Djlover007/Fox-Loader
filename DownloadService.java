@@ -149,7 +149,6 @@ public class DownloadService extends Service {
             }
             Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH_DONE) : new Notification.Builder(c);
             String name = (j.name.isEmpty() ? "Download" : j.name) + (j.ext.isEmpty() ? "" : "." + j.ext);
-            String where = "video".equals(j.kind) ? "Movies" : "image".equals(j.kind) ? "Pictures" : "audio".equals(j.kind) ? "Music" : "Download";
             PendingIntent tap = openApp(c);
             if (!j.uri.isEmpty()) {
                 Intent v = new Intent(Intent.ACTION_VIEW);
@@ -160,13 +159,44 @@ public class DownloadService extends Service {
             b.setSmallIcon(android.R.drawable.stat_sys_download_done)
                     .setContentTitle("✓ " + name)
                     .setContentText(("torrent".equals(j.type) && j.outs != null && j.outs.length() > 1
-                            ? j.outs.length() + " Dateien in " + j.path
-                            : "Gespeichert in " + where + "/Fox Loader") + " · " + mb(j.doneBytes()))
+                            ? j.outs.length() + " Dateien in " : "Gespeichert in ")
+                            + Store.where(c, j.kind, j.sub) + " · " + mb(j.doneBytes()))
                     .setAutoCancel(true)
                     .setContentIntent(tap);
             nm.notify(doneSeq++, b.build());
         } catch (Throwable ignored) {
             // egal
+        }
+    }
+
+    static final String CH_NEW = "fox_new";
+
+    /** Meldung "neue Videos"; Antippen oeffnet das Profil in Fox Loader. */
+    static void note(Context c, String title, String text, String open) {
+        try {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CH_NEW) == null) {
+                nm.createNotificationChannel(new NotificationChannel(CH_NEW, "Neue Videos deiner Favoriten", NotificationManager.IMPORTANCE_DEFAULT));
+            }
+            Intent i = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            if (i == null) {
+                return;
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            if (open != null && !open.isEmpty()) {
+                i.putExtra("fox_open", open);
+            }
+            int id = 9000 + Math.abs((open == null || open.isEmpty() ? title : open).hashCode() % 900);
+            PendingIntent tap = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH_NEW) : new Notification.Builder(c);
+            b.setSmallIcon(android.R.drawable.stat_notify_sync_noanim).setContentTitle(title).setContentText(text)
+                    .setStyle(new Notification.BigTextStyle().bigText(text)).setAutoCancel(true).setContentIntent(tap);
+            nm.notify(id, b.build());
+        } catch (Throwable ignored) {
+            // ohne Erlaubnis keine Meldung
         }
     }
 
