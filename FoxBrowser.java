@@ -11,6 +11,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -287,6 +288,7 @@ final class FoxBrowser {
         }
         attach();
         t.web.onResume();
+        t.web.requestFocus();
         refresh();
     }
 
@@ -1048,6 +1050,12 @@ final class FoxBrowser {
         LinearLayout root = new LinearLayout(act);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.rgb(17, 17, 20));
+        // Wechselt der Tab, soll nicht die Adresszeile den Fokus bekommen
+        root.setFocusableInTouchMode(true);
+        root.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
+        if (Build.VERSION.SDK_INT >= 26) {
+            root.setDefaultFocusHighlightEnabled(false);
+        }
 
         LinearLayout top = new LinearLayout(act);
         top.setGravity(Gravity.CENTER_VERTICAL);
