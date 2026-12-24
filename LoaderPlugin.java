@@ -710,7 +710,7 @@ public class LoaderPlugin extends Plugin {
     @PluginMethod
     public void image(final PluginCall call) {
         final String url = call.getString("url", "");
-        if (url == null || !url.startsWith("https://")) {
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
             call.reject("Ungueltige Adresse");
             return;
         }

@@ -801,11 +801,26 @@ async function ytUrlOk(url,ua,len){
 function ytId(u){var m=String(u).match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:null;}
 // Ausweichweg: öffentliche Piped-/Invidious-Server (erzeugen das YouTube-Token selbst und reichen durch)
 var ytAltCache=null;
+// Mehrere Wege gleichzeitig versuchen, der erste Erfolg gewinnt
+function firstOk(fns,n){
+  return new Promise(function(ok,no){
+    var i=0,run=0,done=false,err=[];
+    function next(){
+      if(done)return;
+      if(i>=fns.length){if(!run){done=true;no(err);}return;}
+      run++;fns[i++]().then(function(r){if(!done){done=true;ok(r);}},function(e){err.push(e);}).then(function(){run--;next();});
+    }
+    for(var k=0;k<n;k++)next();
+  });
+}
 async function ytAltServers(){
   if(ytAltCache)return ytAltCache;
   var piped=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://api.piped.private.coffee','https://pipedapi.leptons.xyz'],inv=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yewtu.be','https://invidious.privacyredirect.com'];
-  try{var r=await get('https://piped-instances.kavin.rocks/');if(r.status===200){JSON.parse(r.body).forEach(function(x){if(x.api_url&&piped.indexOf(x.api_url)<0)piped.push(x.api_url);});}}catch(e){}
-  try{var r2=await get('https://api.invidious.io/instances.json?sort_by=health');if(r2.status===200){JSON.parse(r2.body).forEach(function(x){var o=x[1]||{};if(o.api&&o.type==='https'&&o.uri&&inv.indexOf(o.uri)<0)inv.push(o.uri);});}}catch(e){}
+  function kurz(u){return Promise.race([get(u),xSleep(5000).then(function(){throw new Error('dauert zu lange');})]);}
+  await Promise.all([
+    kurz('https://piped-instances.kavin.rocks/').then(function(r){if(r.status===200)JSON.parse(r.body).forEach(function(x){if(x.api_url&&piped.indexOf(x.api_url)<0)piped.push(x.api_url);});}).catch(function(){}),
+    kurz('https://api.invidious.io/instances.json?sort_by=health').then(function(r){if(r.status===200)JSON.parse(r.body).forEach(function(x){var o=x[1]||{};if(o.api&&o.type==='https'&&o.uri&&inv.indexOf(o.uri)<0)inv.push(o.uri);});}).catch(function(){})
+  ]);
   ytAltCache={piped:piped.slice(0,8),inv:inv.slice(0,8)};
   return ytAltCache;
 }
@@ -817,8 +832,8 @@ async function ytAlt(id){
     if(au)media.push({kind:'audio',thumb:th,dur:dur,variants:[{url:au.url,label:'MP3',ext:'mp3',mp3:true},{url:au.url,label:'M4A',ext:'m4a',size:au.size||0}]});
     return {id:id,text:title||'',name:(author||'YouTube')+' · über '+via,handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:YTC.length};
   }
-  for(var i=0;i<sv.piped.length;i++){
-    var base=sv.piped[i],host=base.replace(/^https:\/\//,'');
+  async function overPiped(base){
+    var host=base.replace(/^https:\/\//,'');
     try{
       var j=await getJson(base+'/streams/'+id);
       if(j.error)throw new Error(String(j.error).slice(0,40));
@@ -838,10 +853,10 @@ async function ytAlt(id){
       var bad=await ytUrlOk(au?au.url:vs[0].url,LOADER_UA,au?au.size:vs[0].size);
       if(bad)throw new Error(bad);
       return mk(j.title,j.uploader,j.duration||0,vs,au,'Piped');
-    }catch(e){why.push(host+': '+errText(e).slice(0,30));}
+    }catch(e){why.push(host+': '+errText(e).slice(0,30));throw e;}
   }
-  for(var k=0;k<sv.inv.length;k++){
-    var ib=sv.inv[k],ih=ib.replace(/^https:\/\//,'');
+  async function overInv(ib){
+    var ih=ib.replace(/^https:\/\//,'');
     try{
       var v1=await getJson(ib+'/api/v1/videos/'+id+'?local=true');
       var af=(v1.adaptiveFormats||[]);
@@ -858,8 +873,9 @@ async function ytAlt(id){
       var bad2=await ytUrlOk(au2?au2.url:vs2[0].url,LOADER_UA,au2?au2.size:0);
       if(bad2)throw new Error(bad2);
       return mk(v1.title,v1.author,v1.lengthSeconds||0,vs2,au2,'Invidious');
-    }catch(e){why.push(ih+': '+errText(e).slice(0,30));}
+    }catch(e){why.push(ih+': '+errText(e).slice(0,30));throw e;}
   }
+  try{return await firstOk(sv.piped.map(function(b){return function(){return overPiped(b);};}).concat(sv.inv.map(function(b){return function(){return overInv(b);};})),5);}catch(e){}
   throw new Error('Auch die Ausweich-Server geben das Video gerade nicht heraus ('+why.slice(0,6).join(' · ')+').');
 }
 var LOADER_UA='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
@@ -939,6 +955,7 @@ async function getYouTube(url,skip){
       return {id:id,text:vd.title||'',name:vd.author||'YouTube',handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:i,ytUrl:url,subs:ytSubs(j,c.ua),list:ytListOf(url)};
     }catch(e){lastWhy=errText(e);tried.push(c.name+' '+c.ver+': '+lastWhy.slice(0,40));}
   }
+  flog('YouTube '+id+': '+tried.join(' · '));
   try{var alt=await ytAlt(id);alt.ytUrl=url;return alt;}catch(e2){throw new Error('YouTube gibt das Video gerade nicht heraus. YouTube: '+(tried.length?tried.join(' · '):lastWhy).slice(0,200)+'. '+errText(e2));}
 }
 
@@ -2170,7 +2187,8 @@ async function dl(i){
   var kind=v.kind||m.kind;
   cur.dl[k]={state:'run',pct:0};renderLoad();
   var who=(tw.handle||tw.name||'').replace(/^[ur]\//,'').replace(/[^\w.-]+/g,'_').slice(0,30);
-  var name=(m.kind==='file'&&v.name)?v.name:safeName(m.title)?safeName(m.title)+(v.label&&/^\d{3,4}p$/.test(v.label)?'_'+v.label:''):PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
+  var titel=/^(youtube|vimeo|twitch)$/.test(tw.p)?safeName(tw.text):'';
+  var name=(m.kind==='file'&&v.name)?v.name:titel?titel:safeName(m.title)?safeName(m.title)+(v.label&&/^\d{3,4}p$/.test(v.label)?'_'+v.label:''):PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
   try{
     var opt={id:k,url:v.url,name:name,kind:kind,ext:v.ext||(kind==='video'?'mp4':''),chunked:!!v.chunked};
     if(v.hls)opt.hls=true;
@@ -3511,7 +3529,7 @@ async function reportSheet(){
     '<button class="btn pri wide" data-act="repcopy">'+ic('paste')+'Kopieren</button><button class="btn wide" data-act="sitetest">'+ic('check')+'Seiten testen</button><button class="btn wide" data-act="close">Schließen</button>');
 }
 // Je Seite ein öffentlicher Beitrag, der schon lange steht: geht das Auslesen, und kommt das Video wirklich an?
-var TESTS=[['X','https://x.com/starwars/status/665052190608723968'],['TikTok','https://www.tiktok.com/@hankgreen1/video/7047596209028074758'],['Instagram','https://www.instagram.com/p/aye83DjauH/','instagram'],['Facebook','https://www.facebook.com/cnn/videos/10155529876156509/'],
+var TESTS=[['X','https://x.com/captainamerica/status/719944021058060289'],['TikTok','https://www.tiktok.com/@hankgreen1/video/7047596209028074758'],['Instagram','https://www.instagram.com/p/aye83DjauH/','instagram'],['Facebook','https://www.facebook.com/cnn/videos/10155529876156509/'],
   ['Reddit','https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/'],['YouTube','https://www.youtube.com/watch?v=aqz-KE-bpKQ'],['YouTube-Playlist','https://www.youtube.com/@BlenderStudio/videos'],['Telegram','https://t.me/europa_press/613'],['Vimeo','https://vimeo.com/76979871'],
   ['Pinterest','https://www.pinterest.com/pin/664281013778109217/'],['Twitch','https://clips.twitch.tv/FaintLightGullWholeWheat'],['XNXX','https://www.xnxx.com/',''],['XVideos','https://www.xvideos.com/','']],testStop=false;
 async function testOne(t){
