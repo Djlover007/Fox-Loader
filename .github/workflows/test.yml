@@ -65,10 +65,9 @@ jobs:
         include:
           - { name: a34, api: 34, nur: "update,laden" }
           - { name: b34, api: 34, art: default, nur: "browser" }
-          - { name: f34, api: 34, art: default, gpu: swangle_indirect, nur: "browser,vollbild" }
           - { name: c34, api: 34, art: default, nur: "ordner,zeitplan,glocke" }
           - { name: d34, api: 34, art: default, nur: "netz" }
-          - { name: e34, api: 34, art: default, nur: "vollbild" }
+          - { name: e34, api: 34, art: default, nur: "vorschau,vollbild" }
           - { name: a28, api: 28, nur: "update,laden,zeitplan" }
     steps:
       - uses: actions/checkout@v4

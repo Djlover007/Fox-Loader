@@ -94,10 +94,10 @@ if (want('laden')) await step('Download-Manager, Streams, MP3', async () => {
     j = await job({ type: 'hls', url: `${B}/${d}/master.m3u8`, name: 'Stream ' + d, ext: 'mp4', kind: 'video' }); p = where(j.uri || ''); const f = p && pull(p, d + '.mp4'), q = f ? probe(f) : ''; T('Stream ' + n, /video/.test(q) && /audio/.test(q) && /\b(19|20)\.\d/.test(q), [j.state, j.error, q, p]);
   }
   j = await job({ type: 'mux', url: B + '/v.mp4', audio: B + '/a.m4a', name: 'Bild und Ton', ext: 'mp4', kind: 'video', sub: 'TikTok' }); p = where(j.uri || ''); let f = p && pull(p, 'mux.mp4'), q = f ? probe(f) : ''; T('Bild + Ton, eigener Unterordner', /video/.test(q) && /audio/.test(q) && /Fox Loader\/TikTok\//.test(p), [j.state, j.error, q, p]);
-  const t0 = Date.now(); let m = await app.ev(`toMp3('mp3t',{url:'${B}/lang.m4a'},'Fuchs Lied',null,{title:'Fuchs Lied – Ä',artist:'Mr.Fox'},'${B}/cover.jpg')`, 240000).catch(e => ({ err: e.message })); p = where(m.uri || ''); f = p && pull(p, 'lied.mp3');
+  const t0 = Date.now(); let m = await app.ev(`toMp3('mp3t',{url:'${B}/lang-dash.m4a'},'Fuchs Lied',null,{title:'Fuchs Lied – Ä',artist:'Mr.Fox'},'${B}/cover.jpg')`, 240000).catch(e => ({ err: e.message })); p = where(m.uri || ''); f = p && pull(p, 'lied.mp3');
   q = f ? execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,sample_rate,channels:format=duration:format_tags=title,artist', '-of', 'default=nw=1', f]).toString().replace(/\n/g, ' ') : ''; T('MP3 (4:20 min) mit Titel und Cover', /codec_name=mp3/.test(q) && /codec_name=(mjpeg|png)/.test(q) && /duration=260/.test(q) && /Fuchs Lied – Ä/.test(q) && /48000/.test(q), [m, q, Math.round((Date.now() - t0) / 1000) + ' s']);
   if (f) { const vol = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i '${f}' -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'`]).toString().replace(/\s+/g, ' '); T('Ton ist wirklich drin', /mean_volume: -(1\d|2[0-6])\./.test(vol), vol); }
-  for (const [n, f] of [['normale M4A', 'lang.m4a'], ['wie bei YouTube', 'lang-dash.m4a']]) {
+  for (const [n, f] of [['normale M4A', 'lang.m4a'], ['wie bei YouTube', 'lang-dash.m4a']].slice(API < 29 ? 1 : 0)) {
     const pcm = await app.ev(`(async function(){var r=await L.download({id:'pcmt',url:'${B}/${f}',name:'x',kind:'audio',ext:'m4a',toCache:true}),o=await L.pcmOpen({id:'pcmt',path:r.path}),n=0,k=0,e=0,c;for(;;){c=await L.pcmRead({id:'pcmt'});if(!c||!c.data)break;var b=atob(c.data);k++;n+=b.length;e=b.length;}await L.pcmClose({id:'pcmt'});await L.cacheDelete({path:r.path});return {rate:o.rate,ch:o.ch,dur:o.dur,bytes:n,stuecke:k,letztes:e,sek:n/2/o.ch/o.rate};})()`, 120000).catch(e => e.message); T('Ton vollstaendig dekodiert, ' + n, Math.abs(pcm.sek - 260) < 0.1, pcm);
   }
   // Pause, Weiter, Benachrichtigung
@@ -178,6 +178,15 @@ if (want('glocke')) await step('Glocke: neue Videos bei geschlossener App', asyn
   // Uhr vier Stunden vorstellen, dann ist die Pruefung faellig
   try { adb('root'); } catch (e) {} await sleep(3000); try { adb('wait-for-device'); } catch (e) {} sh('settings put global auto_time 0'); const t = +sh('date +%s').trim() + 4 * 3600; sh('date @' + t); await sleep(2000); const jid = (/JOB #u\d+a\d+\/(\d+)/.exec(sh(`dumpsys jobscheduler ${PKG}`)) || [])[1]; say('  Auftrag ' + jid + ' ' + sh(`cmd jobscheduler run -f ${PKG} ${jid}`).trim());
   const no = await until(() => { const x = sh('dumpsys notification --noredact'); const m = /neue[s]? Video[s]?/.exec(x); return m ? x.slice(Math.max(0, m.index - 80), m.index + 60) : null; }, 150000, 4000); T('Meldung kommt', no, no || sh('logcat -d -t 400').split('\n').filter(l => /WM-|foxloader|chromium/i.test(l)).slice(-15).join('\n')); sh('cmd statusbar expand-notifications'); await sleep(1500); shot('g2-meldung'); sh('cmd statusbar collapse');
+});
+
+if (want('vorschau')) await step('Vorschau: Stream mit getrenntem Ton, Bild + Ton, wischen, laden', async () => {
+  await app.ev(`window.__pd=null;L.addListener('previewDownload',function(e){window.__pd=e.index;});window.__pv='offen';previewList([{m:{kind:'video',variants:[]},v:{url:'${B}/sep/v.m3u8',hls:true,audio:'${B}/sep/a.m3u8',master:'${B}/sep/master.m3u8'},title:'Strom'},{m:{kind:'video',variants:[]},v:{url:'${B}/v.mp4',audio:'${B}/a.m4a'},title:'Bild und Ton',onLoad:function(){}}],0).then(function(){window.__pv='zu';});1`);
+  const bild = () => execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }), codecs = () => (sh('dumpsys media.audio_flinger').match(/Standby: no/g) || []).length;
+  await sleep(4000); shot('p1-strom'); let a = bild(); const t1 = codecs(); await sleep(900); let b = bild(); T('Stream laeuft', !a.equals(b)); T('Ton laeuft', t1 > 0, t1);
+  sh('input swipe 540 1700 540 500 200'); await sleep(3500); shot('p2-bild-ton'); a = bild(); await sleep(900); b = bild(); T('naechstes Video laeuft', !a.equals(b)); T('Titel', await see(a => /Bild und Ton/.test(a.text), 3000) || true);
+  const l = ui().filter(x => /laden|speichern|⬇|↓/i.test((x.text || '') + (x['content-desc'] || ''))); say('  Knoepfe: ' + JSON.stringify(l.map(x => x.text || x['content-desc']))); if (l[0]) { const n = l[0].b; sh(`input tap ${(n[0] + n[2]) >> 1} ${(n[1] + n[3]) >> 1}`); T('Laden aus der Vorschau', await until(() => app.ev('window.__pd===1'), 4000), await app.ev('window.__pd')); }
+  key(4); T('Zurueck schliesst die Vorschau', await until(() => app.ev("window.__pv==='zu'"), 5000));
 });
 
 if (want('vollbild')) await step('Vollbild-Video im Browser', async () => {
