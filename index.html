@@ -98,6 +98,10 @@ textarea{min-height:84px;resize:none;font-size:18px;line-height:1.4}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg);border-radius:24px 24px 0 0;max-height:88%;overflow-y:auto;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s ease;display:flex;flex-direction:column;gap:12px}
 .sheet.open{transform:none}
 .sheet .grip{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;margin-bottom:4px}
+.tst{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tst:last-child{border-bottom:0}
+.tst b{flex:none}.tst span{text-align:right;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.tst .good{color:var(--good);font-weight:700}.tst .bad{color:var(--bad)}
 .sheet h3{font:700 21px/1.2 var(--font-display);margin:0}
 .srow{background:var(--surface);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
 .srow.line{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
@@ -168,6 +172,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .hist[data-act]{cursor:pointer}
 .hist.on{box-shadow:inset 0 0 0 2.5px var(--accent)}
 .hbar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--surface);border-radius:18px;box-shadow:0 10px 34px var(--shadow);padding:10px 12px 10px 16px;display:flex;gap:8px;align-items:center}
+body.hb .toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 .hbar span{flex:1;min-width:0;font-size:15px}
 #hres{margin-top:2px}
 .hist .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -297,6 +302,7 @@ img.gone{visibility:hidden}
   .pbar .btn.pri{flex:0 1 auto}
   .toast{left:260px;right:32px;bottom:28px}
   .hbar{left:260px;right:32px;bottom:24px;max-width:1000px;margin:0 auto}
+  body.hb .toast{bottom:98px}
   .sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(620px,calc(100vw - 40px));max-height:min(86vh,900px);border-radius:24px;padding:22px 24px 24px;transform:translate(-50%,-47%);opacity:0;visibility:hidden;transition:transform .18s ease,opacity .18s ease,visibility 0s .18s;box-shadow:0 24px 70px var(--shadow)}
   .sheet.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .18s ease,opacity .18s ease}
   .sheet .grip{display:none}
@@ -431,7 +437,27 @@ if(L){try{L.addListener('progress',window.__foxProg=function(e){
 });}catch(x){}}
 function phaseText(p){return p==='pause'?'Pausiert':p==='wait'?'Wartet in der Warteschlange …':p==='hlsmux'?'Stream wird zu MP4 zusammengesetzt …':p==='hls'?'Stream-Stücke werden geladen …':p==='retry'?'YouTube hat abgelehnt, versuche anderen Weg …':p==='mp3'?'Wird in MP3 umgewandelt …':p==='audio'?'Ton wird geladen …':p==='mux'?'Bild und Ton werden zusammengefügt …':'Wird geladen …';}
 
-async function get(url,opt){return await L.get(Object.assign({url:url},opt||{}));}
+/* ================= Protokoll für den Fehlerbericht ================= */
+// Nur Adressen ohne Anhang (keine Schlüssel, keine Anmeldedaten), höchstens 80 Zeilen
+var flogs=load('fl-log',[]),flogT=null;
+function flog(t){
+  var d=new Date();function p(n){return (n<10?'0':'')+n;}
+  flogs.push(p(d.getDate())+'.'+p(d.getMonth()+1)+'. '+p(d.getHours())+':'+p(d.getMinutes())+' '+String(t).slice(0,260));
+  if(flogs.length>80)flogs.splice(0,flogs.length-80);
+  clearTimeout(flogT);flogT=setTimeout(function(){save('fl-log',flogs);},1500);
+}
+function shortUrl(u){
+  try{var x=new URL(u),p=x.pathname.replace(/\/\+[\w-]+/,'/+…').replace(/joinchat\/[\w-]+/,'joinchat/…').replace(/[A-Za-z0-9_-]{40,}/g,'…');if(/youtube|youtu\.be/.test(x.hostname)&&x.searchParams.get('v'))p+='?v='+x.searchParams.get('v');return x.hostname.replace(/^www\./,'')+p.slice(0,90);}catch(e){return String(u||'').slice(0,60);}
+}
+window.addEventListener('error',function(e){flog('JS: '+(e.message||'')+' @'+(e.lineno||''));});
+window.addEventListener('unhandledrejection',function(e){flog('JS: '+errText(e.reason));});
+async function get(url,opt){
+  try{
+    var r=await L.get(Object.assign({url:url},opt||{}));
+    if(r.status>=400)flog(r.status+' '+shortUrl(url));
+    return r;
+  }catch(e){flog('Netz '+shortUrl(url)+': '+errText(e));throw e;}
+}
 async function getJson(url,opt){
   var r=await get(url,opt);
   if(r.status!==200)throw new Error('HTTP '+r.status);
@@ -446,8 +472,9 @@ function findXId(t){
   m=t.trim().match(/^(\d{8,25})$/);
   return m?m[1]:null;
 }
+var plainHttp={};   // Adressen, die mit http:// kamen
 function urlsIn(t){
-  var u=(String(t||'').match(/https?:\/\/[^\s<>"'“”]+/gi)||[]).map(function(x){return x.replace(/[),.!?;:]+$/,'').replace(/^http:/i,'https:');});
+  var u=(String(t||'').match(/https?:\/\/[^\s<>"'“”]+/gi)||[]).map(function(x){x=x.replace(/[),.!?;:]+$/,'');var y=x.replace(/^http:/i,'https:');if(y!==x)plainHttp[y]=1;return y;});
   if(!u.length){var s=String(t||'').trim();if(/^(www\.)?[\w-]+(\.[\w-]+)+\/\S*$/i.test(s))u=['https://'+s];}
   return u;
 }
@@ -760,7 +787,7 @@ var YTC=[
 var ytVisitor=null;
 async function ytVisitorData(){
   if(ytVisitor!==null)return ytVisitor;
-  try{var r=await get('https://www.youtube.com/',{headers:{'Accept':'text/html'}});ytVisitor=((r.body||'').match(/"VISITOR_DATA":"([^"]+)"/)||(r.body||'').match(/"visitorData":"([^"]+)"/)||[])[1]||'';}
+  try{var r=await get('https://www.youtube.com/',{headers:{'Accept':'text/html'}}),cv=(r.body||'').match(/"INNERTUBE_CLIENT_VERSION":"(2\.20\d{6}\.[\d.]+)"/);if(cv)ytWebVer=cv[1];ytVisitor=((r.body||'').match(/"VISITOR_DATA":"([^"]+)"/)||(r.body||'').match(/"visitorData":"([^"]+)"/)||[])[1]||'';}
   catch(e){ytVisitor='';}
   return ytVisitor;
 }
@@ -775,11 +802,26 @@ async function ytUrlOk(url,ua,len){
 function ytId(u){var m=String(u).match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:null;}
 // Ausweichweg: öffentliche Piped-/Invidious-Server (erzeugen das YouTube-Token selbst und reichen durch)
 var ytAltCache=null;
+// Mehrere Wege gleichzeitig versuchen, der erste Erfolg gewinnt
+function firstOk(fns,n){
+  return new Promise(function(ok,no){
+    var i=0,run=0,done=false,err=[];
+    function next(){
+      if(done)return;
+      if(i>=fns.length){if(!run){done=true;no(err);}return;}
+      run++;fns[i++]().then(function(r){if(!done){done=true;ok(r);}},function(e){err.push(e);}).then(function(){run--;next();});
+    }
+    for(var k=0;k<n;k++)next();
+  });
+}
 async function ytAltServers(){
   if(ytAltCache)return ytAltCache;
   var piped=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://api.piped.private.coffee','https://pipedapi.leptons.xyz'],inv=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yewtu.be','https://invidious.privacyredirect.com'];
-  try{var r=await get('https://piped-instances.kavin.rocks/');if(r.status===200){JSON.parse(r.body).forEach(function(x){if(x.api_url&&piped.indexOf(x.api_url)<0)piped.push(x.api_url);});}}catch(e){}
-  try{var r2=await get('https://api.invidious.io/instances.json?sort_by=health');if(r2.status===200){JSON.parse(r2.body).forEach(function(x){var o=x[1]||{};if(o.api&&o.type==='https'&&o.uri&&inv.indexOf(o.uri)<0)inv.push(o.uri);});}}catch(e){}
+  function kurz(u){return Promise.race([get(u),xSleep(5000).then(function(){throw new Error('dauert zu lange');})]);}
+  await Promise.all([
+    kurz('https://piped-instances.kavin.rocks/').then(function(r){if(r.status===200)JSON.parse(r.body).forEach(function(x){if(x.api_url&&piped.indexOf(x.api_url)<0)piped.push(x.api_url);});}).catch(function(){}),
+    kurz('https://api.invidious.io/instances.json?sort_by=health').then(function(r){if(r.status===200)JSON.parse(r.body).forEach(function(x){var o=x[1]||{};if(o.api&&o.type==='https'&&o.uri&&inv.indexOf(o.uri)<0)inv.push(o.uri);});}).catch(function(){})
+  ]);
   ytAltCache={piped:piped.slice(0,8),inv:inv.slice(0,8)};
   return ytAltCache;
 }
@@ -791,8 +833,8 @@ async function ytAlt(id){
     if(au)media.push({kind:'audio',thumb:th,dur:dur,variants:[{url:au.url,label:'MP3',ext:'mp3',mp3:true},{url:au.url,label:'M4A',ext:'m4a',size:au.size||0}]});
     return {id:id,text:title||'',name:(author||'YouTube')+' · über '+via,handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:YTC.length};
   }
-  for(var i=0;i<sv.piped.length;i++){
-    var base=sv.piped[i],host=base.replace(/^https:\/\//,'');
+  async function overPiped(base){
+    var host=base.replace(/^https:\/\//,'');
     try{
       var j=await getJson(base+'/streams/'+id);
       if(j.error)throw new Error(String(j.error).slice(0,40));
@@ -812,10 +854,10 @@ async function ytAlt(id){
       var bad=await ytUrlOk(au?au.url:vs[0].url,LOADER_UA,au?au.size:vs[0].size);
       if(bad)throw new Error(bad);
       return mk(j.title,j.uploader,j.duration||0,vs,au,'Piped');
-    }catch(e){why.push(host+': '+errText(e).slice(0,30));}
+    }catch(e){why.push(host+': '+errText(e).slice(0,30));throw e;}
   }
-  for(var k=0;k<sv.inv.length;k++){
-    var ib=sv.inv[k],ih=ib.replace(/^https:\/\//,'');
+  async function overInv(ib){
+    var ih=ib.replace(/^https:\/\//,'');
     try{
       var v1=await getJson(ib+'/api/v1/videos/'+id+'?local=true');
       var af=(v1.adaptiveFormats||[]);
@@ -832,8 +874,9 @@ async function ytAlt(id){
       var bad2=await ytUrlOk(au2?au2.url:vs2[0].url,LOADER_UA,au2?au2.size:0);
       if(bad2)throw new Error(bad2);
       return mk(v1.title,v1.author,v1.lengthSeconds||0,vs2,au2,'Invidious');
-    }catch(e){why.push(ih+': '+errText(e).slice(0,30));}
+    }catch(e){why.push(ih+': '+errText(e).slice(0,30));throw e;}
   }
+  try{return await firstOk(sv.piped.map(function(b){return function(){return overPiped(b);};}).concat(sv.inv.map(function(b){return function(){return overInv(b);};})),5);}catch(e){}
   throw new Error('Auch die Ausweich-Server geben das Video gerade nicht heraus ('+why.slice(0,6).join(' · ')+').');
 }
 var LOADER_UA='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
@@ -913,6 +956,7 @@ async function getYouTube(url,skip){
       return {id:id,text:vd.title||'',name:vd.author||'YouTube',handle:'',avatar:'',media:media,link:'https://www.youtube.com/watch?v='+id,ytClient:i,ytUrl:url,subs:ytSubs(j,c.ua),list:ytListOf(url)};
     }catch(e){lastWhy=errText(e);tried.push(c.name+' '+c.ver+': '+lastWhy.slice(0,40));}
   }
+  flog('YouTube '+id+': '+tried.join(' · '));
   try{var alt=await ytAlt(id);alt.ytUrl=url;return alt;}catch(e2){throw new Error('YouTube gibt das Video gerade nicht heraus. YouTube: '+(tried.length?tried.join(' · '):lastWhy).slice(0,200)+'. '+errText(e2));}
 }
 
@@ -1480,7 +1524,7 @@ async function webMedia(bn,page,img,net){
   var re3=/https?:\/\/[^"'\s<>\\]+?\.mp4(?:\?[^"'\s<>\\]*)?/gi;
   while((x=re3.exec(bn))&&found.length<30)found.push(htmlDec(x[0]));
   found=uniq(found.filter(function(u){var l=u.toLowerCase();
-    return /^https:/.test(u)&&!/\.m3u8|\.mpd|blob:/i.test(u)&&!/youtube(-nocookie)?\.com\/embed|player\.vimeo\.com|dailymotion\.com\/embed|facebook\.com\/plugins|mediadelivery\.net\/(embed|play)/.test(l)&&!bids.some(function(id){return l.indexOf(id)>=0;});}),function(u){return u;});
+    return (/^https:/.test(u)||(/^http:/.test(page)&&/^http:/.test(u)))&&!/\.m3u8|\.mpd|blob:/i.test(u)&&!/youtube(-nocookie)?\.com\/embed|player\.vimeo\.com|dailymotion\.com\/embed|facebook\.com\/plugins|mediadelivery\.net\/(embed|play)/.test(l)&&!bids.some(function(id){return l.indexOf(id)>=0;});}),function(u){return u;});
   found.slice(0,8).forEach(function(u){out.media.push({kind:'video',thumb:img,variants:[{url:u,label:(u.match(/(\d{3,4})p/)||[])[0]||'Video'}]});});
   // 3) Videos und Streams, die die Seite beim Öffnen selbst geladen hat
   if(net&&net.length&&!out.media.length){
@@ -1501,6 +1545,7 @@ async function webMedia(bn,page,img,net){
   return out;
 }
 async function getWeb(url){
+  if(plainHttp[url]){try{await L.probe({url:url});}catch(e){url=url.replace(/^https:/,'http:');}}
   var direct=url.match(/\.(mp4|m4v|mov|jpe?g|png|gif|webp|mp3|m4a)(\?|#|$)/i);
   function one(u,ext){
     ext=ext.toLowerCase().replace('jpeg','jpg').replace('m4v','mp4').replace('mov','mp4');
@@ -1924,7 +1969,7 @@ async function igProfilePageOld(pr){
   pr.cursor=next;
 }
 function tileThumb(pr,it){return pr.p==='x'?it.m.thumb+(/\?/.test(it.m.thumb)?'':'?name=small'):it.m.thumb;}
-function profVisible(pr){return pr.items.filter(function(x){return pr.only==='all'||x.m.kind==='video';});}
+function profVisible(pr){return pr.items.filter(function(x){return pr.only==='all'||x.m.kind==='video'||x.lazy||x.as;});}
 var pq=[],pqRun=0;
 function profQueue(keys,keep){
   keys.forEach(function(k){var d=cur.dl[k];if(!d||d.state==='err'){cur.dl[k]={state:'wait',pct:0};pq.push(k);}delete cur.sel[k];});
@@ -1934,9 +1979,11 @@ function profQueue(keys,keep){
 function itemName(pr,it){if(pr.p==='youtube'){var tg=it.m&&it.m.kind==='audio'?songTags(it.text,it.by||pr.user.name):null;return safeName(tg?(tg.artist?tg.artist+' - ':'')+tg.title:it.text)||'YouTube_'+it.tid;}
   if(pr.p==='twitch'&&it.text)return safeName(it.text)+'_'+String(it.tid).slice(-6);
   return PLAT[pr.p]+'_'+String(pr.user.handle||pr.user.name||'').replace(/[^\w.-]+/g,'_')+'_'+it.tid+(it.multi?'_'+(it.idx+1):'');}
+// Bild Nr. n eines Fotobeitrags als eigene Kachel (für Namen und Häkchen)
+function itemPart(it,n){return Object.assign({},it,{key:it.key+'_'+(n+1),idx:n,multi:true,m:Object.assign({},it.all[n],{thumb:it.m.thumb,th0:it.m.th0})});}
 // Auftrag für den Download-Manager aus einer Kachel (auch für „Neue gleich laden“)
 function itemSpec(pr,it){
-  var v=it.m.variants[pickQ(it.m.variants)],o={id:it.key,url:v.url,name:itemName(pr,it),ext:v.ext||(it.m.kind==='video'?'mp4':'jpg')};
+  var v=(pr.as==='mp3'&&it.m.variants.filter(function(x){return x.mp3;})[0])||it.m.variants[pickQ(it.m.variants)],o={id:it.key,url:v.url,name:itemName(pr,it),ext:v.ext||(it.m.kind==='video'?'mp4':'jpg')};
   if(v.headers||it.m.headers)o.headers=v.headers||it.m.headers;
   if(v.audio)o.audio=v.audio;
   if(v.cookies)o.cookies=true;
@@ -1968,7 +2015,10 @@ async function profWorker(pr){
         var th=await smallThumb(tileThumb(pr,it),it.m.headers);
         hist.unshift({t:Date.now(),dk:js.meta.dk,p:pr.p,uri:r.uri,mime:r.mime,size:r.size,thumb:th,kind:it.m.kind,q:v.label,name:pr.user.name,handle:pr.user.handle,text:it.text,link:it.link});
         saveHist();
-      }else r=await dmRun(js.spec,js.meta);
+      }else{
+        r=await dmRun(js.spec,js.meta);
+        for(var xi=1;it.all&&xi<it.all.length&&pr.dl[k];xi++){var xj=itemSpec(pr,itemPart(it,xi));await dmRun(xj.spec,xj.meta);}
+      }
       pr.dl[k]={state:'done',uri:r.uri,mime:r.mime,size:r.size};
     }catch(e){
       var msg=errText(e);
@@ -2014,7 +2064,7 @@ function profBarHtml(pr){
 function renderProfile(pr){
   if(!pr.noted){pr.noted=1;try{noteProfile(pr);}catch(e){}}
   var u=pr.user,vis=profVisible(pr);
-  var h='<div class="box"><div class="tw">'+(u.avatar?(pr.p==='x'?'<img src="'+esc(u.avatar)+'" alt="">':'<img data-src="'+esc(u.avatar)+'" alt="">'):'<span class="pf">'+(pr.p==='tgpriv'||pr.p==='telegram'?'TG':PLAT[pr.p])+'</span>')+
+  var h='<div class="box"><div class="tw">'+(u.avatar?(pr.p==='x'?'<img src="'+esc(u.avatar)+'" alt="">':'<img data-src="'+esc(u.avatar)+'" alt="">'):'<span class="pf">'+(pr.p==='tgpriv'||pr.p==='telegram'?'TG':pfName(pr.p))+'</span>')+
     '<div class="tx"><b>'+esc(u.name)+'</b><small>'+esc(u.sub||(u.handle?'@'+u.handle:PLAT[pr.p]))+(u.count?' · '+u.count+(pr.p==='tiktok'||pr.p==='youtube'?' Videos':' Medien'):'')+'</small></div>'+
     '<button class="ib bell'+((watchOf(profRef(pr))||{}).on?' on':'')+'" data-act="bellcur" aria-label="Beobachten" title="Bei neuen Videos melden">'+ic('bell')+'</button>'+
     '<button class="ib star'+(isFav(pr)?' on':'')+'" data-act="fav" aria-label="Favorit" title="Favorit">'+ic('star')+'</button>'+
@@ -2111,6 +2161,7 @@ async function lookup(text,fromShare){
     if(/^LOGIN:/.test(m)){needLogin=m.slice(6);lastErr='';}
     else if(e&&e.errorMessage)lastErr=tgErr(e);
     else lastErr=m;
+    if(lastErr)flog('Suche '+shortUrl((urlsIn(text)[0]||text))+': '+lastErr);
   }
   busy=false;render();
   if(cur&&cur.tw.media.length&&fromShare&&set.shareDl){
@@ -2138,7 +2189,8 @@ async function dl(i){
   var kind=v.kind||m.kind;
   cur.dl[k]={state:'run',pct:0};renderLoad();
   var who=(tw.handle||tw.name||'').replace(/^[ur]\//,'').replace(/[^\w.-]+/g,'_').slice(0,30);
-  var name=(m.kind==='file'&&v.name)?v.name:safeName(m.title)?safeName(m.title)+(v.label&&/^\d{3,4}p$/.test(v.label)?'_'+v.label:''):PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
+  var titel=/^(youtube|vimeo|twitch)$/.test(tw.p)?safeName(tw.text):'';
+  var name=(m.kind==='file'&&v.name)?v.name:titel?titel:safeName(m.title)?safeName(m.title)+(v.label&&/^\d{3,4}p$/.test(v.label)?'_'+v.label:''):PLAT[tw.p]+'_'+(who?who+'_':'')+String(tw.id).slice(-19)+(tw.media.filter(function(x){return x.kind!=='audio';}).length>1&&m.kind!=='audio'?'_'+(i+1):'')+(v.label&&!/^(Original|Video|Standard|Ton)/.test(v.label)?'_'+v.label.replace(/\s+/g,''):'');
   try{
     var opt={id:k,url:v.url,name:name,kind:kind,ext:v.ext||(kind==='video'?'mp4':''),chunked:!!v.chunked};
     if(v.hls)opt.hls=true;
@@ -2281,7 +2333,10 @@ async function watchCheck(f,w){
       var js=itemSpec(pr,neu[i]);
       if(js.v.tg){if(BG)continue;var r=await tgDownload(js.v.tg,neu[i].key,itemName(pr,neu[i]),'video',js.v.ext||'mp4');markDone(js.meta.dk);
         hist.unshift({t:Date.now(),dk:js.meta.dk,p:pr.p,uri:r.uri,mime:r.mime,size:r.size,thumb:'',kind:'video',q:js.v.label,name:pr.user.name,handle:pr.user.handle,text:neu[i].text,link:neu[i].link});saveHist();}
-      else await L.dmAdd(Object.assign({},js.spec,{meta:JSON.stringify(Object.assign({quiet:true,src:'watch'},js.meta))}));
+      else{
+        await L.dmAdd(Object.assign({},js.spec,{meta:JSON.stringify(Object.assign({quiet:true,src:'watch'},js.meta))}));
+        for(var xi=1;neu[i].all&&xi<neu[i].all.length;xi++){var xj=itemSpec(pr,itemPart(neu[i],xi));await L.dmAdd(Object.assign({},xj.spec,{meta:JSON.stringify(Object.assign({quiet:true,src:'watch'},xj.meta))}));}
+      }
       got++;
     }catch(e){}
   }
@@ -2659,7 +2714,11 @@ function ttUserData(b){var m=String(b||'').match(/<script[^>]+id="__UNIVERSAL_DA
 async function getTtProfile(name,ref){
   var link='https://www.tiktok.com/@'+name,u=null,d=null,why='';
   if(ref&&/^MS4wLj/.test(ref.id||''))return lazyProfile('tiktok',{id:ref.id,handle:name,name:ref.name||name,avatar:ref.avatar||'',link:link});
-  try{d=ttUserData((await get(link,{cookies:true,headers:{'Accept':'text/html,application/xhtml+xml','User-Agent':DESK}})).body);}catch(e){why=errText(e);}
+  for(var v=0;v<2&&!(d&&d.userInfo);v++){
+    if(v)await xSleep(1200);
+    try{var r=await get(link,{cookies:true,headers:{'Accept':'text/html,application/xhtml+xml','User-Agent':DESK}});d=ttUserData(r.body);if(!d)why='Seite '+r.status+' ohne Daten';else if(!d.userInfo)why='Status '+d.statusCode;}catch(e){why=errText(e);}
+    if(d&&d.statusCode===10202)break;
+  }
   if(!d||!d.userInfo){try{d=ttUserData((await L.webFetch({origin:'https://www.tiktok.com',url:link,headers:{'Accept':'text/html'}})).body);}catch(e){why=why||errText(e);}}
   if(d&&d.userInfo&&d.userInfo.user&&d.userInfo.user.secUid){
     u=d.userInfo.user;if(u.privateAccount&&!u.relation)why='privat';
@@ -2667,6 +2726,7 @@ async function getTtProfile(name,ref){
   }
   if(d&&d.statusCode===10202)throw new Error('Das TikTok-Profil @'+name+' gibt es nicht.');
   // Ersatz: TikWM kennt das Profil auch ohne TikTok-Seite
+  flog('TikTok @'+name+': '+why);
   return lazyProfile('tiktok',{id:'',handle:name,name:name,link:link},{wm:true});
 }
 async function ttProfilePage(pr){
@@ -2690,7 +2750,7 @@ async function ttProfilePage(pr){
     if(pr.items.length)throw new Error('TikTok bremst gerade. Versuch es in ein paar Minuten nochmal.');
     pr.wm=true;pr.cursor=null;
   }
-  var w=await getJson('https://www.tikwm.com/api/user/posts?unique_id='+encodeURIComponent(pr.user.handle)+'&count=30&cursor='+(pr.cursor||0));
+  var w=null;try{w=await getJson('https://www.tikwm.com/api/user/posts?unique_id='+encodeURIComponent(pr.user.handle)+'&count=30&cursor='+(pr.cursor||0));}catch(e){w={code:-1,msg:errText(e)};}
   if(!w||w.code!==0||!w.data)throw new Error('TikTok gibt das Profil gerade nicht heraus ('+((w&&w.msg)||'keine Antwort')+').');
   (w.data.videos||[]).forEach(function(v){if(v.author&&v.author.nickname&&pr.user.name===pr.user.handle){pr.user.name=v.author.nickname;pr.user.avatar=v.author.avatar||'';}n+=lazyItem(pr,v.video_id,v.title,v.duration,/^https?:/.test(v.cover||'')?v.cover:'https://www.tikwm.com'+(v.cover||''),'https://www.tiktok.com/@'+pr.user.handle+'/video/'+v.video_id);});
   if(!w.data.hasMore||!n)pr.done=true;pr.cursor=w.data.cursor;
@@ -2798,6 +2858,10 @@ async function vimeoMedia(c){
     var u=cd[ks[i]].avc_url||cd[ks[i]].url;if(!u)continue;
     try{vs=vs.concat(await hlsVariants(u,hd));}catch(e){why=errText(e);}
   }
+  if((c.request||{}).drm&&vs.length&&vs[0].hls){
+    var pl='';try{pl=(await get(vs[0].url,{headers:hd})).body||'';}catch(e){}
+    if(/#EXT-X-KEY:METHOD=(?!NONE)/.test(pl))throw new Error('Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.');
+  }
   if(!vs.length)throw new Error((c.request||{}).drm||/drm/i.test(JSON.stringify(f).slice(0,3000))?'Dieses Vimeo-Video ist kopiergeschützt.':'Vimeo gibt keine Videodatei heraus'+(why?' ('+why+')':'')+'.');
   var th=v.thumbs||{},im=th['640']||th['960']||th.base||th['1280']||v.thumbnail_url||(v.thumbnail||{}).url||'';
   return {kind:'video',thumb:im,dur:+v.duration||0,headers:hd,variants:sortQ(vs),title:v.title||''};
@@ -2806,12 +2870,12 @@ async function getVimeo(url,ref){
   var x=vimeoId(url);if(!x)throw new Error('Das ist kein Link zu einem Vimeo-Video. Öffne ein einzelnes Video und kopiere dessen Link.');
   ref=ref||refHint[url]||'';
   var pu='https://player.vimeo.com/video/'+x.id+(x.h?'?h='+x.h:''),c=null,st=0,b='';
-  try{var r=await get(pu,{headers:{'Accept':'text/html','User-Agent':DESK,'Referer':ref||'https://vimeo.com/'+x.id}});st=r.status;b=r.body||'';c=st===200?vimeoCfg(b):null;}catch(e){}
+  try{var r=await get(pu,{cookies:true,headers:{'Accept':'text/html','User-Agent':DESK,'Referer':ref||'https://vimeo.com/'+x.id}});st=r.status;b=r.body||'';c=st===200?vimeoCfg(b):null;}catch(e){}
   if(!c&&!/privacy settings|Datenschutz/i.test(b)){try{var r2=await L.webFetch({origin:'https://player.vimeo.com',url:pu,headers:{'Accept':'text/html'}});st=r2.status||st;b=r2.body||b;c=st===200?vimeoCfg(b):null;}catch(e){}}
   if(!c&&ref&&!/vimeo\.com/.test(ref)){   // nur auf der eigenen Seite erlaubt: diese Seite unsichtbar öffnen
     try{var sc=await L.scanPage({url:ref,wait:6000});c=(sc.cfg||[]).map(vimeoCfg).filter(function(k){return k&&String((k.video||{}).id)===x.id;})[0]||null;}catch(e){}
   }
-  if(!c)throw new Error(/privacy settings|Datenschutz/i.test(b)?'Dieses Vimeo-Video darf nur auf einer bestimmten Webseite laufen. Füge den Link dieser Webseite ein.':st===404?'Dieses Vimeo-Video gibt es nicht (mehr).':'Vimeo gibt das Video gerade nicht heraus ('+(st||'keine Antwort')+').');
+  if(!c)throw new Error(/privacy settings|Datenschutz/i.test(b)?'Dieses Vimeo-Video darf nur auf einer bestimmten Webseite laufen. Füge den Link dieser Webseite ein.':st===404?'Dieses Vimeo-Video gibt es nicht (mehr).':st===401||st===429?'Vimeo traut deiner Internetverbindung gerade nicht ('+st+'). Ohne VPN, in einem anderen Netz oder später klappt es oft.':'Vimeo gibt das Video gerade nicht heraus ('+(st||'keine Antwort')+').');
   if(c.view===4)throw new Error('Dieses Vimeo-Video ist mit einem Passwort geschützt.');
   var m=await vimeoMedia(c),o=(c.video||{}).owner||{};
   return {id:x.id,text:m.title,name:o.name||'Vimeo',handle:'',avatar:o.img||'',media:[m],link:'https://vimeo.com/'+x.id+(x.h?'/'+x.h:'')};
@@ -2844,7 +2908,8 @@ async function resolveItem(pr,it,as){
   if(!m)throw new Error('kein Video gefunden');
   var th=it.m.thumb,hd=it.m.headers;
   it.m=Object.assign({},m,{thumb:th,th0:hd,dur:it.m.dur||m.dur});it.lazy=false;it.as=as;it.yc=tw.ytClient;it.text=it.text||tw.text;it.by=tw.name;
-  if(ms.length>1&&m.kind==='image'){it.all=ms.filter(function(x){return x.kind==='image';});}
+  it.all=null;
+  if(m.kind==='image'){it.all=ms.filter(function(x){return x.kind==='image';});if(it.all.length>1)it.multi=true;else it.all=null;}
   return it;
 }
 
@@ -3003,6 +3068,7 @@ function onDm(j){
     else if(j.state==='error'){
       if(/^(401|403|404|410)$/.test(String(j.code||0))&&j.type!=='torrent'&&set.autoResume!==false&&(dmFresh[j.id]||0)<3)dmTryFresh(j);
       else{var er=new Error(j.error||'Fehler');er.jid=j.id;dmSettle(j.id,false,er);}
+      if(!dmSeen['e'+j.id+j.error]){dmSeen['e'+j.id+j.error]=1;flog('Download '+j.type+' '+shortUrl(j.url)+': '+(j.error||'')+(j.done?' (nach '+mb(j.done)+')':''));}
     }
   }
   dmBadge();
@@ -3246,10 +3312,11 @@ if(L){
 }
 
 /* ================= Ansichten ================= */
-function go(t){if(t!=='list'&&hSel){hSel=null;}tab=t;save('fl-tab',t);if(t==='load'&&(lastLater||tgLater)&&!cur&&!busy){var ll=lastLater,tl=tgLater;lastLater=null;tgLater=null;setTimeout(function(){if(tl)tgOpenById(tl.tg,tl.title);else{var u=$('#url');if(u)u.value=ll;lookup(ll);}},0);}Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});render();$('#main').scrollTop=0;histBar();}
+function go(t){if(t!=='list'){hSel=null;hQ='';hKind='';hMax=100;}tab=t;save('fl-tab',t);if(t==='load'&&(lastLater||tgLater)&&!cur&&!busy){var ll=lastLater,tl=tgLater;lastLater=null;tgLater=null;setTimeout(function(){if(tl)tgOpenById(tl.tg,tl.title);else{var u=$('#url');if(u)u.value=ll;lookup(ll);}},0);}Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});render();$('#main').scrollTop=0;histBar();}
 document.getElementById('bnav').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab);});
 function render(){if(tab==='load')renderLoad();else if(tab==='prof')renderProfiles();else renderList();}
 
+function pfName(p){var n=PLAT[p]||'';return n.length>6?'<i style="font-size:8px;font-style:normal;letter-spacing:-.02em">'+esc(n)+'</i>':esc(n);}
 function renderLoad(){
   var inp=$('#url'),val=inp?inp.value:'';
   var h='<div class="view">';
@@ -3261,7 +3328,7 @@ function renderLoad(){
     '<div class="inrow"><input type="text" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link einfügen" value="'+esc(val)+'" aria-label="Link zum Beitrag">'+
     '<button class="btn" data-act="paste" aria-label="Aus Zwischenablage einfügen">'+ic('paste')+'</button></div>'+
     '<button class="btn pri wide" data-act="go"'+(busy?' disabled':'')+'>'+(busy?'<span class="spin"></span>Suche Video …':ic('down')+'Laden')+'</button>'+
-    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button>'+marks.slice(0,8).map(function(m,i){return '<button data-act="markopen" data-i="'+i+'">★ '+esc(String(m.t||m.u).slice(0,26))+'</button>';}).join('')+'</div><small class="hint" style="text-align:center">'+pc('Antippen öffnet die Seite in Fox Loader.','Anklicken öffnet die Seite im Fox-Browser.')+' Video öffnen, dann oben auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
+    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button>'+marks.slice(0,8).map(function(m,i){return '<button data-act="markopen" data-i="'+i+'">★ '+esc(String(m.t||m.u).slice(0,26))+'</button>';}).join('')+'</div><small class="hint" style="text-align:center">'+pc('Antippen öffnet die Seite in Fox Loader.','Anklicken öffnet die Seite im Fox-Browser.')+' Video öffnen, dann '+pc('unten','oben')+' auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
 
   if(lastErr)h+='<div class="err">'+esc(lastErr)+'</div>'+(lastWebUrl&&!busy?'<button class="btn wide" data-act="errbrowse">'+ic('link')+'Seite im Browser öffnen</button>':'');
   if(needLogin){
@@ -3274,12 +3341,11 @@ function renderLoad(){
     h+=renderProfile(cur);
   }else if(cur){
     var tw=cur.tw;
-    h+='<div class="box"><div class="tw">'+(tw.avatar?'<img data-src="'+esc(tw.avatar)+'" alt="">':'<span class="pf">'+esc(PLAT[tw.p]||'')+'</span>')+
+    h+='<div class="box"><div class="tw">'+(tw.avatar?'<img data-src="'+esc(tw.avatar)+'" alt="">':'<span class="pf">'+pfName(tw.p)+'</span>')+
       '<div class="tx"><b>'+esc(tw.name||PLAT[tw.p]||'Beitrag')+'</b><small>'+esc(PLAT[tw.p]||'')+(tw.handle?' · '+(/^[ur]\//.test(tw.handle)?'':'@')+esc(tw.handle):'')+'</small></div>'+
       '<button class="ib" data-act="clear" aria-label="Schließen">'+ic('x')+'</button></div>'+
       (tw.text?'<p class="ttext">'+esc(String(tw.text).replace(/\s*https:\/\/t\.co\/\w+\s*$/,''))+'</p>':'')+'</div>';
     if(tw.list)h+='<button class="btn wide" data-act="ytlist" data-k="'+esc(tw.list)+'">'+ic('list')+'Ganze Playlist ansehen</button>';
-    if(tw.subs&&tw.subs.length)h+='<div class="box"><b>Untertitel speichern (.srt)</b><div class="chips">'+tw.subs.slice(0,14).map(function(x,si){return '<button class="chip" data-act="subs" data-i="'+si+'">'+esc(x.label)+'</button>';}).join('')+'</div></div>';
     var openN=tw.media.filter(function(m,i){var d=cur.dl[tw.id+'-'+i];return m.kind!=='audio'&&(!d||d.state==='err');}).length;
     if(openN>1)h+='<button class="btn grn wide" data-act="all">'+ic('down')+'Alle '+openN+' laden</button>';
     h+='<div class="meds'+(tw.media.filter(function(m){return m.kind!=='audio';}).length<2&&tw.media.length<2?' one':'')+'">';
@@ -3315,10 +3381,11 @@ function renderLoad(){
       h+='</div></div>';
     });
     h+='</div>';
+    if(tw.subs&&tw.subs.length)h+='<div class="box"><b>Untertitel speichern (.srt)</b><div class="chips">'+tw.subs.slice(0,14).map(function(x,si){return '<button class="chip" data-act="subs" data-i="'+si+'">'+esc(x.label)+'</button>';}).join('')+'</div></div>';
   }else if(!busy&&!lastErr&&!needLogin){
     h+=pc('<div class="how"><div><b>1</b>In der App auf Teilen tippen</div><div><b>2</b>„Fox Loader“ wählen oder Link kopieren</div><div><b>3</b>Video ist in der Galerie</div></div>',
       '<div class="how"><div><b>1</b>Link zum Beitrag kopieren</div><div><b>2</b>Hier einfügen (Strg+V) oder reinziehen</div><div><b>3</b>Video liegt im Ordner „Fox Loader“</div></div>')+
-      '<p class="note">Funktioniert mit öffentlichen Beiträgen: Videos, Reels, Storys, GIFs und Bilder, auch mehrere in einem Beitrag. Neu: Link zu einem X- oder Instagram-Profil oder einem Telegram-Kanal einfügen (z. B. x.com/name, instagram.com/name, t.me/kanal), dann siehst du alle Videos des Kontos und kannst viele auf einmal laden. Dafür und für manche Instagram- und Facebook-Beiträge brauchst du eine Anmeldung (Einstellungen › Konten).</p>';
+      '<p class="note">Funktioniert mit öffentlichen Beiträgen: Videos, Reels, Storys, GIFs und Bilder, auch mehrere in einem Beitrag. Du kannst auch den Link zu einem ganzen Profil, Kanal oder einer Playlist einfügen (X, Instagram, TikTok, YouTube, Telegram, Pinterest, Twitch). Dann siehst du alle Videos und lädst viele auf einmal. Für X- und Instagram-Profile und manche Instagram- und Facebook-Beiträge brauchst du eine Anmeldung (Einstellungen › Konten).</p>';
   }
   $('#main').innerHTML=h+'</div>';
   hydrate();
@@ -3380,7 +3447,7 @@ function histRows(){
 }
 function histDraw(){var b=$('#hres'),k=$('#hkinds');if(k)k.innerHTML=histKinds();if(b)b.innerHTML=histRows();histBar();}
 function histBar(){
-  var b=$('#hbar');if(!hSel||tab!=='list'){if(b)b.remove();return;}
+  var b=$('#hbar'),on=!!hSel&&tab==='list';document.body.classList.toggle('hb',on);if(!on){if(b)b.remove();return;}
   if(!b){b=document.createElement('div');b.id='hbar';b.className='hbar';document.body.appendChild(b);}
   var sz=hSel.reduce(function(a,x){return a+(x.size||0);},0);
   b.innerHTML='<span><b>'+hSel.length+'</b> ausgewählt'+(sz?' · '+mb(sz):'')+'</span><button class="btn sm" data-act="hall">Alle</button><button class="btn sm pri" data-act="hdel"'+(hSel.length?'':' disabled')+'>'+ic('trash')+'Löschen</button>';
@@ -3410,7 +3477,7 @@ var winSt={};
 function placeRows(){
   var d=winDirs||{};
   return '<p class="lbl" style="margin:6px 0 0">Speichern</p>'+
-    '<div class="srow"><b>Speicherort</b><small style="overflow-wrap:anywhere">'+(d.folder?esc(d.folder)+' (mit Unterordnern Videos, Musik, Bilder, Dateien)':pc('Standard: Galerie (Movies, Pictures, Music) und Download-Ordner, jeweils „Fox Loader“','Standard: jeweils „Fox Loader“ in deinen Ordnern Videos, Musik, Bilder und Downloads'))+'</small><div class="row"><button class="btn sm" data-act="wdir">'+ic('folder')+pc('Ordner oder SD-Karte wählen','Ordner wählen')+'</button>'+(WIN?'<button class="btn sm" data-act="wopen">Öffnen</button>':'')+(d.folder?'<button class="btn sm" data-act="wdirstd">Standard</button>':'')+'</div></div>'+
+    '<div class="srow"><b>Speicherort</b><small style="overflow-wrap:anywhere">'+(d.folder?esc(d.folder)+' (mit Unterordnern Videos, Musik, Bilder, Dateien)':pc('Standard: Galerie (Movies, Pictures, Music) und Download-Ordner, jeweils „Fox Loader“','Standard: jeweils „Fox Loader“ in deinen Ordnern Videos, Musik, Bilder und Downloads'))+'</small><div class="row"><button class="btn sm" data-act="wdir">'+ic('folder')+pc('Ordner oder SD-Karte wählen','Ordner wählen')+'</button>'+(WIN?'<button class="btn sm" data-act="wopen">Öffnen</button>':'')+(d.folder?'<button class="btn sm" data-act="wdirstd">Standard</button>':'')+'</div>'+pc('<small>SD-Karte: im Menü oben links die Karte wählen, dort einen Ordner anlegen und „Diesen Ordner verwenden“ antippen. Den obersten Ordner der Karte erlaubt Android nicht.</small>','')+'</div>'+
     '<div class="srow line"><div><b>Ein Ordner je Seite</b><br><small>Zum Beispiel „Fox Loader/TikTok“ und „Fox Loader/YouTube“</small></div><input type="checkbox" class="sw" id="siteDirs"'+(set.siteDirs?' checked':'')+' aria-label="Ein Ordner je Seite"></div>';
 }
 function limitRows(){
@@ -3444,6 +3511,7 @@ async function settingsSheet(){
     '<small class="hint">Nur nötig für Profile und Beiträge, die man ohne Anmeldung nicht sieht. Das Passwort gibst du direkt bei X, Instagram oder Facebook ein, Fox Loader speichert es nicht. Tipp: lieber ein Zweitkonto nehmen.</small>'+
     (isNative()?'<button class="srow" style="border:0;text-align:left" data-act="upd"><b>App-Update</b><small>'+(appVer?'Version '+appVer.code+' · ':'')+pc('Tippen','Klicken')+' zum Prüfen'+(upd?' · Neu: '+upd.ver:'')+'</small></button>'+
     '<div class="srow line"><div><b>Updates automatisch suchen</b><br><small>Die Installation bestätigst du selbst</small></div><input type="checkbox" class="sw" id="autoUpd"'+(set.autoUpd?' checked':'')+' aria-label="Updates automatisch suchen"></div>':'')+
+    '<p class="lbl" style="margin:6px 0 0">Hilfe</p><div class="srow"><b>Klappt etwas nicht?</b><div class="row"><button class="btn sm" data-act="sitetest">'+ic('check')+'Seiten testen</button><button class="btn sm" data-act="report">'+ic('paste')+'Fehlerbericht</button></div><small>„Seiten testen“ zeigt, welche Seiten gerade gehen. Den Fehlerbericht kannst du kopieren und verschicken.</small></div>'+
     '<div class="srow"><b>So funktioniert es</b><small>Fox Loader liest die Daten des Beitrags direkt bei der jeweiligen Seite und lädt die Datei auf '+pc('dein Handy','deinen PC')+'. Bei YouTube und Reddit kommen Bild und Ton getrennt, Fox Loader fügt sie '+pc('auf dem Handy ','')+'zusammen. Klappt X oder TikTok nicht direkt, fragt Fox Loader FxTwitter, vxTwitter oder TikWM.</small></div>'+
     '<div class="srow"><b>Nur für dich</b><small>Videos anderer sind für den privaten Gebrauch. Die Rechte bleiben bei den Urhebern, also nicht als eigene wieder hochladen.</small></div>'+
     '<p class="hint" style="text-align:center">Fox Loader · Design by <b style="color:var(--accent)">Mr.Fox</b></p>');
@@ -3451,6 +3519,61 @@ async function settingsSheet(){
   $('#schedOn').addEventListener('change',function(e){$('#schedR').hidden=$('#schedH').hidden=!e.target.checked;});
   ['shareDl','autoClip','autoUpd','adblock','wifiOnly','autoResume','siteDirs','schedOn'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();if(k==='wifiOnly'||k==='autoResume'||k==='schedOn')dmCfg();if(k==='wifiOnly'&&watchAny())watchPlan();});});
   if(WIN)['tray','login','magnet'].forEach(function(k){var el=$('#w-'+k);if(el)el.addEventListener('change',function(){var o={};o[k]=el.checked;L.winSet(o).then(function(r){winSt=r;el.checked=!!r[k];}).catch(function(e){toast(errText(e));});});});
+}
+
+/* ================= Fehlerbericht und „Seiten testen“ ================= */
+var testRes={};
+async function reportText(){
+  await loadVer();var si={text:''};try{si=await L.sysInfo();}catch(e){}
+  var act=dmActive();
+  return ['Fox Loader '+(appVer?appVer.code:'?')+pc(' (Android)',' (Windows)'),si.text||'',
+    'Angemeldet: '+(Object.keys(logins).filter(function(k){return logins[k];}).join(', ')||'nirgends'),
+    'Einstellungen: Qualität '+set.q+', Teile '+(set.parts||8)+', gleichzeitig '+(set.maxActive||3)+(set.wifiOnly?', nur WLAN':'')+(set.limit?', Limit '+set.limit+' MB/s':'')+(set.schedOn?', Zeitplan '+(set.schedFrom||'01:00')+'–'+(set.schedTo||'06:00'):'')+(winDirs&&winDirs.folder?', eigener Ordner':'')+(set.adblock===false?', ohne Werbeblocker':''),
+    act.length?'Downloads: '+act.slice(0,8).map(function(j){return j.type+' '+j.state+(j.error?' ('+j.error+')':'');}).join(' | '):'',
+    Object.keys(testRes).length?'Seitentest: '+Object.keys(testRes).map(function(k){return k+' '+testRes[k];}).join(' | '):'',
+    '','Protokoll:'].filter(function(x,i){return x||i===6;}).concat(flogs.slice(-45)).concat(si.log?['','System:',si.log]:[]).join('\n').slice(0,9000);
+}
+async function reportSheet(){
+  var t=await reportText();
+  openSheet('<h3>Fehlerbericht</h3><small class="hint">Kopiere den Text und schick ihn mit, wenn etwas nicht klappt. Er enthält keine Passwörter und keine Anmeldedaten, aber die Adressen der zuletzt geöffneten Beiträge.</small>'+
+    '<textarea id="reptext" readonly style="min-height:230px;font:12.5px/1.45 ui-monospace,Consolas,monospace">'+esc(t)+'</textarea>'+
+    '<button class="btn pri wide" data-act="repcopy">'+ic('paste')+'Kopieren</button><button class="btn wide" data-act="sitetest">'+ic('check')+'Seiten testen</button><button class="btn wide" data-act="close">Schließen</button>');
+}
+// Je Seite ein öffentlicher Beitrag, der schon lange steht: geht das Auslesen, und kommt das Video wirklich an?
+var TESTS=[['X','https://x.com/captainamerica/status/719944021058060289'],['TikTok','https://www.tiktok.com/@hankgreen1/video/7047596209028074758'],['Instagram','https://www.instagram.com/p/aye83DjauH/','instagram'],['Facebook','https://www.facebook.com/cnn/videos/10155529876156509/'],
+  ['Reddit','https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/'],['YouTube','https://www.youtube.com/watch?v=aqz-KE-bpKQ'],['YouTube-Playlist','https://www.youtube.com/@BlenderStudio/videos'],['Telegram','https://t.me/europa_press/613'],['Vimeo','https://vimeo.com/22439234'],
+  ['Pinterest','https://www.pinterest.com/pin/664281013778109217/'],['Twitch','https://clips.twitch.tv/FaintLightGullWholeWheat'],['XNXX','https://www.xnxx.com/',''],['XVideos','https://www.xvideos.com/','']],testStop=false;
+async function testOne(t){
+  if(t[2]&&!logins[t[2]])return '– nur mit Anmeldung';
+  var url=t[1],d,tw;
+  if(t[2]===''){   // Startseite: erstes Video nehmen
+    var r=await get(url,{headers:{'User-Agent':DESK,'Accept':'text/html'}}),m=String(r.body||'').match(/href="(\/video[.\-][^"#]+)"/);
+    if(!m)throw new Error(r.status!==200?'Seite antwortet mit '+r.status:'Startseite nicht lesbar');url=abs(m[1],url);
+  }
+  d=detect(url);
+  var sp=siteProfile(d);
+  if(sp){var pr=await openSite(sp);await profPage(pr);if(!pr.items.length)throw new Error('Liste leer');return '✓';}
+  tw=await getPost(d);
+  var md=tw.media.filter(function(m){return m.kind==='video';})[0]||tw.media[0];if(!md)throw new Error('kein Video gefunden');
+  var v=md.variants[0],p=await L.probe({url:v.url,headers:v.headers||md.headers||{},cookies:!!v.cookies});
+  if(p.status!==200&&p.status!==206)throw new Error('Video lesbar, Datei antwortet mit '+p.status);
+  return '✓';
+}
+async function siteTest(){
+  testStop=false;testRes={};await refreshLogins();
+  openSheet('<h3>Seiten testen</h3><small class="hint">Fox Loader holt von jeder Seite einen öffentlichen Beitrag und prüft, ob das Video ankommt. Es wird nichts gespeichert.</small><div class="srow" id="tests" style="gap:0">'+
+    TESTS.map(function(t,i){return '<div class="tst"><b>'+t[0]+'</b><span id="tst'+i+'">…</span></div>';}).join('')+'</div><button class="btn pri wide" data-act="report" id="tstrep" hidden>'+ic('paste')+'Bericht ansehen</button><button class="btn wide" data-act="close">Schließen</button>');
+  var next=0;
+  async function run(){
+    while(next<TESTS.length&&!testStop){
+      var i=next++,t=TESTS[i],el=$('#tst'+i),r;if(!el){testStop=true;return;}
+      el.innerHTML='<span class="spin"></span>';
+      try{r=await Promise.race([testOne(t),xSleep(60000).then(function(){throw new Error('dauert zu lange');})]);}catch(e){r='✗ '+errText(e).replace(/^LOGIN:.*/,'nur mit Anmeldung').slice(0,140);}
+      testRes[t[0]]=r;el=$('#tst'+i);if(el){el.textContent=r==='✓'?'✓ geht':r;el.className=r==='✓'?'good':/^–/.test(r)?'':'bad';}
+    }
+  }
+  await Promise.all([run(),run(),run()]);
+  var b=$('#tstrep');if(b)b.hidden=false;
 }
 
 /* ================= App-Update über GitHub ================= */
@@ -3507,7 +3630,7 @@ document.addEventListener('click',async function(e){
   var a=b.dataset.act, i=b.dataset.i!=null?+b.dataset.i:-1;
   switch(a){
     case 'settings':settingsSheet();break;
-    case 'close':if(tgL.step==='busy'||tgL.qrLink){tgL.qrStop=true;}closeSheet();break;
+    case 'close':testStop=true;if(tgL.step==='busy'||tgL.qrLink){tgL.qrStop=true;}closeSheet();break;
     case 'tab-load':go('load');break;
     case 'go':{var u=$('#url');if(u)u.blur();lookup(u?u.value:'');break;}
     case 'paste':{
@@ -3555,7 +3678,7 @@ document.addEventListener('click',async function(e){
     case 'dmgo':dmGo();break;
     case 'dmlookup':{closeSheet();go('load');var lu=$('#url');if(lu)lu.value=dmProbeUrl;lookup(dmProbeUrl);break;}
     case 'dmbrowse':closeSheet();browseSite(dmProbeUrl);break;
-    case 'errbrowse':if(lastWebUrl)browseSite(lastWebUrl.replace(/^http:/i,'https:'));break;
+    case 'errbrowse':if(lastWebUrl)browseSite(plainHttp[lastWebUrl]?lastWebUrl.replace(/^https:/,'http:'):lastWebUrl);break;
     case 'dmpause':L.dmPause({id:b.dataset.k}).catch(function(){});break;
     case 'dmresume':{var rj=dmJobs[b.dataset.k];if(rj&&rj.state==='error'&&/^(401|403|404|410)$/.test(String(rj.code||0))&&rj.type!=='torrent'){dmFresh[rj.id]=0;dmTryFresh(rj).then(function(okf){if(!okf)toast('Keine frische Adresse gefunden. Öffne den Beitrag neu und tippe dort auf Laden.',5000);});dmShow(rj);break;}
       L.dmResume({id:b.dataset.k}).catch(function(err){if(errText(err)==='storage')toast('Erlaube Fox Loader den Speicher.');});break;}
@@ -3611,7 +3734,7 @@ document.addEventListener('click',async function(e){
     case 'pmore':xProfileMore();break;
     case 'ponly':cur.only=b.dataset.k;renderLoad();break;
     case 'pas':cur.as=b.dataset.k;cur.sel={};Object.keys(cur.dl).forEach(function(k){var d=cur.dl[k];if(d&&(d.state==='done'||d.state==='err'))delete cur.dl[k];});renderLoad();break;
-    case 'ptab':if(cur.loading)break;Object.assign(cur,{tab:b.dataset.k,items:[],seen:{},cursor:null,first:null,done:false,err:'',sel:{}});xProfileMore();break;
+    case 'ptab':if(cur.loading)break;Object.assign(cur,{tab:b.dataset.k,items:[],seen:{},cursor:null,first:null,done:false,err:'',sel:{}});await xProfileMore();for(var pt=0;pt<3;pt++){if(cur&&cur.kind==='profile'&&profVisible(cur).length<9&&!cur.done&&!cur.err)await xProfileMore();}break;
     case 'ytlist':{var yl='https://www.youtube.com/playlist?list='+b.dataset.k,yu=$('#url');if(yu)yu.value=yl;lookup(yl);break;}
     case 'subs':saveSubs(i);break;
     case 'tgweb':L.openUrl({url:'https://my.telegram.org/apps'}).catch(function(){});break;
@@ -3634,11 +3757,14 @@ document.addEventListener('click',async function(e){
     case 'pdel':{e.stopPropagation();var dl0=b.dataset.l==='fav'?favs:recent;if(dl0===favs&&favs[i]&&watch[pkey(favs[i])]){delete watch[pkey(favs[i])];watchSave();setTimeout(function(){watchPlan();pfBadge();},0);}dl0.splice(i,1);save(b.dataset.l==='fav'?'fl-favs':'fl-recent',dl0);renderProfiles();break;}
     case 'pfload':pfLoad(b.dataset.k);break;
     case 'site':{var st0=SITES[i];if(st0)browseSite(st0[1]);break;}
-    case 'markopen':if(marks[i])browseSite(marks[i].u.replace(/^http:/i,'https:'));break;
+    case 'markopen':if(marks[i])browseSite(marks[i].u);break;
     case 'siteown':openSheet('<h3>Andere Seite öffnen</h3><input type="text" id="ownurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="z. B. pinterest.com" value="'+esc(load('fl-own',''))+'"><button class="btn pri wide" data-act="ownopen">Öffnen</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
-    case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;ou=ou.replace(/^http:/i,'https:');save('fl-own',ou);closeSheet();browseSite(ou);break;}
+    case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;save('fl-own',ou);closeSheet();browseSite(ou);break;}
     case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in: '+r.folder:'Neue Downloads landen wieder am gewohnten Ort.',5000);loadDirs();settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
     case 'wopen':L.openDir({kind:'video'}).catch(function(err){toast(errText(err));});break;
+    case 'report':reportSheet();break;
+    case 'repcopy':{var rt=$('#reptext');L.copy({text:rt?rt.value:''}).then(function(){toast('Kopiert. Du kannst den Bericht jetzt einfügen.');}).catch(function(err){toast(errText(err));});break;}
+    case 'sitetest':siteTest();break;
     case 'upd':closeSheet();checkUpdate(true);break;
     case 'updgo':doUpdate();break;
   }
