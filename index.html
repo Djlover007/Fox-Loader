@@ -2712,7 +2712,11 @@ function ttUserData(b){var m=String(b||'').match(/<script[^>]+id="__UNIVERSAL_DA
 async function getTtProfile(name,ref){
   var link='https://www.tiktok.com/@'+name,u=null,d=null,why='';
   if(ref&&/^MS4wLj/.test(ref.id||''))return lazyProfile('tiktok',{id:ref.id,handle:name,name:ref.name||name,avatar:ref.avatar||'',link:link});
-  try{d=ttUserData((await get(link,{cookies:true,headers:{'Accept':'text/html,application/xhtml+xml','User-Agent':DESK}})).body);}catch(e){why=errText(e);}
+  for(var v=0;v<2&&!(d&&d.userInfo);v++){
+    if(v)await xSleep(1200);
+    try{var r=await get(link,{cookies:true,headers:{'Accept':'text/html,application/xhtml+xml','User-Agent':DESK}});d=ttUserData(r.body);if(!d)why='Seite '+r.status+' ohne Daten';else if(!d.userInfo)why='Status '+d.statusCode;}catch(e){why=errText(e);}
+    if(d&&d.statusCode===10202)break;
+  }
   if(!d||!d.userInfo){try{d=ttUserData((await L.webFetch({origin:'https://www.tiktok.com',url:link,headers:{'Accept':'text/html'}})).body);}catch(e){why=why||errText(e);}}
   if(d&&d.userInfo&&d.userInfo.user&&d.userInfo.user.secUid){
     u=d.userInfo.user;if(u.privateAccount&&!u.relation)why='privat';
@@ -2720,6 +2724,7 @@ async function getTtProfile(name,ref){
   }
   if(d&&d.statusCode===10202)throw new Error('Das TikTok-Profil @'+name+' gibt es nicht.');
   // Ersatz: TikWM kennt das Profil auch ohne TikTok-Seite
+  flog('TikTok @'+name+': '+why);
   return lazyProfile('tiktok',{id:'',handle:name,name:name,link:link},{wm:true});
 }
 async function ttProfilePage(pr){
@@ -2743,7 +2748,7 @@ async function ttProfilePage(pr){
     if(pr.items.length)throw new Error('TikTok bremst gerade. Versuch es in ein paar Minuten nochmal.');
     pr.wm=true;pr.cursor=null;
   }
-  var w=await getJson('https://www.tikwm.com/api/user/posts?unique_id='+encodeURIComponent(pr.user.handle)+'&count=30&cursor='+(pr.cursor||0));
+  var w=null;try{w=await getJson('https://www.tikwm.com/api/user/posts?unique_id='+encodeURIComponent(pr.user.handle)+'&count=30&cursor='+(pr.cursor||0));}catch(e){w={code:-1,msg:errText(e)};}
   if(!w||w.code!==0||!w.data)throw new Error('TikTok gibt das Profil gerade nicht heraus ('+((w&&w.msg)||'keine Antwort')+').');
   (w.data.videos||[]).forEach(function(v){if(v.author&&v.author.nickname&&pr.user.name===pr.user.handle){pr.user.name=v.author.nickname;pr.user.avatar=v.author.avatar||'';}n+=lazyItem(pr,v.video_id,v.title,v.duration,/^https?:/.test(v.cover||'')?v.cover:'https://www.tikwm.com'+(v.cover||''),'https://www.tiktok.com/@'+pr.user.handle+'/video/'+v.video_id);});
   if(!w.data.hasMore||!n)pr.done=true;pr.cursor=w.data.cursor;
@@ -2850,6 +2855,10 @@ async function vimeoMedia(c){
   for(var i=0;i<ks.length&&!vs.some(function(x){return x.hls;});i++){
     var u=cd[ks[i]].avc_url||cd[ks[i]].url;if(!u)continue;
     try{vs=vs.concat(await hlsVariants(u,hd));}catch(e){why=errText(e);}
+  }
+  if((c.request||{}).drm&&vs.length&&vs[0].hls){
+    var pl='';try{pl=(await get(vs[0].url,{headers:hd})).body||'';}catch(e){}
+    if(/#EXT-X-KEY:METHOD=(?!NONE)/.test(pl))throw new Error('Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.');
   }
   if(!vs.length)throw new Error((c.request||{}).drm||/drm/i.test(JSON.stringify(f).slice(0,3000))?'Dieses Vimeo-Video ist kopiergeschützt.':'Vimeo gibt keine Videodatei heraus'+(why?' ('+why+')':'')+'.');
   var th=v.thumbs||{},im=th['640']||th['960']||th.base||th['1280']||v.thumbnail_url||(v.thumbnail||{}).url||'';
