@@ -345,12 +345,40 @@ final class Store {
         }
     }
 
+    /** Aeltere Handys: hinter der eigenen Dateifreigabe steckt eine normale Datei im Speicher. */
+    static File own(Context c, String uri) {
+        try {
+            Uri u = Uri.parse(uri);
+            List<String> p = u.getPathSegments();
+            if (!(c.getPackageName() + ".foxupdate").equals(u.getAuthority()) || p.size() < 2 || !"ext".equals(p.get(0))) {
+                return null;
+            }
+            File root = Environment.getExternalStorageDirectory().getCanonicalFile();
+            File f = root;
+            for (int i = 1; i < p.size(); i++) {
+                f = new File(f, p.get(i));
+            }
+            f = f.getCanonicalFile();
+            return f.getPath().startsWith(root.getPath() + "/") ? f : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     static void delete(Context c, String uri, String path) throws Exception {
         if (path != null && !path.isEmpty() && new File(path).isFile()) {
             new File(path).delete();
             return;
         }
         if (uri == null || !uri.startsWith("content://")) {
+            return;
+        }
+        File own = own(c, uri);
+        if (own != null) {
+            if (own.exists() && !own.delete()) {
+                throw new Exception("Die Datei l\u00E4sst sich nicht l\u00F6schen");
+            }
+            MediaScannerConnection.scanFile(c, new String[]{own.getPath()}, null, null); // auch aus der Galerie nehmen
             return;
         }
         Uri u = Uri.parse(uri);

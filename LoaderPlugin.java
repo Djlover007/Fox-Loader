@@ -2397,8 +2397,11 @@ public class LoaderPlugin extends Plugin {
         boolean ok = false;
         try {
             Uri u = Uri.parse(call.getString("uri", ""));
-            Cursor cur = getContext().getContentResolver().query(u, null, null, null, null);
-            if (cur != null) {
+            File own = Store.own(getContext(), call.getString("uri", ""));
+            Cursor cur = own != null ? null : getContext().getContentResolver().query(u, null, null, null, null);
+            if (own != null) {
+                ok = own.isFile();
+            } else if (cur != null) {
                 ok = cur.getCount() > 0;
                 cur.close();
             }
