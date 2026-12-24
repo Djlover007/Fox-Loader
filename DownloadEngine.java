@@ -31,9 +31,12 @@ import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -162,6 +165,7 @@ public class DownloadEngine {
         volatile boolean stop = false;
         volatile String stopReason = "";
         Thread runner;
+        final Set<HttpURLConnection> conns = Collections.synchronizedSet(new HashSet<HttpURLConnection>());   // offene Verbindungen
         final AtomicLong live = new AtomicLong(0);
         double speed = 0;
         long lastBytes = -1;
@@ -225,7 +229,8 @@ public class DownloadEngine {
             o.put("meta", meta);
             o.put("headers", headers);
             o.put("cookies", cookies);
-            o.put("state", state);
+            // haelt gerade an: schon als Pause zeigen und merken
+            o.put("state", stop && "run".equals(state) && "pause".equals(stopReason) ? "pause" : state);
             o.put("error", error);
             o.put("note", note);
             o.put("uri", uri);
@@ -502,8 +507,7 @@ public class DownloadEngine {
         synchronized (this) {
             for (Job j : jobs) {
                 if (j.runner != null && "run".equals(j.state) && !j.now) {
-                    j.stopReason = "wait";
-                    j.stop = true;
+                    halt(j, "wait");
                 }
             }
         }
@@ -834,6 +838,35 @@ public class DownloadEngine {
         return null;
     }
 
+    /** Laufenden Download anhalten: offene Verbindungen gleich schliessen, statt auf die naechsten Daten zu warten. */
+    private void halt(Job j, String reason) {
+        j.stopReason = reason;
+        j.stop = true;
+        final List<HttpURLConnection> l;
+        synchronized (j.conns) {
+            l = new ArrayList<>(j.conns);
+        }
+        if (!l.isEmpty()) {
+            new Thread(() -> {
+                for (HttpURLConnection c : l) {
+                    try {
+                        c.disconnect();
+                    } catch (Throwable ignored) {
+                        // war schon zu
+                    }
+                }
+            }).start();
+        }
+    }
+
+    /** Verbindung ist fertig. */
+    private static void bye(Job j, HttpURLConnection c) {
+        if (j != null) {
+            j.conns.remove(c);
+        }
+        c.disconnect();
+    }
+
     public void pause(String id) {
         Job j = find(id);
         if (j == null) {
@@ -844,8 +877,7 @@ public class DownloadEngine {
                 if ("merge".equals(j.state)) {
                     return; // Zusammenfuegen laeuft nur kurz, nicht unterbrechen
                 }
-                j.stopReason = "pause";
-                j.stop = true;
+                halt(j, "pause");
             } else if ("wait".equals(j.state)) {
                 j.state = "pause";
             } else {
@@ -865,6 +897,12 @@ public class DownloadEngine {
             return;
         }
         synchronized (this) {
+            if (j.runner != null && j.stop && "pause".equals(j.stopReason)) {
+                // haelt gerade noch an: danach geht es gleich weiter
+                j.stopReason = "wait";
+                j.now = j.now || now;
+                return;
+            }
             if (!"pause".equals(j.state) && !"error".equals(j.state) && !(now && "wait".equals(j.state))) {
                 return;
             }
@@ -942,8 +980,7 @@ public class DownloadEngine {
         synchronized (this) {
             running = j.runner != null;
             if (running) {
-                j.stopReason = "cancel";
-                j.stop = true;
+                halt(j, "cancel");
             }
         }
         if (!running) {
@@ -1075,28 +1112,33 @@ public class DownloadEngine {
             changed(j);
             DownloadService.done(ctx, j);
         } catch (Throwable e) {
-            String reason = j.stopReason;
-            boolean stopped = j.stop || e instanceof StopEx;
+            boolean weg = false;
             synchronized (this) {
+                String reason = j.stopReason;
+                boolean stopped = j.stop || e instanceof StopEx;
                 j.runner = null;
                 j.speed = 0;
                 j.activeParts = 0;
+                if (stopped && "cancel".equals(reason)) {
+                    weg = true;
+                } else if (stopped && "wait".equals(reason)) {
+                    j.state = "wait";
+                    j.note = "";
+                } else if (stopped) {
+                    j.state = "pause";
+                } else {
+                    j.state = "error";
+                    j.code = e instanceof HttpErr ? ((HttpErr) e).code : 0;
+                    j.error = errText(e);
+                }
             }
-            if (stopped && "cancel".equals(reason)) {
+            if (weg) {
                 discard(j, true);
                 return;
-            } else if (stopped && "wait".equals(reason)) {
-                j.state = "wait";
-                j.note = "";
-            } else if (stopped) {
-                j.state = "pause";
-            } else {
-                j.state = "error";
-                j.code = e instanceof HttpErr ? ((HttpErr) e).code : 0;
-                j.error = errText(e);
             }
             changed(j);
         } finally {
+            j.conns.clear();
             schedule();
         }
     }
@@ -1149,8 +1191,7 @@ public class DownloadEngine {
                         synchronized (DownloadEngine.this) {
                             for (Job j : jobs) {
                                 if (j.runner != null && "run".equals(j.state)) {
-                                    j.stopReason = "wait";
-                                    j.stop = true;
+                                    halt(j, "wait");
                                 }
                             }
                         }
@@ -1281,10 +1322,19 @@ public class DownloadEngine {
             if (range != null) {
                 c.setRequestProperty("Range", range);
             }
-            int code = c.getResponseCode();
+            int code;
+            if (j != null) {
+                j.conns.add(c);
+            }
+            try {
+                code = c.getResponseCode();
+            } catch (Exception e) {
+                bye(j, c);
+                throw e;
+            }
             if (code >= 300 && code < 400 && code != 304) {
                 String loc = c.getHeaderField("Location");
-                c.disconnect();
+                bye(j, c);
                 if (loc == null) {
                     throw new Exception("Weiterleitung ohne Ziel");
                 }
@@ -1425,7 +1475,7 @@ public class DownloadEngine {
             } catch (Exception ignored) {
                 // egal
             }
-            c.disconnect();
+            bye(j, c);
         }
     }
 
@@ -1751,7 +1801,7 @@ public class DownloadEngine {
                 }
             } finally {
                 if (c != null) {
-                    c.disconnect();
+                    bye(j, c);
                 }
             }
         }
@@ -1849,7 +1899,7 @@ public class DownloadEngine {
             in.close();
             return bo.toString("UTF-8") + "\n#URL " + c.getURL().toString();
         } finally {
-            c.disconnect();
+            bye(j, c);
         }
     }
 
@@ -2085,6 +2135,9 @@ public class DownloadEngine {
                 throw s;
             } catch (Exception e) {
                 j.live.addAndGet(-got);
+                if (j.stop) {
+                    throw new StopEx();
+                }
                 if (e instanceof HttpErr) {
                     int code = ((HttpErr) e).code;
                     if (code == 401 || code == 403 || code == 404 || code == 410) {
@@ -2098,7 +2151,7 @@ public class DownloadEngine {
                 Thread.sleep(700L * fails);
             } finally {
                 if (c != null) {
-                    c.disconnect();
+                    bye(j, c);
                 }
             }
         }

@@ -214,7 +214,9 @@ class Engine extends EventEmitter {
     if (j.state === 'wait') { j.state = 'pause'; this.changed(j); }
   }
   resume(id, now) {
-    const j = this.find(id); if (!j || (j.state !== 'pause' && j.state !== 'error' && !(now && j.state === 'wait'))) return;
+    const j = this.find(id); if (!j) return;
+    if (j.rt.running && j.rt.stop && j.rt.reason === 'pause') { j.rt.reason = 'wait'; if (now) j.now = true; return; }   // haelt noch an: danach gleich weiter
+    if (j.state !== 'pause' && j.state !== 'error' && !(now && j.state === 'wait')) return;
     j.state = 'wait'; j.error = ''; j.code = 0; j.note = ''; if (now) j.now = true;
     this.changed(j); this.schedule();
   }
