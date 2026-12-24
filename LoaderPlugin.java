@@ -641,7 +641,7 @@ public class LoaderPlugin extends Plugin {
     /** Abruf mit eigenen Kopfzeilen; auch vom Hintergrund-Auftrag benutzt. */
     static JSObject fetch(JSONObject a) throws Exception {
         String url = a.optString("url", "");
-        if (!url.startsWith("https://")) {
+        if (!(url.startsWith("https://") || url.startsWith("http://"))) {
             throw new Exception("Ungültige Adresse");
         }
         Req r = reqOf(a);
@@ -1263,7 +1263,7 @@ public class LoaderPlugin extends Plugin {
         final String url = call.getString("url", "");
         final boolean adblock = !Boolean.FALSE.equals(call.getBoolean("adblock", true));
         final Activity act = getActivity();
-        if (act == null || url == null || !url.startsWith("https://")) {
+        if (act == null || url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
             call.reject("Ungültige Adresse");
             return;
         }
@@ -1639,7 +1639,7 @@ public class LoaderPlugin extends Plugin {
                                 ? new HlsMediaSource.Factory(hf).createMediaSource(MediaItem.fromUri(url))
                                 : pf.createMediaSource(MediaItem.fromUri(url));
                         String audio = it.isNull("audio") ? "" : it.optString("audio", "");
-                        if (audio.startsWith("https://")) {
+                        if (audio.startsWith("https://") || audio.startsWith("http://")) {
                             src = new MergingMediaSource(src, pf.createMediaSource(MediaItem.fromUri(audio)));
                         }
                         srcs.add(src);
