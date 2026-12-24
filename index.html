@@ -3229,7 +3229,8 @@ function browseGo(r){
 async function browseSite(url){
   if(!L)return;
   try{
-    var r=await L.browse({url:url,adblock:set.adblock!==false,marks:marks});
+    var r=await L.browse({url:url,adblock:set.adblock!==false,marks:marks,sites:SITES.map(function(x){return {t:x[0],u:x[1]};})});
+    if(tab==='load'&&!busy&&!cur)renderLoad();
     await refreshLogins();
     if(r&&r.action==='load')browseGo(r);   // Windows: das Browser-Fenster bleibt offen und meldet sich über das Ereignis „browse“
   }catch(e){toast(errText(e));}
@@ -3237,8 +3238,8 @@ async function browseSite(url){
 if(L){
   try{L.addListener('browse',function(r){refreshLogins();browseGo(r);});}catch(x){}
   try{L.addListener('marks',function(e){if(e&&Array.isArray(e.list)){marks=e.list;save('fl-marks',marks);}});}catch(x){}
+  try{L.addListener('adblock',function(e){set.adblock=!!(e&&e.on);saveSet();});}catch(x){}
   if(WIN){
-    L.addListener('adblock',function(e){set.adblock=!!(e&&e.on);saveSet();});
     L.addListener('goto',function(e){if(e&&e.tab)go(e.tab);});
     L.addListener('note',function(e){if(e&&e.text)toast(e.text,5000);});
   }
@@ -3260,7 +3261,7 @@ function renderLoad(){
     '<div class="inrow"><input type="text" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link einfügen" value="'+esc(val)+'" aria-label="Link zum Beitrag">'+
     '<button class="btn" data-act="paste" aria-label="Aus Zwischenablage einfügen">'+ic('paste')+'</button></div>'+
     '<button class="btn pri wide" data-act="go"'+(busy?' disabled':'')+'>'+(busy?'<span class="spin"></span>Suche Video …':ic('down')+'Laden')+'</button>'+
-    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button></div><small class="hint" style="text-align:center">'+pc('Antippen öffnet die Seite in Fox Loader.','Anklicken öffnet die Seite im Fox-Browser.')+' Video öffnen, dann oben auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
+    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button>'+marks.slice(0,8).map(function(m,i){return '<button data-act="markopen" data-i="'+i+'">★ '+esc(String(m.t||m.u).slice(0,26))+'</button>';}).join('')+'</div><small class="hint" style="text-align:center">'+pc('Antippen öffnet die Seite in Fox Loader.','Anklicken öffnet die Seite im Fox-Browser.')+' Video öffnen, dann oben auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
 
   if(lastErr)h+='<div class="err">'+esc(lastErr)+'</div>'+(lastWebUrl&&!busy?'<button class="btn wide" data-act="errbrowse">'+ic('link')+'Seite im Browser öffnen</button>':'');
   if(needLogin){
@@ -3633,6 +3634,7 @@ document.addEventListener('click',async function(e){
     case 'pdel':{e.stopPropagation();var dl0=b.dataset.l==='fav'?favs:recent;if(dl0===favs&&favs[i]&&watch[pkey(favs[i])]){delete watch[pkey(favs[i])];watchSave();setTimeout(function(){watchPlan();pfBadge();},0);}dl0.splice(i,1);save(b.dataset.l==='fav'?'fl-favs':'fl-recent',dl0);renderProfiles();break;}
     case 'pfload':pfLoad(b.dataset.k);break;
     case 'site':{var st0=SITES[i];if(st0)browseSite(st0[1]);break;}
+    case 'markopen':if(marks[i])browseSite(marks[i].u.replace(/^http:/i,'https:'));break;
     case 'siteown':openSheet('<h3>Andere Seite öffnen</h3><input type="text" id="ownurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="z. B. pinterest.com" value="'+esc(load('fl-own',''))+'"><button class="btn pri wide" data-act="ownopen">Öffnen</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;ou=ou.replace(/^http:/i,'https:');save('fl-own',ou);closeSheet();browseSite(ou);break;}
     case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in: '+r.folder:'Neue Downloads landen wieder am gewohnten Ort.',5000);loadDirs();settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
