@@ -1,0 +1,45 @@
+Android 14 API 34 ABI x86_64
+ok    Neue Version installiert
+
+== Seiten im echten Internet (vom Rechenzentrum aus, manche sperren das)
+  X: ✓  (2 s)
+  TikTok: ✓  (5 s)
+  Instagram: – nur mit Anmeldung  (0 s)
+  Facebook: ✓  (2 s)
+  Reddit: ✗ Reddit antwortet nicht (HTTP 403).  (2 s)
+  YouTube: ✓  (13 s)
+  YouTube-Playlist: ✓  (1 s)
+  Telegram: ✓  (2 s)
+  Vimeo: ✓  (1 s)
+  Pinterest: ✓  (1 s)
+  Twitch: ✓  (1 s)
+  https://www.youtube.com/playlist?list=PLzH6n4zXuckpKAj1_88VS-8Z6yn9zX_P6
+     {"n":"Information Theory & Coding - Professor Brailsford - Computerphile: 5 Beitraege, zuerst: Compression - Computerphile 458","e":"","l":""}
+  https://www.youtube.com/@BlenderStudio
+     {"n":"Blender Studio: 30 Beitraege, zuerst: Western Heavy Metal - Blender Studio Log 34 631","e":"","l":""}
+  https://www.tiktok.com/@tiktok
+     {"n":"TikTok: 15 Beitraege, zuerst: what do a bday invite, restaurant recs and a dad’s business  60","e":"","l":""}
+  https://www.pinterest.com/pinterest/
+     {"n":"Pinterest: 50 Beitraege, zuerst: test 9.88","e":"","l":""}
+  https://www.twitch.tv/twitch/clips
+     {"n":"Twitch: 38 Beitraege, zuerst: I was a youth minister 25","e":"","l":""}
+  https://t.me/telegram
+     {"n":"Telegram News: 16 Beitraege, zuerst: Signed Gifts. You can now add your signature and a comment t 12","e":"","l":""}
+  https://vimeo.com/76979871
+     {"n":null,"e":"Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.","l":""}
+  https://www.youtube.com/watch?v=aqz-KE-bpKQ
+     {"n":"Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film 1080p/720p/480p/360p/240p/144p + MP3/M4A","e":"","l":""}
+  https://x.com/starwars/status/665052190608723968
+     {"n":"A new beginning is coming December 18. Watch the official 60 second #TV spot for #StarWars: #TheForceAwakens.\nhttps://amp.twimg.com/v/93ad3568-03d2-47b9-a57b-624b88693acd ","e":"In diesem Beitrag ist kein Video und kein Bild.","l":""}
+  https://x.com/captainamerica/status/719944021058060289
+     {"n":"@King0fNerd Are you sure you made the right choice? Find out in theaters. 720p/360p/180p","e":"","l":""}
+  https://x.com/historyinmemes/status/1790637656616943991
+     {"n":"One of the most intense moments in history 720p/360p/270p","e":"","l":""}
+  Protokoll: 24.12. 08:19 403 cdn.syndication.twimg.com/tweet-result ~ 24.12. 08:19 403 reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/ ~ 24.12. 08:20 403 reddit.com/comments/6rrwyj.json ~ 24.12. 08:20 403 old.reddit.com/comments/6rrwyj.json ~ 24.12. 08:20 YouTube aqz-KE-bpKQ: VISIONOS 1.02: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.65.10: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.43.32: Melde dich an, damit wir sehen, dass du  · IOS 20.10.4: Melde dich an, damit wir sehen, dass du  · ~ 24.12. 08:20 403 pipedapi.leptons.xyz/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 pipedapi.kavin.rocks/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 yewtu.be/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 403 inv.nadeko.net/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 Netz invidious.privacyredirect.com/api/v1/videos/aqz-KE-bpKQ: Keine Verbindung: Adresse nicht gefunden (kein Internet?) ~ 24.12. 08:20 403 invidious.nerdvpn.de/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 410 pipedapi.adminforge.de/streams/aqz-KE-bpKQ ~ 24.12. 08:20 500 api.piped.private.coffee/streams/aqz-KE-bpKQ ~ 24.12. 08:20 Netz piped-instances.kavin.rocks/: Keine Verbindung: Failed to connect to piped-instances.kavin.rocks/[2603:c022:c000:8132:d8b:17e2:e179:8adb]:443 ~ 24.12. 08:20 Suche vimeo.com/76979871: Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden. ~ 24.12. 08:20 YouTube aqz-KE-bpKQ: VISIONOS 1.02: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.65.10: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.43.32: Melde dich an, damit wir sehen, dass du  · IOS 20.10.4: Melde dich an, damit wir sehen, dass du  · ~ 24.12. 08:20 403 pipedapi.kavin.rocks/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 pipedapi.leptons.xyz/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 yewtu.be/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 Netz invidious.privacyredirect.com/api/v1/videos/aqz-KE-bpKQ: Keine Verbindung: Adresse nicht gefunden (kein Internet?) ~ 24.12. 08:20 403 invidious.nerdvpn.de/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 410 pipedapi.adminforge.de/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 inv.nadeko.net/api/v1/videos/aqz-KE-bpKQ ~ 24.12. 08:20 500 api.piped.private.coffee/streams/aqz-KE-bpKQ ~ 24.12. 08:20 403 cdn.syndication.twimg.com/tweet-result ~ 24.12. 08:20 403 api.vxtwitter.com/Twitter/status/665052190608723968 ~ 24.12. 08:20 403 cdn.syndication.twimg.com/tweet-result ~ 24.12. 08:20 403 cdn.syndication.twimg.com/tweet-result
+  (65 s)
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+  (0 s)
+
+ALLES GUT
