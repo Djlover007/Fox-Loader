@@ -42,6 +42,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Mit dem geheimen Schlüssel signieren
+        env:
+          FOX_SIGN: ${{ secrets.FOX_SIGN }}
+        run: bash signing/fox-sign.sh android/app/build/outputs/apk/debug/app-debug.apk android/app/fox-debug.keystore
       - name: Änderungen sammeln
         run: |
           prev=$(git describe --tags --abbrev=0 --match 'build-*' HEAD 2>/dev/null || true)

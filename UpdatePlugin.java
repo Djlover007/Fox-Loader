@@ -198,6 +198,21 @@ public class UpdatePlugin extends Plugin {
     }
 
     // Prueft die heruntergeladene APK, bevor Android sie oeffnet, und liefert eine klare Fehlermeldung.
+    private static boolean knows(PackageInfo p, Signature old) {
+        if (Build.VERSION.SDK_INT < 28 || p.signingInfo == null || !p.signingInfo.hasPastSigningCertificates()) {
+            return false;
+        }
+        Signature[] h = p.signingInfo.getSigningCertificateHistory();
+        if (h != null) {
+            for (Signature s : h) {
+                if (s.equals(old)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private String check(Context ctx, File f) {
         try {
             PackageManager pm = ctx.getPackageManager();
@@ -216,7 +231,8 @@ public class UpdatePlugin extends Plugin {
             if (Build.VERSION.SDK_INT >= 28 && ai.signingInfo != null && cur.signingInfo != null) {
                 Signature[] a = ai.signingInfo.getApkContentsSigners();
                 Signature[] b = cur.signingInfo.getApkContentsSigners();
-                if (a != null && b != null && a.length > 0 && b.length > 0 && !a[0].equals(b[0])) {
+                // Schluesselwechsel: in der neuen APK steht der alte Schluessel in der Vorgeschichte
+                if (a != null && b != null && a.length > 0 && b.length > 0 && !a[0].equals(b[0]) && !knows(ai, b[0])) {
                     return "Die Signatur passt nicht zur installierten App. Deinstalliere Fox Loader einmal und installiere die neue Version.";
                 }
             }
