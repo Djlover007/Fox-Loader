@@ -13,7 +13,7 @@ module.exports = async function (x) {
   const res = [], t0 = Date.now(), shots = process.env.FOX_SHOTS || ''; let bad = 0;
   const ok = (n, c, d) => { res.push((c ? 'ok    ' : 'FEHLT ') + n + (d !== undefined && d !== '' ? '  | ' + String(d).slice(0, 220) : '')); if (!c) bad++; if (process.env.FOX_LIVE) console.log(res[res.length - 1]); };
   const end = () => { res.push((bad ? bad + ' FEHLER' : 'ALLES GUT') + ' nach ' + Math.round((Date.now() - t0) / 1000) + ' s'); fs.writeFileSync(x.out, JSON.stringify(res, null, 1)); x.app.exit(bad ? 1 : 0); };
-  const kill = setTimeout(() => { ok('Zeit', false, 'abgelaufen'); end(); }, 170000);
+  const kill = setTimeout(() => { ok('Zeit', false, 'abgelaufen'); end(); }, process.env.FOX_EXTRA ? 900000 : 170000);
   const shot = async (n, wc) => { if (!shots) return; try { const im = await wc.capturePage(); fs.writeFileSync(path.join(shots, n + '.png'), im.toPNG()); } catch (e) { console.log('shot', n, e.message); } };
   const until = async (f, ms, step) => { const e = Date.now() + (ms || 20000); for (;;) { let v = null; try { v = await f(); } catch (er) { v = null; } if (v) return v; if (Date.now() > e) return null; await sleep(step || 100); } };
   try {
