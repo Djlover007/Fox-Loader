@@ -1,0 +1,50 @@
+Android 14 API 34 ABI x86_64
+ok    Neue Version installiert
+
+== Browser
+ok    Seite offen  | ✕ | example.com | ☆ | Example Domain | This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد علي
+ok    Adresszeile  | example.com
+ok    ganze Adresse beim Antippen  | https://example.com/
+ok    Testseite  | ✕ | http://10.0.2.2:8123/seite | ☆ | Fuchs Testseite | Hallo Fuchs | Zweite Seite | Zweite Seite |     | Datei holen | Datei holen | Notiz holen | Notiz holen |     | Magnet | Magnet | Rahmen | Rahmen | unten | 🎬 2 | ‹ | › | ↻ | 1 | 🛡 2 | ☰ | ↓ Laden
+ok    Video-Knopf  | 🎬 2
+ok    Werbung gezaehlt  | 🛡 2
+ok    Lesezeichen in der App  | [{"t":"Fuchs Testseite","u":"http://10.0.2.2:8123/seite"}]
+ok    Stern gefuellt
+ok    zweites Lesezeichen
+ok    Startseite  | ✕ | Adresse oder Suche | ☆ | Neuer Tab | Wohin? | X X | X | X | T TikTok | T | TikTok | I Instagram | I | Instagram | F Facebook | F | Facebook | R Reddit | R | Reddit | Y YouTube | Y | YouTube | T Telegram | T | Telegram | P Pinterest | P | Pinterest | V Vimeo | V | Vimeo | T Twitch | T | Twitch | 
+ok    Adresse leer  | Adresse oder Suche
+ok    ueber Lesezeichen geoeffnet
+ok    Adresse passt  | http://10.0.2.2:8123/neu
+ok    zurueck zur Startseite  | ✕ | Adresse oder Suche | ☆ | Neuer Tab | Wohin? | X X | X | X | T TikTok | T | TikTok | I Instagram | I | Instagram | F Facebook | F | Facebook | R Reddit | R | Reddit | Y YouTube | Y | YouTube | T Telegram | T | Telegram | P Pinterest | P | Pinterest | V Vimeo | V | Vimeo | T Twitch | T | Twitch | 
+ok    Vor
+ok    zwei Tabs  | 2
+ok    anderer Tab, Adresse passt  | http://10.0.2.2:8123/seite
+ok    Adresszeile ohne Fokus
+ok    Werbeblocker aus
+ok    Schild aus
+ok    Werbeblocker an
+ok    Liste der Videos  | Gefundene Videos (2) | 📺  Stream (beste Qualität) | Antippen zum Laden · 10.0.2.2 | 🎬  full.mp4 | Antippen zum Laden · 10.0.2.2
+ok    Video landet in der Liste  | {"t":1798100533590,"jid":"j1798100532591_1","dk":"","p":"web","uri":"content://media/external_primary/video/media/1000000033","mime":"video/mp4","size":3986927,"thumb":"","kind":"video","q":"","name":"Fuchs Testseite.mp4","handle":"","text":"","link":"http://10.0.2.2:8123/seite"}
+ok    richtige Datei  | /storage/emulated/0/Movies/Fox Loader/Fuchs Testseite.mp4
+ok    Datei-Link  | {"t":1798100537548,"jid":"j1798100537329_2","dk":"","p":"web","uri":"content://media/external_primary/downloads/1000000035","mime":"application/zip","size":300000,"thumb":"","kind":"file","q":"","name":"Grüße Paket.zip","handle":"","text":"","link":"http://10.0.2.2:8123/seite"}
+ok    Datei aus der Seite selbst  | {"t":1798100540022,"jid":"b1798100540014","dk":"","p":"web","uri":"content://media/external_primary/downloads/1000000036","mime":"text/plain","size":11,"thumb":"","kind":"file","q":"","name":"notiz.txt","handle":"","text":"","link":""}
+ok    Inhalt stimmt  | /storage/emulated/0/Download/Fox Loader/notiz.txt
+ok    Neuer Tab ueber langes Druecken
+ok    drei Tabs
+ok    Schliessen-Knoepfe  | 3
+ok    ein Tab zu
+ok    Tippen in der Seite
+ok    Feld sichtbar ueber der Tastatur  | {"b":394.2381114959717,"h":412.19049072265625}
+ok    Zurueck-Taste geht eine Seite zurueck
+ok    Laden schliesst den Browser  | {"action":"load","url":"http://10.0.2.2:8123/seite","ref":""}
+ok    Tabs noch da  | 3
+ok    Schliessen
+ok    Tabs nach Neustart (nur https)  | 2
+ok    Seite uebernommen, Video gefunden  | {"m":["video http://10.0.2.2:8123/full.mp4"],"e":""}
+  (229 s)
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+  (0 s)
+
+ALLES GUT

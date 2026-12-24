@@ -1,0 +1,1151 @@
+12-24 08:19:49.377  1049  1049 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:19:49.385  1049  1360 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:19:49.433   516  1839 V SplashScreenExceptionList: SplashScreen checking exception for package de.foxloader.app (target sdk:34) -> false
+12-24 08:19:49.434   516  1839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 08:19:49.435   833   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@4a6829a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=53064 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3ccb7cb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{2c4ba8 de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:19:49.452   516   547 I ActivityManager: Start proc 2543:de.foxloader.app/u0a141 for next-top-activity {de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:19:49.453   516  2417 D CoreBackPreview: Window{2b845ce u0 Splash Screen de.foxloader.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c26ca85, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:49.479  2543  2543 I e.foxloader.app: Late-enabling -Xcheck:jni
+12-24 08:19:49.525  2543  2543 I e.foxloader.app: Using CollectorTypeCC GC.
+12-24 08:19:49.526  2543  2543 W e.foxloader.app: Unexpected CPU variant for x86: x86_64.
+12-24 08:19:49.526  2543  2543 W e.foxloader.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 08:19:49.568  2543  2543 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:19:49.568  2543  2543 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:19:49.632   516   535 V WindowManager: Sent Transition #9 createdAt=12-24 08:19:49.430 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=53064 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ffd448a Task{9ace34 #8 type=standard A=10141:de.foxloader.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{6746afb de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:19:49.632   516   535 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ffd448a Task{9ace34 #8 type=standard A=10141:de.foxloader.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x4fd042c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{14c3718 Task{1390f2a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdbbe031 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 08:19:49.801  2543  2543 D nativeloader: Configuring clns-6 for other apk /data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/lib/x86_64:/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.foxloader.app
+12-24 08:19:49.816  2543  2543 V GraphicsEnvironment: ANGLE GameManagerService for de.foxloader.app: false
+12-24 08:19:49.816  2543  2543 V GraphicsEnvironment: de.foxloader.app is not listed in per-application setting
+12-24 08:19:49.824  2543  2543 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:19:49.880  2543  2543 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-24 08:19:49.880  2543  2543 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:19:49.962  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+12-24 08:19:49.962  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{7300a06 com.android.cts.priv.ctsshim/10136} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{92648c7 com.android.uwb.resources/10120} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{63cef4 com.android.internal.display.cutout.emulation.corner/10032} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{845a61d com.android.internal.display.cutout.emulation.double/10007} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{5b2c092 com.android.healthconnect.controller/10126} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{6b4aa63 com.android.health.connect.backuprestore/10127} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{268e660 com.android.internal.systemui.navbar.gestural_wide_back/10045} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{b1b8719 com.android.virtualmachine.res/10138} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{43853de com.android.carrierconfig.auto_generated_rro_vendor__/10051} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{13d89bf com.android.systemui.emulation.pixel_3_xl/10015} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{fe6088c com.android.systemui.emulation.pixel_4_xl/10039} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{3d47bd5 com.android.systemui.emulation.pixel_fold/10013} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{af1cfea com.android.htmlviewer/10090} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{f4b02db com.android.quicksearchbox/10105} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e312178 com.android.federatedcompute.services/10140} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{dee0051 com.android.networkstack.tethering.emulator/10036} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{21500b6 com.android.internal.emulation.pixel_3a_xl/10011} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{becf1b7 com.android.internal.emulation.pixel_6_pro/10010} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{12dd24 com.android.internal.emulation.pixel_7_pro/10040} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{541508d com.android.internal.emulation.pixel_8_pro/10026} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{d687242 com.android.internal.emulation.pixel_3a/10047} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{954f253 com.android.internal.emulation.pixel_4a/10000} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{a32a790 com.android.internal.emulation.pixel_6a/10044} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{fff6889 com.android.internal.emulation.pixel_7a/10029} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{48f708e com.android.safetycenter.resources/10129} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{13260af com.android.simappdialog/10077} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{242acbc com.android.connectivity.resources/10134} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{c6d0445 com.android.internal.display.cutout.emulation.hole/10016} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{416079a com.android.internal.display.cutout.emulation.tall/10038} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{ece58cb com.android.modulemetadata/10099} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{4ebd8a8 com.android.internal.systemui.navbar.threebutton/10034} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e5e9fc1 com.android.wifi.dialog/10124} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{33d0366 com.android.contacts/10096} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{ee7b6a7 com.android.camera2/10102} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e79d754 com.android.launcher3/10112} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{87476fd com.android.systemui.auto_generated_rro_vendor__/10055} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{a85eff2 com.android.internal.systemui.navbar.twobutton/10027} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{14f1643 com.android.settings.intelligence/10093} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{24714c0 com.android.calendar/10101} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{d1685f9 com.android.internal.systemui.navbar.gestural_extra_wide_back/10009} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{6ff193e com.android.systemui.emulation.pixel_3/10048} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{842d39f com.android.systemui.emulation.pixel_4/10049} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{ce8bcec com.android.systemui.emulation.pixel_5/10046} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{33088b5 com.android.systemui.emulation.pixel_6/10030} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{64f8b4a com.android.systemui.emulation.pixel_7/10033} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{18b0abb com.android.systemui.emulation.pixel_8/10043} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{d1abbd8 com.android.printspooler/10078} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{aadfb31 com.android.dreams.basic/10086} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{7831216 com.android.rkpdapp/10122} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{5559797 com.android.internal.emulation.pixel_3/10008} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{f6bbd84 com.android.internal.emulation.pixel_4/10019} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{cb6196d com.android.internal.emulation.pixel_5/10006} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{c9639a2 com.android.internal.emulation.pixel_6/10014} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{6d21633 com.android.internal.emulation.pixel_7/10002} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{8a92df0 com.android.internal.emulation.pixel_8/10001} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{3a7df69 com.android.musicfx/10075} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{8c24dee com.android.providers.settings.auto_generated_rro_vendor__/10056} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{28de28f com.android.printservice.recommendation/10080} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{b0b391c com.android.dialer/10095} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{6d60925 com.android.wifi.resources/10123} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{7895afa com.android.theme.font.notoserifsource/10031} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{69018ab com.android.internal.display.cutout.emulation.waterfall/10042} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{220cb08 com.android.nearby.halfsheet/10135} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{60312a1 com.android.inputmethod.latin/10108} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{8822cc6 com.android.internal.systemui.navbar.transparent/10035} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{359487 com.android.systemui.emulation.pixel_3a_xl/10025} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{17b8fb4 com.android.systemui.emulation.pixel_6_pro/10050} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{9d37dd com.android.systemui.emulation.pixel_7_pro/10017} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{be44f52 com.android.systemui.emulation.pixel_8_pro/10020} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{bccf223 com.android.dreams.phototable/10097} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{21bf320 com.android.providers.partnerbookmarks/10084} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{4ba74d9 com.android.wallpaper.livepicker/10068} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{bd40e9e com.android.cellbroadcastreceiver.module/10133} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{1f28d7f com.android.phone.auto_generated_rro_vendor__/10053} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{a9d214c com.android.apps.tag/10072} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{1d48595 com.android.imsserviceentitlement/10094} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e6e76aa com.android.internal.emulation.pixel_2_xl/10041} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{eac829b com.android.internal.emulation.pixel_3_xl/10005} BLOCKED
+12-24 08:19:49.985   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e210638 com.android.internal.emulation.pixel_4_xl/10004} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{b44e611 com.android.internal.emulation.pixel_fold/10037} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{c955376 com.android.bookmarkprovider/10091} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e46ad77 com.android.systemui.emulation.pixel_3a/10021} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{dfc4de4 com.android.systemui.emulation.pixel_4a/10018} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{680d24d com.android.systemui.emulation.pixel_6a/10024} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{97b3102 com.android.systemui.emulation.pixel_7a/10028} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{566f70a com.android.cts.ctsshim/10137} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{beeaa13 com.android.connectivity.resources.goldfish.overlay/10054} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{a226450 com.android.music/10103} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{1154649 com.android.hotspot2.osulogin/10125} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{6ef5b4e com.android.internal.systemui.navbar.gestural/10012} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{e0fd46f com.android.deskclock/10106} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{c51757c com.android.bluetoothmidiservice/10087} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{a62fe05 com.android.wallpaperpicker/10098} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{269de5a com.android.captiveportallogin/10079} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{c6f488b com.android.internal.systemui.navbar.gestural_narrow_back/10003} BLOCKED
+12-24 08:19:49.986   516   626 I AppsFilter: interaction: PackageSetting{df51ce1 de.foxloader.app/10141} -> PackageSetting{9fe6d68 android.auto_generated_rro_vendor__/10052} BLOCKED
+12-24 08:19:49.993  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 08:19:49.993  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 08:19:49.993  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 08:19:49.993  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:19:49.993  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:19:50.001  2543  2574 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed_new"
+12-24 08:19:50.001  2543  2574 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed"
+12-24 08:19:50.010   516   547 I ActivityManager: Start proc 2575:com.android.webview:webview_service/u0a104 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 08:19:50.028   516   626 I ActivityManager: Start proc 2577:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {de.foxloader.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 08:19:50.036  2577  2577 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 08:19:50.059   516   532 D ConnectivityService: requestNetwork for uid/pid:10141/2543 activeRequest: null callbackRequest: 51 [NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:19:50.060   516   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.060   516   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.060   516   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.060   516   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.071  2543  2590 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.foxloader.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 08:19:50.071  2543  2590 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 08:19:50.071  2543  2592 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 08:19:50.072  2543  2620 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 08:19:50.075   516   547 I ActivityManager: Start proc 2629:com.android.webview:webview_apk/u0a104 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-24 08:19:50.087  2543  2543 D Capacitor: Starting BridgeActivity
+12-24 08:19:50.103  2543  2543 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:19:50.107  2543  2543 D Capacitor: Registering plugin instance: WebView
+12-24 08:19:50.111  2543  2543 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:19:50.114  2543  2543 D Capacitor: Registering plugin instance: Loader
+12-24 08:19:50.139   516   532 D ConnectivityService: requestNetwork for uid/pid:10141/2543 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:19:50.140  2543  2543 D Capacitor: Registering plugin instance: Updater
+12-24 08:19:50.141   516   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.141   516   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.141   516   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.141   516   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:50.161  2543  2543 W Capacitor: Unable to read file at path public/plugins
+12-24 08:19:50.164  2543  2543 D Capacitor: Loading app at https://localhost
+12-24 08:19:50.180  2543  2543 D Capacitor: App started
+12-24 08:19:50.182  2543  2543 D Capacitor: App resumed
+12-24 08:19:50.196  2543  2588 D Capacitor: Handling local request: https://localhost/
+12-24 08:19:50.233   516   532 D CoreBackPreview: Window{baecba6 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e36ca18, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:50.328  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:19:50.459   516   535 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:19:50.460   516   535 I ActivityTaskManager: Displayed de.foxloader.app/.MainActivity for user 0: +1s30ms
+12-24 08:19:50.506   516   532 W InputManager-JNI: Input channel object '2b845ce Splash Screen de.foxloader.app (client)' was disposed without first being removed with the input manager!
+12-24 08:19:50.506   516  1839 D CoreBackPreview: Window{2b845ce u0 Splash Screen de.foxloader.app EXITING}: Setting back callback null
+12-24 08:19:50.519   516   532 I ImeTracker: de.foxloader.app:38dd50fa: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:19:50.519   516   532 I ImeTracker: de.foxloader.app:38dd50fa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:19:50.751  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224741, pluginId: Loader, methodName: addListener
+12-24 08:19:50.752  2543  2543 V Capacitor: callback: 106224741, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:19:50.752  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224742, pluginId: Loader, methodName: addListener
+12-24 08:19:50.752  2543  2543 V Capacitor: callback: 106224742, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:19:50.753  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224743, pluginId: Loader, methodName: addListener
+12-24 08:19:50.753  2543  2543 V Capacitor: callback: 106224743, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:19:50.753  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224744, pluginId: Loader, methodName: addListener
+12-24 08:19:50.753  2543  2543 V Capacitor: callback: 106224744, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:19:50.754  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224745, pluginId: Loader, methodName: dirs
+12-24 08:19:50.754  2543  2543 V Capacitor: callback: 106224745, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:19:50.754  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224746, pluginId: Loader, methodName: addListener
+12-24 08:19:50.754  2543  2543 V Capacitor: callback: 106224746, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:19:50.755  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224747, pluginId: Loader, methodName: addListener
+12-24 08:19:50.755  2543  2543 V Capacitor: callback: 106224747, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:19:50.756  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224748, pluginId: Loader, methodName: addListener
+12-24 08:19:50.756  2543  2543 V Capacitor: callback: 106224748, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:19:50.756  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224749, pluginId: Loader, methodName: addListener
+12-24 08:19:50.756  2543  2543 V Capacitor: callback: 106224749, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:19:50.757  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224750, pluginId: Loader, methodName: addListener
+12-24 08:19:50.757  2543  2543 V Capacitor: callback: 106224750, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:19:50.757  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224751, pluginId: Loader, methodName: dmConfig
+12-24 08:19:50.759  2543  2543 V Capacitor: callback: 106224751, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:19:50.760  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224752, pluginId: Loader, methodName: dmList
+12-24 08:19:50.760  2543  2543 V Capacitor: callback: 106224752, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:19:50.762  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224753, pluginId: Loader, methodName: logins
+12-24 08:19:50.762  2543  2543 V Capacitor: callback: 106224753, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:19:50.763  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224754, pluginId: Loader, methodName: addListener
+12-24 08:19:50.763  2543  2543 V Capacitor: callback: 106224754, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:19:50.763  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224755, pluginId: Loader, methodName: getShared
+12-24 08:19:50.763  2543  2543 V Capacitor: callback: 106224755, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:19:50.782  2543  2543 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:19:52.655  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224756, pluginId: Loader, methodName: clip
+12-24 08:19:52.655  2543  2543 V Capacitor: callback: 106224756, pluginId: Loader, methodName: clip, methodData: {}
+12-24 08:19:52.680  2543  2590 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:19:52.920  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224757, pluginId: Loader, methodName: addListener
+12-24 08:19:52.920  2543  2543 V Capacitor: callback: 106224757, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:19:53.754  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224758, pluginId: Updater, methodName: info
+12-24 08:19:53.754  2543  2543 V Capacitor: callback: 106224758, pluginId: Updater, methodName: info, methodData: {}
+12-24 08:19:54.658  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224759, pluginId: Loader, methodName: browse
+12-24 08:19:54.659  2543  2543 V Capacitor: callback: 106224759, pluginId: Loader, methodName: browse, methodData: {"url":"https:\/\/example.com\/","adblock":true,"marks":[],"sites":[{"t":"X","u":"https:\/\/x.com\/"},{"t":"TikTok","u":"https:\/\/www.tiktok.com\/"},{"t":"Instagram","u":"https:\/\/www.instagram.com\/"},{"t":"Facebook","u":"https:\/\/m.facebook.com\/"},{"t":"Reddit","u":"https:\/\/www.reddit.com\/"},{"t":"YouTube","u":"https:\/\/m.youtube.com\/"},{"t":"Telegram","u":"https:\/\/t.me\/s\/telegram"},{"t":"Pinterest","u":"https:\/\/www.pinterest.com\/"},{"t":"Vimeo","u":"https:\/\/vimeo.com\/watch"},{"t":"Twitch","u":"https:\/\/m.twitch.tv\/"},{"t":"XNXX","u":"https:\/\/www.xnxx.com\/"},{"t":"XVideos","u":"https:\/\/www.xvideos.com\/"}]}
+12-24 08:19:54.664  2543  2714 I CapacitorCookies: Getting cookies at: 'https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts'
+12-24 08:19:54.715   516   626 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b5eb5fa, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:54.752  2715  2715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:19:54.755  2715  2715 I AndroidRuntime: Using default boot image
+12-24 08:19:54.755  2715  2715 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:19:54.840  2715  2715 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:19:54.908  2715  2715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:19:54.990  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:19:55.150   516   626 I ImeTracker: de.foxloader.app:2ad5fbfc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:19:55.150   516   626 I ImeTracker: de.foxloader.app:2ad5fbfc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:19:55.812  2543  2743 D ProfileInstaller: Installing profile for de.foxloader.app
+12-24 08:19:56.689  2715  2715 D AndroidRuntime: Shutting down VM
+12-24 08:19:57.560  2748  2748 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:19:57.562  2748  2748 I AndroidRuntime: Using default boot image
+12-24 08:19:57.562  2748  2748 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:19:57.601  2748  2748 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:19:57.622  2748  2748 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:19:58.654  2748  2748 D AndroidRuntime: Shutting down VM
+12-24 08:19:59.733  2770  2770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:19:59.735  2770  2770 I AndroidRuntime: Using default boot image
+12-24 08:19:59.735  2770  2770 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:19:59.774  2770  2770 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:19:59.796  2770  2770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:19:59.883  1049  1049 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:19:59.893  1049  1360 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:20:00.825  2770  2770 D AndroidRuntime: Shutting down VM
+12-24 08:20:01.700  2787  2787 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:01.702  2787  2787 I AndroidRuntime: Using default boot image
+12-24 08:20:01.702  2787  2787 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:01.742  2787  2787 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:01.762  2787  2787 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:02.786  2787  2787 D AndroidRuntime: Shutting down VM
+12-24 08:20:03.654  2804  2804 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:03.656  2804  2804 I AndroidRuntime: Using default boot image
+12-24 08:20:03.657  2804  2804 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:03.698  2804  2804 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:03.719  2804  2804 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:04.751  2804  2804 D AndroidRuntime: Shutting down VM
+12-24 08:20:05.590  2543  2543 I ImeTracker: de.foxloader.app:509341a5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:20:05.744   516   626 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1147a8a, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:06.355  2543  2543 I ImeTracker: de.foxloader.app:509341a5: onShown
+12-24 08:20:07.238  2841  2841 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:07.241  2841  2841 I AndroidRuntime: Using default boot image
+12-24 08:20:07.241  2841  2841 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:07.283  2841  2841 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:07.305  2841  2841 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:08.350  2841  2841 D AndroidRuntime: Shutting down VM
+12-24 08:20:09.217  2858  2858 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:09.219  2858  2858 I AndroidRuntime: Using default boot image
+12-24 08:20:09.219  2858  2858 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:09.259  2858  2858 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:09.279  2858  2858 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:10.308  2858  2858 D AndroidRuntime: Shutting down VM
+12-24 08:20:12.448  2543  2543 I ImeTracker: de.foxloader.app:1599ff: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:20:12.492   516   902 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fcb29de, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:12.619  2887  2887 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:12.624  2887  2887 I AndroidRuntime: Using default boot image
+12-24 08:20:12.624  2887  2887 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:12.742  2887  2887 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:12.782  2887  2887 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:12.893  2543  2543 I ImeTracker: de.foxloader.app:98c69e15: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:20:12.894   516  2417 I ImeTracker: de.foxloader.app:98c69e15: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:12.908  2543  2543 I ImeTracker: de.foxloader.app:1599ff: onHidden
+12-24 08:20:14.098  2887  2887 D AndroidRuntime: Shutting down VM
+12-24 08:20:15.279  2905  2905 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:15.282  2905  2905 I AndroidRuntime: Using default boot image
+12-24 08:20:15.282  2905  2905 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:15.333  2905  2905 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:15.355  2905  2905 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:16.404  2905  2905 D AndroidRuntime: Shutting down VM
+12-24 08:20:16.761  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@de.foxloader.app>
+12-24 08:20:17.271  2923  2923 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:17.274  2923  2923 I AndroidRuntime: Using default boot image
+12-24 08:20:17.274  2923  2923 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:17.314  2923  2923 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:17.336  2923  2923 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:18.368  2923  2923 D AndroidRuntime: Shutting down VM
+12-24 08:20:22.939  2945  2945 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:22.942  2945  2945 I AndroidRuntime: Using default boot image
+12-24 08:20:22.942  2945  2945 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:22.985  2945  2945 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:23.006  2945  2945 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:23.233  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.foxloader.app>
+12-24 08:20:24.049  2945  2945 D AndroidRuntime: Shutting down VM
+12-24 08:20:24.921  2962  2962 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:24.924  2962  2962 I AndroidRuntime: Using default boot image
+12-24 08:20:24.924  2962  2962 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:24.964  2962  2962 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:24.985  2962  2962 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:26.022  2962  2962 D AndroidRuntime: Shutting down VM
+12-24 08:20:26.893  2979  2979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:26.896  2979  2979 I AndroidRuntime: Using default boot image
+12-24 08:20:26.896  2979  2979 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:26.937  2979  2979 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:26.959  2979  2979 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:27.995  2979  2979 D AndroidRuntime: Shutting down VM
+12-24 08:20:28.849  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event marks
+12-24 08:20:29.606  3007  3007 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:29.608  3007  3007 I AndroidRuntime: Using default boot image
+12-24 08:20:29.608  3007  3007 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:29.650  3007  3007 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:29.672  3007  3007 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:30.709  3007  3007 D AndroidRuntime: Shutting down VM
+12-24 08:20:31.330   516   626 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@178b18c
+12-24 08:20:31.595  3024  3024 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:31.598  3024  3024 I AndroidRuntime: Using default boot image
+12-24 08:20:31.598  3024  3024 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:31.638  3024  3024 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:31.659  3024  3024 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:32.691  3024  3024 D AndroidRuntime: Shutting down VM
+12-24 08:20:33.531  2543  2543 I ImeTracker: de.foxloader.app:b9504db6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:20:33.570   516   531 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ecff18e, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:33.669  2543  2543 I ImeTracker: de.foxloader.app:b9504db6: onShown
+12-24 08:20:35.249  2543  2543 I ImeTracker: de.foxloader.app:99539da8: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:20:35.318   516  2345 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6dd4bfd, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:35.507  3058  3058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:35.515  3058  3058 I AndroidRuntime: Using default boot image
+12-24 08:20:35.515  3058  3058 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:35.614  3058  3058 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:35.711  3058  3058 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:35.809  2543  2543 I ImeTracker: de.foxloader.app:b35d4fdb: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:20:35.809   516  1530 I ImeTracker: de.foxloader.app:b35d4fdb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:35.810  2543  2543 I ImeTracker: de.foxloader.app:99539da8: onHidden
+12-24 08:20:36.891  3058  3058 D AndroidRuntime: Shutting down VM
+12-24 08:20:38.061  3076  3076 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:38.064  3076  3076 I AndroidRuntime: Using default boot image
+12-24 08:20:38.064  3076  3076 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:38.106  3076  3076 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:38.127  3076  3076 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:39.154  3076  3076 D AndroidRuntime: Shutting down VM
+12-24 08:20:40.025  3093  3093 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:40.028  3093  3093 I AndroidRuntime: Using default boot image
+12-24 08:20:40.028  3093  3093 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:40.069  3093  3093 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:40.090  3093  3093 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:41.121  3093  3093 D AndroidRuntime: Shutting down VM
+12-24 08:20:41.964  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event marks
+12-24 08:20:42.789  3123  3123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:42.792  3123  3123 I AndroidRuntime: Using default boot image
+12-24 08:20:42.792  3123  3123 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:42.857  3123  3123 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:42.885  3123  3123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:43.934  3123  3123 D AndroidRuntime: Shutting down VM
+12-24 08:20:44.330   516  1839 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@88c16e4
+12-24 08:20:45.304  3140  3140 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:45.307  3140  3140 I AndroidRuntime: Using default boot image
+12-24 08:20:45.307  3140  3140 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:45.349  3140  3140 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:45.370  3140  3140 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:46.051  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.foxloader.app>
+12-24 08:20:46.414  3140  3140 D AndroidRuntime: Shutting down VM
+12-24 08:20:47.269   516  1530 D CoreBackPreview: Window{69b058b u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@23dbdbd, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:47.338   516  1530 I ImeTracker: de.foxloader.app:2c24c3c7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:20:47.338   516  1530 I ImeTracker: de.foxloader.app:2c24c3c7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:48.621  3168  3168 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:48.624  3168  3168 I AndroidRuntime: Using default boot image
+12-24 08:20:48.624  3168  3168 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:48.669  3168  3168 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:48.691  3168  3168 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:49.710  3168  3168 D AndroidRuntime: Shutting down VM
+12-24 08:20:50.554   516  1530 D CoreBackPreview: Window{69b058b u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:20:50.555   516   591 W InputManager-JNI: Input channel object '69b058b de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:20:50.617   516  1530 I ImeTracker: de.foxloader.app:308cfde6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:20:50.617   516  1530 I ImeTracker: de.foxloader.app:308cfde6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:50.632  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:20:51.307  3195  3195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:51.310  3195  3195 I AndroidRuntime: Using default boot image
+12-24 08:20:51.310  3195  3195 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:51.351  3195  3195 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:51.373  3195  3195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:52.618  3195  3195 D AndroidRuntime: Shutting down VM
+12-24 08:20:53.489  3212  3212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:53.492  3212  3212 I AndroidRuntime: Using default boot image
+12-24 08:20:53.492  3212  3212 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:53.535  3212  3212 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:53.557  3212  3212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:54.607  3212  3212 D AndroidRuntime: Shutting down VM
+12-24 08:20:56.186  3234  3234 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:56.189  3234  3234 I AndroidRuntime: Using default boot image
+12-24 08:20:56.189  3234  3234 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:56.233  3234  3234 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:56.255  3234  3234 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:57.305  3234  3234 D AndroidRuntime: Shutting down VM
+12-24 08:20:58.174  3251  3251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:58.177  3251  3251 I AndroidRuntime: Using default boot image
+12-24 08:20:58.177  3251  3251 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:58.218  3251  3251 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:58.239  3251  3251 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:59.296  3251  3251 D AndroidRuntime: Shutting down VM
+12-24 08:21:00.168  3268  3268 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:00.170  3268  3268 I AndroidRuntime: Using default boot image
+12-24 08:21:00.170  3268  3268 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:00.211  3268  3268 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:00.232  3268  3268 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:01.277  3268  3268 D AndroidRuntime: Shutting down VM
+12-24 08:21:02.109  2543  2543 W e.foxloader.app: Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (unsupported, reflection, allowed)
+12-24 08:21:02.865  3290  3290 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:02.868  3290  3290 I AndroidRuntime: Using default boot image
+12-24 08:21:02.868  3290  3290 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:02.911  3290  3290 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:02.932  3290  3290 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:03.961  3290  3290 D AndroidRuntime: Shutting down VM
+12-24 08:21:04.832  3308  3308 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:04.835  3308  3308 I AndroidRuntime: Using default boot image
+12-24 08:21:04.835  3308  3308 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:04.876  3308  3308 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:04.898  3308  3308 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:05.921  3308  3308 D AndroidRuntime: Shutting down VM
+12-24 08:21:06.789  3326  3326 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:06.792  3326  3326 I AndroidRuntime: Using default boot image
+12-24 08:21:06.792  3326  3326 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:06.833  3326  3326 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:06.856  3326  3326 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:07.899  3326  3326 D AndroidRuntime: Shutting down VM
+12-24 08:21:08.768  3343  3343 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:08.771  3343  3343 I AndroidRuntime: Using default boot image
+12-24 08:21:08.771  3343  3343 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:08.812  3343  3343 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:08.833  3343  3343 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:09.868  3343  3343 D AndroidRuntime: Shutting down VM
+12-24 08:21:11.456  3370  3370 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:11.459  3370  3370 I AndroidRuntime: Using default boot image
+12-24 08:21:11.459  3370  3370 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:11.501  3370  3370 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:11.523  3370  3370 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:12.575  3370  3370 D AndroidRuntime: Shutting down VM
+12-24 08:21:13.446  3387  3387 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:13.449  3387  3387 I AndroidRuntime: Using default boot image
+12-24 08:21:13.449  3387  3387 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:13.491  3387  3387 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:13.513  3387  3387 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:14.542  3387  3387 D AndroidRuntime: Shutting down VM
+12-24 08:21:15.626  3408  3408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:15.629  3408  3408 I AndroidRuntime: Using default boot image
+12-24 08:21:15.629  3408  3408 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:15.673  3408  3408 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:15.696  3408  3408 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:16.747  3408  3408 D AndroidRuntime: Shutting down VM
+12-24 08:21:18.334  3433  3433 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:18.336  3433  3433 I AndroidRuntime: Using default boot image
+12-24 08:21:18.336  3433  3433 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:18.376  3433  3433 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:18.399  3433  3433 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:19.422  3433  3433 D AndroidRuntime: Shutting down VM
+12-24 08:21:20.293  3450  3450 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:20.296  3450  3450 I AndroidRuntime: Using default boot image
+12-24 08:21:20.296  3450  3450 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:20.338  3450  3450 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:20.360  3450  3450 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:21.386  3450  3450 D AndroidRuntime: Shutting down VM
+12-24 08:21:22.255  3467  3467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:22.257  3467  3467 I AndroidRuntime: Using default boot image
+12-24 08:21:22.257  3467  3467 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:22.298  3467  3467 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:22.318  3467  3467 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:23.340  3467  3467 D AndroidRuntime: Shutting down VM
+12-24 08:21:24.212  3484  3484 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:24.215  3484  3484 I AndroidRuntime: Using default boot image
+12-24 08:21:24.215  3484  3484 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:24.256  3484  3484 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:24.277  3484  3484 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:25.302  3484  3484 D AndroidRuntime: Shutting down VM
+12-24 08:21:26.150   516   531 D CoreBackPreview: Window{813e924 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8a81c8e, mPriority=0, mIsAnimationCallback=false}
+12-24 08:21:26.232   516   531 I ImeTracker: de.foxloader.app:d11dab6d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:26.232   516   531 I ImeTracker: de.foxloader.app:d11dab6d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:27.401  3512  3512 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:27.404  3512  3512 I AndroidRuntime: Using default boot image
+12-24 08:21:27.404  3512  3512 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:27.445  3512  3512 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:27.468  3512  3512 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:28.491  3512  3512 D AndroidRuntime: Shutting down VM
+12-24 08:21:29.326   516  2345 D CoreBackPreview: Window{813e924 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:21:29.328   516  1530 W InputManager-JNI: Input channel object '813e924 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:21:29.365  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:21:29.479   516   531 I ImeTracker: de.foxloader.app:c44a4fae: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:29.479   516   531 I ImeTracker: de.foxloader.app:c44a4fae: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:30.883  3535  3535 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:30.886  3535  3535 I AndroidRuntime: Using default boot image
+12-24 08:21:30.886  3535  3535 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:30.928  3535  3535 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:30.956  3535  3535 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:32.042  3535  3535 D AndroidRuntime: Shutting down VM
+12-24 08:21:32.926  3552  3552 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:32.928  3552  3552 I AndroidRuntime: Using default boot image
+12-24 08:21:32.928  3552  3552 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:32.969  3552  3552 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:32.992  3552  3552 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:34.030  3552  3552 D AndroidRuntime: Shutting down VM
+12-24 08:21:34.899  3569  3569 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:34.902  3569  3569 I AndroidRuntime: Using default boot image
+12-24 08:21:34.902  3569  3569 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:34.944  3569  3569 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:34.966  3569  3569 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:36.004  3569  3569 D AndroidRuntime: Shutting down VM
+12-24 08:21:36.872  3586  3586 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:36.875  3586  3586 I AndroidRuntime: Using default boot image
+12-24 08:21:36.875  3586  3586 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:36.917  3586  3586 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:36.938  3586  3586 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:37.975  3586  3586 D AndroidRuntime: Shutting down VM
+12-24 08:21:38.845  3603  3603 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:38.848  3603  3603 I AndroidRuntime: Using default boot image
+12-24 08:21:38.848  3603  3603 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:38.889  3603  3603 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:38.911  3603  3603 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:39.948  3603  3603 D AndroidRuntime: Shutting down VM
+12-24 08:21:40.818  3620  3620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:40.822  3620  3620 I AndroidRuntime: Using default boot image
+12-24 08:21:40.822  3620  3620 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:40.864  3620  3620 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:40.885  3620  3620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:41.919  3620  3620 D AndroidRuntime: Shutting down VM
+12-24 08:21:42.801   516  1839 D CoreBackPreview: Window{25944ae u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d20bc8, mPriority=0, mIsAnimationCallback=false}
+12-24 08:21:42.947   516  1839 I ImeTracker: de.foxloader.app:b6dd3727: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:42.947   516  1839 I ImeTracker: de.foxloader.app:b6dd3727: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:44.027  3649  3649 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:44.029  3649  3649 I AndroidRuntime: Using default boot image
+12-24 08:21:44.029  3649  3649 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:44.072  3649  3649 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:44.093  3649  3649 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:45.134  3649  3649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23c3f; boundsInParent: Rect(0, 0 - 921, 131); boundsInScreen: Rect(79, 2330 - 1000, 2248); boundsInWindow: Rect(79, 2330 - 1000, 2248); packageName: de.foxloader.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-24 08:21:45.136  3649  3649 D AndroidRuntime: Shutting down VM
+12-24 08:21:45.972   516   626 D CoreBackPreview: Window{25944ae u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:21:45.976   516  1839 W InputManager-JNI: Input channel object '25944ae de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:21:45.982  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event adblock
+12-24 08:21:46.008   516  1839 I ImeTracker: de.foxloader.app:75b10be4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:46.009   516  1839 I ImeTracker: de.foxloader.app:75b10be4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:46.754  3678  3678 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:46.757  3678  3678 I AndroidRuntime: Using default boot image
+12-24 08:21:46.757  3678  3678 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:46.820  3678  3678 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:46.854  3678  3678 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:47.896  3678  3678 D AndroidRuntime: Shutting down VM
+12-24 08:21:48.768  3698  3698 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:48.771  3698  3698 I AndroidRuntime: Using default boot image
+12-24 08:21:48.771  3698  3698 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:48.812  3698  3698 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:48.834  3698  3698 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:49.866  3698  3698 D AndroidRuntime: Shutting down VM
+12-24 08:21:50.736  3715  3715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:50.739  3715  3715 I AndroidRuntime: Using default boot image
+12-24 08:21:50.739  3715  3715 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:50.786  3715  3715 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:50.808  3715  3715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:51.843  3715  3715 D AndroidRuntime: Shutting down VM
+12-24 08:21:52.741   516  1839 D CoreBackPreview: Window{cbff47a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc15d34, mPriority=0, mIsAnimationCallback=false}
+12-24 08:21:52.898   516  1839 I ImeTracker: de.foxloader.app:d4eaaf60: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:52.898   516  1839 I ImeTracker: de.foxloader.app:d4eaaf60: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:53.440  3739  3739 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:53.442  3739  3739 I AndroidRuntime: Using default boot image
+12-24 08:21:53.442  3739  3739 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:53.484  3739  3739 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:53.506  3739  3739 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:54.848  3739  3739 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3125b; boundsInParent: Rect(0, 0 - 921, 131); boundsInScreen: Rect(79, 2330 - 1000, 2248); boundsInWindow: Rect(79, 2330 - 1000, 2248); packageName: de.foxloader.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-24 08:21:54.866  3739  3739 D AndroidRuntime: Shutting down VM
+12-24 08:21:55.721   516  2345 D CoreBackPreview: Window{cbff47a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:21:55.724   516  2345 W InputManager-JNI: Input channel object 'cbff47a de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:21:55.726  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event adblock
+12-24 08:21:55.753   516  1839 I ImeTracker: de.foxloader.app:a86a67bd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:21:55.753   516  1839 I ImeTracker: de.foxloader.app:a86a67bd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:21:56.479  3761  3761 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:21:56.481  3761  3761 I AndroidRuntime: Using default boot image
+12-24 08:21:56.481  3761  3761 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:21:56.524  3761  3761 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:21:56.546  3761  3761 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:21:57.589  3761  3761 D AndroidRuntime: Shutting down VM
+12-24 08:22:01.463  3778  3778 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:01.465  3778  3778 I AndroidRuntime: Using default boot image
+12-24 08:22:01.465  3778  3778 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:01.506  3778  3778 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:01.527  3778  3778 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:02.560  3778  3778 D AndroidRuntime: Shutting down VM
+12-24 08:22:03.414   516   626 D CoreBackPreview: Window{50a3548 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3086792, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:03.497   516   591 I ImeTracker: de.foxloader.app:c01ec0e4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:03.497   516   591 I ImeTracker: de.foxloader.app:c01ec0e4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:04.770  3806  3806 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:04.772  3806  3806 I AndroidRuntime: Using default boot image
+12-24 08:22:04.772  3806  3806 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:04.815  3806  3806 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:04.838  3806  3806 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:05.871  3806  3806 D AndroidRuntime: Shutting down VM
+12-24 08:22:06.741  3823  3823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:06.744  3823  3823 I AndroidRuntime: Using default boot image
+12-24 08:22:06.744  3823  3823 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:06.786  3823  3823 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:06.808  3823  3823 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:07.828  3823  3823 D AndroidRuntime: Shutting down VM
+12-24 08:22:08.710  3840  3840 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:08.713  3840  3840 I AndroidRuntime: Using default boot image
+12-24 08:22:08.713  3840  3840 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:08.754  3840  3840 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:08.775  3840  3840 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:09.795  3840  3840 D AndroidRuntime: Shutting down VM
+12-24 08:22:10.667  3857  3857 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:10.670  3857  3857 I AndroidRuntime: Using default boot image
+12-24 08:22:10.670  3857  3857 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:10.711  3857  3857 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:10.733  3857  3857 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:11.752  3857  3857 D AndroidRuntime: Shutting down VM
+12-24 08:22:12.585   516   626 D CoreBackPreview: Window{50a3548 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:22:12.587   516   919 W InputManager-JNI: Input channel object '50a3548 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:22:12.593  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:12.610  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:12.616   516   591 I ActivityManager: Background started FGS: Allowed [callingPackage: de.foxloader.app; callingUid: 10141; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=de.foxloader.app/.DownloadService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 08:22:12.618  2543  3880 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/full.mp4'
+12-24 08:22:12.649  2543  2650 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:12.664   516   919 I ImeTracker: de.foxloader.app:a9513dbf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:12.664   516   919 I ImeTracker: de.foxloader.app:a9513dbf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:13.153  2543  3880 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:13.167  2543  3880 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:13.176  2543  3886 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/full.mp4'
+12-24 08:22:13.176  2543  3885 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/full.mp4'
+12-24 08:22:13.177  2543  3884 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/full.mp4'
+12-24 08:22:13.466  2543  2650 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:13.587  2543  3880 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:13.591  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224760, pluginId: Loader, methodName: dmRemove
+12-24 08:22:13.592  2543  2543 V Capacitor: callback: 106224760, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100532591_1","deleteFile":false}
+12-24 08:22:13.618  2543  2635 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:13.633  2543  2543 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:22:13.693  3891  3891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:13.697  3891  3891 I AndroidRuntime: Using default boot image
+12-24 08:22:13.697  3891  3891 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:13.760  3891  3891 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:13.905  3891  3891 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 08:22:13.984  3891  3891 D AndroidRuntime: Shutting down VM
+12-24 08:22:14.874  3926  3926 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:14.877  3926  3926 I AndroidRuntime: Using default boot image
+12-24 08:22:14.877  3926  3926 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:14.921  3926  3926 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:14.943  3926  3926 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:15.011   516   591 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@7223575
+12-24 08:22:15.981  3926  3926 D AndroidRuntime: Shutting down VM
+12-24 08:22:17.333  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.343  2543  2543 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.348   516   626 I ActivityManager: Background started FGS: Allowed [callingPackage: de.foxloader.app; callingUid: 10141; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=de.foxloader.app/.DownloadService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 08:22:17.353  2543  3949 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=300000&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:22:17.364  2543  3949 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.382  2543  3949 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.432  2543  3950 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/file?size=300000&name=Gr%C3%BC%C3%9Fe%20Paket.zip'
+12-24 08:22:17.496  2543  2650 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.534  1490  1540 W MediaProvider: Ignoring mutation of date_expires from de.foxloader.app
+12-24 08:22:17.544  2543  3949 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.549  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224761, pluginId: Loader, methodName: dmRemove
+12-24 08:22:17.550  2543  2543 V Capacitor: callback: 106224761, pluginId: Loader, methodName: dmRemove, methodData: {"id":"j1798100537329_2","deleteFile":false}
+12-24 08:22:17.605  2543  2635 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:17.630  2543  2543 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:22:17.935  3968  3968 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:17.938  3968  3968 I AndroidRuntime: Using default boot image
+12-24 08:22:17.938  3968  3968 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:17.982  3968  3968 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:18.025  3968  3968 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:19.101  3968  3968 D AndroidRuntime: Shutting down VM
+12-24 08:22:19.698   516   532 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@62ebfed
+12-24 08:22:19.996  1490  1540 W MediaProvider: Ignoring mutation of date_expires from de.foxloader.app
+12-24 08:22:20.014  2543  2676 V Capacitor/LoaderPlugin: Notifying listeners for event dm
+12-24 08:22:20.023  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224762, pluginId: Loader, methodName: dmRemove
+12-24 08:22:20.023  2543  2543 V Capacitor: callback: 106224762, pluginId: Loader, methodName: dmRemove, methodData: {"id":"b1798100540014","deleteFile":false}
+12-24 08:22:20.025  2543  2543 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:22:20.708  3999  3999 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:20.711  3999  3999 I AndroidRuntime: Using default boot image
+12-24 08:22:20.711  3999  3999 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:20.754  3999  3999 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:20.777  3999  3999 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 08:22:20.782  3999  3999 D AndroidRuntime: Shutting down VM
+12-24 08:22:21.672  4015  4015 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:21.674  4015  4015 I AndroidRuntime: Using default boot image
+12-24 08:22:21.674  4015  4015 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:21.725  4015  4015 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:21.748  4015  4015 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:22.284   516  2345 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@7dc3d1b
+12-24 08:22:23.324  4015  4015 D AndroidRuntime: Shutting down VM
+12-24 08:22:24.728   516   591 D CoreBackPreview: Window{a373485 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e518894, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:24.886   516  1839 I ImeTracker: de.foxloader.app:79803850: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:24.886   516  1839 I ImeTracker: de.foxloader.app:79803850: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:24.908   516  1839 W NotificationService: Toast already killed. pkg=de.foxloader.app token=android.os.BinderProxy@98c55d7
+12-24 08:22:26.004  4045  4045 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:26.007  4045  4045 I AndroidRuntime: Using default boot image
+12-24 08:22:26.007  4045  4045 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:26.076  4045  4045 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:26.101  4045  4045 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:27.139  4045  4045 D AndroidRuntime: Shutting down VM
+12-24 08:22:27.977   516   626 D CoreBackPreview: Window{a373485 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:22:27.979   516   903 W InputManager-JNI: Input channel object 'a373485 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:22:28.038  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:22:28.067   516   626 I ImeTracker: de.foxloader.app:105f74ff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:28.067   516   626 I ImeTracker: de.foxloader.app:105f74ff: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:28.743  4068  4068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:28.746  4068  4068 I AndroidRuntime: Using default boot image
+12-24 08:22:28.746  4068  4068 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:28.793  4068  4068 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:28.816  4068  4068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:29.976  4068  4068 D AndroidRuntime: Shutting down VM
+12-24 08:22:30.852  4085  4085 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:30.855  4085  4085 I AndroidRuntime: Using default boot image
+12-24 08:22:30.855  4085  4085 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:30.901  4085  4085 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:30.936  4085  4085 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:31.964  4085  4085 D AndroidRuntime: Shutting down VM
+12-24 08:22:32.837  4102  4102 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:32.840  4102  4102 I AndroidRuntime: Using default boot image
+12-24 08:22:32.840  4102  4102 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:32.882  4102  4102 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:32.906  4102  4102 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:33.934  4102  4102 D AndroidRuntime: Shutting down VM
+12-24 08:22:34.782   516  1839 D CoreBackPreview: Window{d84fee u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@236bd08, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:34.852   516  1839 I ImeTracker: de.foxloader.app:6e51d0bb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:34.852   516  1839 I ImeTracker: de.foxloader.app:6e51d0bb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:35.831  4125  4125 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:35.834  4125  4125 I AndroidRuntime: Using default boot image
+12-24 08:22:35.834  4125  4125 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:35.882  4125  4125 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:35.906  4125  4125 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:36.947  4125  4125 D AndroidRuntime: Shutting down VM
+12-24 08:22:38.325   516   919 D CoreBackPreview: Window{d84fee u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:22:38.328   516   919 W InputManager-JNI: Input channel object 'd84fee de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:22:38.367   516  2907 I ImeTracker: de.foxloader.app:7a4ef9f3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:38.367   516  2907 I ImeTracker: de.foxloader.app:7a4ef9f3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:38.895  4152  4152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:38.898  4152  4152 I AndroidRuntime: Using default boot image
+12-24 08:22:38.898  4152  4152 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:38.954  4152  4152 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:38.976  4152  4152 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:40.002  4152  4152 D AndroidRuntime: Shutting down VM
+12-24 08:22:40.874  4169  4169 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:40.877  4169  4169 I AndroidRuntime: Using default boot image
+12-24 08:22:40.877  4169  4169 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:40.936  4169  4169 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:40.958  4169  4169 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:41.996  4169  4169 D AndroidRuntime: Shutting down VM
+12-24 08:22:42.853   516   591 D CoreBackPreview: Window{50ad261 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@580b3e3, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:42.925   516   902 I ImeTracker: de.foxloader.app:55eb3865: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:42.925   516   902 I ImeTracker: de.foxloader.app:55eb3865: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:43.601  4193  4193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:43.604  4193  4193 I AndroidRuntime: Using default boot image
+12-24 08:22:43.604  4193  4193 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:43.649  4193  4193 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:43.671  4193  4193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:44.866  4193  4193 D AndroidRuntime: Shutting down VM
+12-24 08:22:45.790   516   902 D CoreBackPreview: Window{50ad261 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:22:45.790   516   902 W InputManager-JNI: Input channel object '50ad261 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:22:45.834   516   919 I ImeTracker: de.foxloader.app:1ed580a5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:22:45.834   516   919 I ImeTracker: de.foxloader.app:1ed580a5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:45.862  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:22:46.553  4215  4215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:46.558  4215  4215 I AndroidRuntime: Using default boot image
+12-24 08:22:46.558  4215  4215 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:46.604  4215  4215 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:46.626  4215  4215 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:47.817  4215  4215 D AndroidRuntime: Shutting down VM
+12-24 08:22:49.367  4233  4233 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:49.371  4233  4233 I AndroidRuntime: Using default boot image
+12-24 08:22:49.371  4233  4233 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:49.429  4233  4233 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:49.452  4233  4233 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:50.508  4233  4233 D AndroidRuntime: Shutting down VM
+12-24 08:22:51.355  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:51.356  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:51.360  2543  2543 I ImeTracker: de.foxloader.app:34019062: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:22:51.375   516   919 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a6dd082, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:51.631  2543  2543 I ImeTracker: de.foxloader.app:34019062: onShown
+12-24 08:22:53.448  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:53.451  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:53.452  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:53.454  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:53.456  2577  2609 W chromium: [WARNING:autofill_agent.cc(886)] Autofill suggestions are disabled because the document isn't a secure context.
+12-24 08:22:53.524   516   902 I ImeTracker: de.foxloader.app:79501a8e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-24 08:22:53.528   516   919 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@466c8e8, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:53.769  2543  2543 I ImeTracker: de.foxloader.app:66db987e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:22:53.774   516   919 I ImeTracker: de.foxloader.app:66db987e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:53.777  2543  2543 I ImeTracker: de.foxloader.app:79501a8e: onHidden
+12-24 08:22:54.152  4272  4272 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:54.155  4272  4272 I AndroidRuntime: Using default boot image
+12-24 08:22:54.155  4272  4272 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:54.210  4272  4272 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:54.232  4272  4272 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:55.269  4272  4272 D AndroidRuntime: Shutting down VM
+12-24 08:22:56.111  2543  2543 I ImeTracker: de.foxloader.app:2b5bab3c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:22:56.171   516  1530 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6523c18, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:56.375  2543  2543 I ImeTracker: de.foxloader.app:2b5bab3c: onShown
+12-24 08:22:58.148  2543  2543 I ImeTracker: de.foxloader.app:26717493: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:22:58.199  2543  2543 I ImeTracker: de.foxloader.app:da6a6e9b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:22:58.199   516   591 I ImeTracker: de.foxloader.app:da6a6e9b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:58.212   516  1839 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e84613a, mPriority=0, mIsAnimationCallback=false}
+12-24 08:22:58.383  4306  4306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:22:58.387  4306  4306 I AndroidRuntime: Using default boot image
+12-24 08:22:58.387  4306  4306 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:22:58.500  4306  4306 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:22:58.558  4306  4306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:22:58.724  2543  2543 I ImeTracker: de.foxloader.app:98a7e2ac: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:22:58.725   516   591 I ImeTracker: de.foxloader.app:98a7e2ac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:22:58.725  2543  2543 I ImeTracker: de.foxloader.app:26717493: onHidden
+12-24 08:22:59.751  4306  4306 D AndroidRuntime: Shutting down VM
+12-24 08:23:00.931  4325  4325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:00.934  4325  4325 I AndroidRuntime: Using default boot image
+12-24 08:23:00.934  4325  4325 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:00.976  4325  4325 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:00.998  4325  4325 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:02.024  4325  4325 D AndroidRuntime: Shutting down VM
+12-24 08:23:02.171  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@de.foxloader.app>
+12-24 08:23:03.008  4347  4347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:03.014  4347  4347 I AndroidRuntime: Using default boot image
+12-24 08:23:03.015  4347  4347 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:03.092  4347  4347 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:03.126  4347  4347 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:04.142  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.foxloader.app>
+12-24 08:23:04.164  4347  4347 D AndroidRuntime: Shutting down VM
+12-24 08:23:05.039  4367  4367 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:05.041  4367  4367 I AndroidRuntime: Using default boot image
+12-24 08:23:05.041  4367  4367 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:05.092  4367  4367 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:05.115  4367  4367 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:06.145  4367  4367 D AndroidRuntime: Shutting down VM
+12-24 08:23:06.872  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@de.foxloader.app>
+12-24 08:23:06.980   516  1530 D CoreBackPreview: Window{49e20f0 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:23:06.987   516  1530 W InputManager-JNI: Input channel object '49e20f0 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:23:07.015   516  1530 I ImeTracker: de.foxloader.app:ca58ac99: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:07.015   516  1530 I ImeTracker: de.foxloader.app:ca58ac99: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:08.427  2543  2543 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 106224763, pluginId: Loader, methodName: browse
+12-24 08:23:08.428  2543  2543 V Capacitor: callback: 106224763, pluginId: Loader, methodName: browse, methodData: {"url":"https:\/\/example.com\/","adblock":true,"marks":[{"t":"Zweite Seite","u":"http:\/\/10.0.2.2:8123\/neu"},{"t":"Fuchs Testseite","u":"http:\/\/10.0.2.2:8123\/seite"}],"sites":[{"t":"X","u":"https:\/\/x.com\/"},{"t":"TikTok","u":"https:\/\/www.tiktok.com\/"},{"t":"Instagram","u":"https:\/\/www.instagram.com\/"},{"t":"Facebook","u":"https:\/\/m.facebook.com\/"},{"t":"Reddit","u":"https:\/\/www.reddit.com\/"},{"t":"YouTube","u":"https:\/\/m.youtube.com\/"},{"t":"Telegram","u":"https:\/\/t.me\/s\/telegram"},{"t":"Pinterest","u":"https:\/\/www.pinterest.com\/"},{"t":"Vimeo","u":"https:\/\/vimeo.com\/watch"},{"t":"Twitch","u":"https:\/\/m.twitch.tv\/"},{"t":"XNXX","u":"https:\/\/www.xnxx.com\/"},{"t":"XVideos","u":"https:\/\/www.xvideos.com\/"}]}
+12-24 08:23:08.456   516  1839 D CoreBackPreview: Window{a6f99b5 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c742097, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:08.505  2543  2625 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:23:08.561   516  1839 I ImeTracker: de.foxloader.app:ef5d261a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:08.561   516  1839 I ImeTracker: de.foxloader.app:ef5d261a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:08.972  2543  2543 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.foxloader.app>
+12-24 08:23:10.986  4396  4396 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:10.989  4396  4396 I AndroidRuntime: Using default boot image
+12-24 08:23:10.989  4396  4396 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:11.033  4396  4396 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:11.056  4396  4396 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:12.117  4396  4396 D AndroidRuntime: Shutting down VM
+12-24 08:23:12.989  4413  4413 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:12.992  4413  4413 I AndroidRuntime: Using default boot image
+12-24 08:23:12.992  4413  4413 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:13.035  4413  4413 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:13.058  4413  4413 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:14.101  4413  4413 D AndroidRuntime: Shutting down VM
+12-24 08:23:14.976  4431  4431 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:14.979  4431  4431 I AndroidRuntime: Using default boot image
+12-24 08:23:14.979  4431  4431 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:15.022  4431  4431 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:15.044  4431  4431 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:16.073  4431  4431 D AndroidRuntime: Shutting down VM
+12-24 08:23:16.932   516   919 D CoreBackPreview: Window{a6f99b5 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:23:16.959   516   591 W InputManager-JNI: Input channel object 'a6f99b5 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:23:16.983   516   919 I ImeTracker: de.foxloader.app:bc380ca6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:16.983   516   919 I ImeTracker: de.foxloader.app:bc380ca6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:17.635   516   591 I ActivityManager: Force stopping de.foxloader.app appid=10141 user=0: from pid 4457
+12-24 08:23:17.636   516   591 I ActivityManager: Killing 2543:de.foxloader.app/u0a141 (adj 0): stop de.foxloader.app due to from pid 4457
+12-24 08:23:17.638   516   591 I ActivityManager: Killing 2577:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i0 (adj 0): isolated not needed
+12-24 08:23:17.639   516   591 W ActivityTaskManager: Force removing ActivityRecord{68bd07 u0 de.foxloader.app/.MainActivity t8 f}}: app died, no saved state
+12-24 08:23:17.639   833   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@230f62c TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=0 lastActiveTime=53166 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@be268f5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:23:17.676   516   539 W WindowManager: Failed to deliver inset control state change to w=Window{baecba6 u0 de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:23:17.681   516  2907 I ImeTracker: de.foxloader.app:18f31419: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-24 08:23:17.682   516   531 I WindowManager: WIN DEATH: Window{baecba6 u0 de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:23:17.682   516   531 W InputManager-JNI: Input channel object 'baecba6 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:23:17.684   516  2907 I ImeTracker: de.foxloader.app:18f31419: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:17.695   516   766 D ConnectivityService: releasing NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ] (release request)
+12-24 08:23:17.695   516   766 D ConnectivityService: releasing NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ] (release request)
+12-24 08:23:17.695  1049  1049 D CarrierSvcBindHelper: onHandleForceStop: [de.foxloader.app]
+12-24 08:23:17.757   516   535 V WindowManager: Sent Transition #10 createdAt=12-24 08:23:17.639 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=0 lastActiveTime=53166 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ffd448a Task{9ace34 #8 type=standard A=10141:de.foxloader.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:23:17.760   516   535 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ffd448a Task{9ace34 #8 type=standard A=10141:de.foxloader.app}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x4fd042c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{14c3718 Task{1390f2a #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdbbe031 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{611162b token=android.os.Binder@fa1de7a})/@0xd2ad916 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 08:23:17.778   516   626 V ActivityManager: Got obituary of 2543:de.foxloader.app
+12-24 08:23:17.789   516   626 W WindowManager: Exception thrown during dispatchAppVisibility Window{baecba6 u0 de.foxloader.app/de.foxloader.app.MainActivity EXITING}
+12-24 08:23:17.821   516  2907 V SplashScreenExceptionList: SplashScreen checking exception for package de.foxloader.app (target sdk:34) -> false
+12-24 08:23:17.827   516  2907 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 08:23:17.827   833   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@d0ec06 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=261457 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@38282c7} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{f5480f4 de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:23:17.859   516   626 D CoreBackPreview: Window{606765e u0 Splash Screen de.foxloader.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@468e055, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:17.975   516   547 I ActivityManager: Start proc 4471:de.foxloader.app/u0a141 for next-top-activity {de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:23:17.983  4471  4471 I e.foxloader.app: Late-enabling -Xcheck:jni
+12-24 08:23:18.004  4471  4471 I e.foxloader.app: Using CollectorTypeCC GC.
+12-24 08:23:18.004  4471  4471 W e.foxloader.app: Unexpected CPU variant for x86: x86_64.
+12-24 08:23:18.004  4471  4471 W e.foxloader.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 08:23:18.100   516   535 V WindowManager: Sent Transition #11 createdAt=12-24 08:23:17.815 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=261457 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{86a3237 Task{20a52e3 #9 type=standard A=10141:de.foxloader.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e0e53a4 de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:23:18.100   516   535 V WindowManager:     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{86a3237 Task{20a52e3 #9 type=standard A=10141:de.foxloader.app}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xa42cd1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{14c3718 Task{1390f2a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdbbe031 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 08:23:18.125  4471  4471 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:23:18.126  4471  4471 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:23:18.324  4471  4471 D nativeloader: Configuring clns-6 for other apk /data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/lib/x86_64:/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.foxloader.app
+12-24 08:23:18.331  4471  4471 V GraphicsEnvironment: ANGLE GameManagerService for de.foxloader.app: false
+12-24 08:23:18.331  4471  4471 V GraphicsEnvironment: de.foxloader.app is not listed in per-application setting
+12-24 08:23:18.337  4471  4471 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:23:18.386  4471  4471 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-24 08:23:18.386  4471  4471 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:23:18.481  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+12-24 08:23:18.481  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{7300a06 com.android.cts.priv.ctsshim/10136} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{92648c7 com.android.uwb.resources/10120} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{63cef4 com.android.internal.display.cutout.emulation.corner/10032} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{845a61d com.android.internal.display.cutout.emulation.double/10007} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{5b2c092 com.android.healthconnect.controller/10126} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{6b4aa63 com.android.health.connect.backuprestore/10127} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{268e660 com.android.internal.systemui.navbar.gestural_wide_back/10045} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{b1b8719 com.android.virtualmachine.res/10138} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{43853de com.android.carrierconfig.auto_generated_rro_vendor__/10051} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{13d89bf com.android.systemui.emulation.pixel_3_xl/10015} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{fe6088c com.android.systemui.emulation.pixel_4_xl/10039} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{3d47bd5 com.android.systemui.emulation.pixel_fold/10013} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{af1cfea com.android.htmlviewer/10090} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{f4b02db com.android.quicksearchbox/10105} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e312178 com.android.federatedcompute.services/10140} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{dee0051 com.android.networkstack.tethering.emulator/10036} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{21500b6 com.android.internal.emulation.pixel_3a_xl/10011} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{becf1b7 com.android.internal.emulation.pixel_6_pro/10010} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{12dd24 com.android.internal.emulation.pixel_7_pro/10040} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{541508d com.android.internal.emulation.pixel_8_pro/10026} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{d687242 com.android.internal.emulation.pixel_3a/10047} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{954f253 com.android.internal.emulation.pixel_4a/10000} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{a32a790 com.android.internal.emulation.pixel_6a/10044} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{fff6889 com.android.internal.emulation.pixel_7a/10029} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{48f708e com.android.safetycenter.resources/10129} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{13260af com.android.simappdialog/10077} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{242acbc com.android.connectivity.resources/10134} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{c6d0445 com.android.internal.display.cutout.emulation.hole/10016} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{416079a com.android.internal.display.cutout.emulation.tall/10038} BLOCKED
+12-24 08:23:18.496   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{ece58cb com.android.modulemetadata/10099} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{4ebd8a8 com.android.internal.systemui.navbar.threebutton/10034} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e5e9fc1 com.android.wifi.dialog/10124} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{33d0366 com.android.contacts/10096} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{ee7b6a7 com.android.camera2/10102} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e79d754 com.android.launcher3/10112} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{87476fd com.android.systemui.auto_generated_rro_vendor__/10055} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{a85eff2 com.android.internal.systemui.navbar.twobutton/10027} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{14f1643 com.android.settings.intelligence/10093} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{24714c0 com.android.calendar/10101} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{d1685f9 com.android.internal.systemui.navbar.gestural_extra_wide_back/10009} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{6ff193e com.android.systemui.emulation.pixel_3/10048} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{842d39f com.android.systemui.emulation.pixel_4/10049} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{ce8bcec com.android.systemui.emulation.pixel_5/10046} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{33088b5 com.android.systemui.emulation.pixel_6/10030} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{64f8b4a com.android.systemui.emulation.pixel_7/10033} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{18b0abb com.android.systemui.emulation.pixel_8/10043} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{d1abbd8 com.android.printspooler/10078} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{aadfb31 com.android.dreams.basic/10086} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{7831216 com.android.rkpdapp/10122} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{5559797 com.android.internal.emulation.pixel_3/10008} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{f6bbd84 com.android.internal.emulation.pixel_4/10019} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{cb6196d com.android.internal.emulation.pixel_5/10006} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{c9639a2 com.android.internal.emulation.pixel_6/10014} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{6d21633 com.android.internal.emulation.pixel_7/10002} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{8a92df0 com.android.internal.emulation.pixel_8/10001} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{3a7df69 com.android.musicfx/10075} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{8c24dee com.android.providers.settings.auto_generated_rro_vendor__/10056} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{28de28f com.android.printservice.recommendation/10080} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{b0b391c com.android.dialer/10095} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{6d60925 com.android.wifi.resources/10123} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{7895afa com.android.theme.font.notoserifsource/10031} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{69018ab com.android.internal.display.cutout.emulation.waterfall/10042} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{220cb08 com.android.nearby.halfsheet/10135} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{60312a1 com.android.inputmethod.latin/10108} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{8822cc6 com.android.internal.systemui.navbar.transparent/10035} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{359487 com.android.systemui.emulation.pixel_3a_xl/10025} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{17b8fb4 com.android.systemui.emulation.pixel_6_pro/10050} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{9d37dd com.android.systemui.emulation.pixel_7_pro/10017} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{be44f52 com.android.systemui.emulation.pixel_8_pro/10020} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{bccf223 com.android.dreams.phototable/10097} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{21bf320 com.android.providers.partnerbookmarks/10084} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{4ba74d9 com.android.wallpaper.livepicker/10068} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{bd40e9e com.android.cellbroadcastreceiver.module/10133} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{1f28d7f com.android.phone.auto_generated_rro_vendor__/10053} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{a9d214c com.android.apps.tag/10072} BLOCKED
+12-24 08:23:18.497   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{1d48595 com.android.imsserviceentitlement/10094} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e6e76aa com.android.internal.emulation.pixel_2_xl/10041} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{eac829b com.android.internal.emulation.pixel_3_xl/10005} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e210638 com.android.internal.emulation.pixel_4_xl/10004} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{b44e611 com.android.internal.emulation.pixel_fold/10037} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{c955376 com.android.bookmarkprovider/10091} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e46ad77 com.android.systemui.emulation.pixel_3a/10021} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{dfc4de4 com.android.systemui.emulation.pixel_4a/10018} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{680d24d com.android.systemui.emulation.pixel_6a/10024} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{97b3102 com.android.systemui.emulation.pixel_7a/10028} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{566f70a com.android.cts.ctsshim/10137} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{beeaa13 com.android.connectivity.resources.goldfish.overlay/10054} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{a226450 com.android.music/10103} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{1154649 com.android.hotspot2.osulogin/10125} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{6ef5b4e com.android.internal.systemui.navbar.gestural/10012} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{e0fd46f com.android.deskclock/10106} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{c51757c com.android.bluetoothmidiservice/10087} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{a62fe05 com.android.wallpaperpicker/10098} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{269de5a com.android.captiveportallogin/10079} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{c6f488b com.android.internal.systemui.navbar.gestural_narrow_back/10003} BLOCKED
+12-24 08:23:18.498   516   919 I AppsFilter: interaction: PackageSetting{c8e2a72 de.foxloader.app/10141} -> PackageSetting{9fe6d68 android.auto_generated_rro_vendor__/10052} BLOCKED
+12-24 08:23:18.501  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 08:23:18.501  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 08:23:18.501  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 08:23:18.501  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:23:18.501  4471  4471 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:23:18.508  4471  4499 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed_new"
+12-24 08:23:18.508  4471  4499 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed"
+12-24 08:23:18.532   516   532 I ActivityManager: Start proc 4504:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {de.foxloader.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 08:23:18.542  4504  4504 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 08:23:18.567   516   532 D ConnectivityService: requestNetwork for uid/pid:10141/4471 activeRequest: null callbackRequest: 58 [NetworkRequest [ REQUEST id=59, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:23:18.568   516   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=59, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.568   516   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=59, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.568   516   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=59, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.568   516   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=59, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.570  4471  4505 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 08:23:18.571  4471  4509 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 08:23:18.571  4471  4509 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.foxloader.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 08:23:18.571  4471  4509 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 08:23:18.581  4471  4471 D Capacitor: Starting BridgeActivity
+12-24 08:23:18.590  4471  4471 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:23:18.593  4471  4471 D Capacitor: Registering plugin instance: WebView
+12-24 08:23:18.594  4471  4471 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:23:18.595  4471  4471 D Capacitor: Registering plugin instance: Loader
+12-24 08:23:18.604   516   532 D ConnectivityService: requestNetwork for uid/pid:10141/4471 activeRequest: null callbackRequest: 61 [NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:23:18.604   516   759 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.604   516   759 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.604   516   759 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.604   516   759 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:23:18.605  4471  4471 D Capacitor: Registering plugin instance: Updater
+12-24 08:23:18.626  4471  4471 W Capacitor: Unable to read file at path public/plugins
+12-24 08:23:18.628  4471  4471 D Capacitor: Loading app at https://localhost
+12-24 08:23:18.646  4471  4471 D Capacitor: App started
+12-24 08:23:18.649  4471  4471 D Capacitor: App resumed
+12-24 08:23:18.657  4471  4502 D Capacitor: Handling local request: https://localhost/
+12-24 08:23:18.684   516   902 D CoreBackPreview: Window{d87167e u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4e57756, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:18.778  4471  4535 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:23:18.878   516   535 W ziparchive: Unable to open '/data/app/~~L24cGqZUrbqtqbTeBcXpew==/de.foxloader.app-0T_8WdhfK2w9nu4UFyaOqA==/base.dm': No such file or directory
+12-24 08:23:18.879   516   535 I ActivityTaskManager: Displayed de.foxloader.app/.MainActivity for user 0: +1s67ms
+12-24 08:23:18.909   516   902 D CoreBackPreview: Window{606765e u0 Splash Screen de.foxloader.app EXITING}: Setting back callback null
+12-24 08:23:18.911   516  4462 W InputManager-JNI: Input channel object '606765e Splash Screen de.foxloader.app (client)' was disposed without first being removed with the input manager!
+12-24 08:23:18.943  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594059, pluginId: Loader, methodName: addListener
+12-24 08:23:18.943  4471  4471 V Capacitor: callback: 86594059, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:23:18.944  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594060, pluginId: Loader, methodName: addListener
+12-24 08:23:18.944  4471  4471 V Capacitor: callback: 86594060, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:23:18.949  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594061, pluginId: Loader, methodName: addListener
+12-24 08:23:18.949  4471  4471 V Capacitor: callback: 86594061, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:23:18.953  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594062, pluginId: Loader, methodName: addListener
+12-24 08:23:18.954  4471  4471 V Capacitor: callback: 86594062, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:23:18.954  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594063, pluginId: Loader, methodName: dirs
+12-24 08:23:18.955  4471  4471 V Capacitor: callback: 86594063, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:23:18.955  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594064, pluginId: Loader, methodName: addListener
+12-24 08:23:18.959  4471  4471 V Capacitor: callback: 86594064, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:23:18.960  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594065, pluginId: Loader, methodName: addListener
+12-24 08:23:18.960  4471  4471 V Capacitor: callback: 86594065, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:23:18.964  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594066, pluginId: Loader, methodName: addListener
+12-24 08:23:18.964  4471  4471 V Capacitor: callback: 86594066, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:23:18.965  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594067, pluginId: Loader, methodName: addListener
+12-24 08:23:18.965  4471  4471 V Capacitor: callback: 86594067, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:23:18.965  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594068, pluginId: Loader, methodName: addListener
+12-24 08:23:18.965  4471  4471 V Capacitor: callback: 86594068, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:23:18.968  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594069, pluginId: Loader, methodName: dmConfig
+12-24 08:23:18.969  4471  4471 V Capacitor: callback: 86594069, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:23:18.969  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594070, pluginId: Loader, methodName: dmList
+12-24 08:23:18.969  4471  4471 V Capacitor: callback: 86594070, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:23:18.970  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594071, pluginId: Loader, methodName: logins
+12-24 08:23:18.970  4471  4471 V Capacitor: callback: 86594071, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:23:18.970  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594072, pluginId: Loader, methodName: addListener
+12-24 08:23:18.970  4471  4471 V Capacitor: callback: 86594072, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:23:18.972  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594073, pluginId: Loader, methodName: getShared
+12-24 08:23:18.972  4471  4471 V Capacitor: callback: 86594073, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:23:19.004   516  4462 I ImeTracker: de.foxloader.app:3c162c6d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:19.004   516  4462 I ImeTracker: de.foxloader.app:3c162c6d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:19.047  4471  4471 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:23:19.099  4471  4505 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:23:20.122  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594074, pluginId: Loader, methodName: addListener
+12-24 08:23:20.122  4471  4471 V Capacitor: callback: 86594074, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:23:20.125  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594075, pluginId: Loader, methodName: browse
+12-24 08:23:20.126  4471  4471 V Capacitor: callback: 86594075, pluginId: Loader, methodName: browse, methodData: {"url":"https:\/\/example.org\/","adblock":true,"marks":[{"t":"Zweite Seite","u":"http:\/\/10.0.2.2:8123\/neu"},{"t":"Fuchs Testseite","u":"http:\/\/10.0.2.2:8123\/seite"}],"sites":[{"t":"X","u":"https:\/\/x.com\/"},{"t":"TikTok","u":"https:\/\/www.tiktok.com\/"},{"t":"Instagram","u":"https:\/\/www.instagram.com\/"},{"t":"Facebook","u":"https:\/\/m.facebook.com\/"},{"t":"Reddit","u":"https:\/\/www.reddit.com\/"},{"t":"YouTube","u":"https:\/\/m.youtube.com\/"},{"t":"Telegram","u":"https:\/\/t.me\/s\/telegram"},{"t":"Pinterest","u":"https:\/\/www.pinterest.com\/"},{"t":"Vimeo","u":"https:\/\/vimeo.com\/watch"},{"t":"Twitch","u":"https:\/\/m.twitch.tv\/"},{"t":"XNXX","u":"https:\/\/www.xnxx.com\/"},{"t":"XVideos","u":"https:\/\/www.xvideos.com\/"}]}
+12-24 08:23:20.247   516  4462 D CoreBackPreview: Window{c9358b6 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@efe3f90, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:20.252  4577  4577 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:20.255  4577  4577 I AndroidRuntime: Using default boot image
+12-24 08:23:20.255  4577  4577 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:20.404  4577  4577 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:20.439  4577  4577 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:20.458  4471  4535 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:23:20.610  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594076, pluginId: Loader, methodName: clip
+12-24 08:23:20.610  4471  4471 V Capacitor: callback: 86594076, pluginId: Loader, methodName: clip, methodData: {}
+12-24 08:23:20.695   516  4462 I ImeTracker: de.foxloader.app:398c0316: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:20.695   516  4462 I ImeTracker: de.foxloader.app:398c0316: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:22.300  4577  4577 D AndroidRuntime: Shutting down VM
+12-24 08:23:23.170  4599  4599 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:23.173  4599  4599 I AndroidRuntime: Using default boot image
+12-24 08:23:23.173  4599  4599 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:23.222  4599  4599 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:23.244  4599  4599 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:24.270  4599  4599 D AndroidRuntime: Shutting down VM
+12-24 08:23:24.314  4471  4617 D ProfileInstaller: Installing profile for de.foxloader.app
+12-24 08:23:25.367  4622  4622 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:25.370  4622  4622 I AndroidRuntime: Using default boot image
+12-24 08:23:25.370  4622  4622 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:25.412  4622  4622 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:25.433  4622  4622 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:26.463  4622  4622 D AndroidRuntime: Shutting down VM
+12-24 08:23:27.315   516   902 D CoreBackPreview: Window{c9358b6 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:23:27.425   516   902 W InputManager-JNI: Input channel object 'c9358b6 de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:23:27.451   516   919 I ImeTracker: de.foxloader.app:fb178509: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:27.451   516   919 I ImeTracker: de.foxloader.app:fb178509: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:28.001  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594077, pluginId: Loader, methodName: browse
+12-24 08:23:28.002  4471  4471 V Capacitor: callback: 86594077, pluginId: Loader, methodName: browse, methodData: {"url":"https:\/\/example.com\/","adblock":true,"marks":[{"t":"Zweite Seite","u":"http:\/\/10.0.2.2:8123\/neu"},{"t":"Fuchs Testseite","u":"http:\/\/10.0.2.2:8123\/seite"}],"sites":[{"t":"X","u":"https:\/\/x.com\/"},{"t":"TikTok","u":"https:\/\/www.tiktok.com\/"},{"t":"Instagram","u":"https:\/\/www.instagram.com\/"},{"t":"Facebook","u":"https:\/\/m.facebook.com\/"},{"t":"Reddit","u":"https:\/\/www.reddit.com\/"},{"t":"YouTube","u":"https:\/\/m.youtube.com\/"},{"t":"Telegram","u":"https:\/\/t.me\/s\/telegram"},{"t":"Pinterest","u":"https:\/\/www.pinterest.com\/"},{"t":"Vimeo","u":"https:\/\/vimeo.com\/watch"},{"t":"Twitch","u":"https:\/\/m.twitch.tv\/"},{"t":"XNXX","u":"https:\/\/www.xnxx.com\/"},{"t":"XVideos","u":"https:\/\/www.xvideos.com\/"}]}
+12-24 08:23:28.089  4646  4646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:28.094  4646  4646 I AndroidRuntime: Using default boot image
+12-24 08:23:28.094  4646  4646 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:28.099   516   626 D CoreBackPreview: Window{3b0b65a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a511014, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:28.160  4471  4535 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:23:28.161  4646  4646 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:28.204   516   626 I ImeTracker: de.foxloader.app:4efbd4f7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:28.204   516   626 I ImeTracker: de.foxloader.app:4efbd4f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:28.212  4646  4646 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:29.416  4646  4646 D AndroidRuntime: Shutting down VM
+12-24 08:23:30.286  4664  4664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:30.289  4664  4664 I AndroidRuntime: Using default boot image
+12-24 08:23:30.289  4664  4664 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:30.332  4664  4664 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:30.354  4664  4664 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:31.388  4664  4664 D AndroidRuntime: Shutting down VM
+12-24 08:23:32.227  4471  4471 I ImeTracker: de.foxloader.app:df190310: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:23:32.324   516  4462 D CoreBackPreview: Window{3b0b65a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@648b56a, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:32.567  4471  4471 I ImeTracker: de.foxloader.app:df190310: onShown
+12-24 08:23:34.048  4471  4471 I ImeTracker: de.foxloader.app:4d01bd3f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:23:34.057   516   752 D CoreBackPreview: Window{3b0b65a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3b14d1a, mPriority=0, mIsAnimationCallback=false}
+12-24 08:23:34.291  4701  4701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:34.306  4701  4701 I AndroidRuntime: Using default boot image
+12-24 08:23:34.308  4701  4701 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:34.387  4701  4701 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:34.447  4701  4701 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:34.473  4471  4471 I ImeTracker: de.foxloader.app:52f853d7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:23:34.474   516   626 I ImeTracker: de.foxloader.app:52f853d7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:34.476  4471  4471 I ImeTracker: de.foxloader.app:4d01bd3f: onHidden
+12-24 08:23:35.702  4701  4701 D AndroidRuntime: Shutting down VM
+12-24 08:23:36.908  4718  4718 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:36.913  4718  4718 I AndroidRuntime: Using default boot image
+12-24 08:23:36.913  4718  4718 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:36.964  4718  4718 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:36.986  4718  4718 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:38.030  4718  4718 D AndroidRuntime: Shutting down VM
+12-24 08:23:40.401  4735  4735 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:23:40.404  4735  4735 I AndroidRuntime: Using default boot image
+12-24 08:23:40.404  4735  4735 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:23:40.445  4735  4735 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:23:40.467  4735  4735 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:23:41.505  4735  4735 D AndroidRuntime: Shutting down VM
+12-24 08:23:42.340   516   626 D CoreBackPreview: Window{3b0b65a u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:23:42.344   516   626 W InputManager-JNI: Input channel object '3b0b65a de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:23:42.352  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594078, pluginId: Loader, methodName: logins
+12-24 08:23:42.352  4471  4471 V Capacitor: callback: 86594078, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:23:42.359  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594079, pluginId: Loader, methodName: probe
+12-24 08:23:42.359  4471  4471 V Capacitor: callback: 86594079, pluginId: Loader, methodName: probe, methodData: {"url":"https:\/\/10.0.2.2:8123\/seite"}
+12-24 08:23:42.362  4471  4758 I CapacitorCookies: Getting cookies at: 'https://10.0.2.2:8123/seite'
+12-24 08:23:42.391   516  4462 I ImeTracker: de.foxloader.app:ccc106b3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:23:42.391   516  4462 I ImeTracker: de.foxloader.app:ccc106b3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:23:42.684  4471  4758 D Capacitor: Sending plugin error: {"save":false,"callbackId":"86594079","pluginId":"Loader","methodName":"probe","success":false,"error":{"message":"Keine Verbindung: Unable to parse TLS packet header"}}
+12-24 08:23:42.686  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594080, pluginId: Loader, methodName: probe
+12-24 08:23:42.686  4471  4471 V Capacitor: callback: 86594080, pluginId: Loader, methodName: probe, methodData: {"url":"http:\/\/10.0.2.2:8123\/seite","cookies":true}
+12-24 08:23:42.688  4471  4761 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/seite'
+12-24 08:23:42.733  4471  4471 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86594081, pluginId: Loader, methodName: get
+12-24 08:23:42.733  4471  4471 V Capacitor: callback: 86594081, pluginId: Loader, methodName: get, methodData: {"url":"http:\/\/10.0.2.2:8123\/seite","headers":{"Accept":"text\/html,application\/xhtml+xml"}}
+12-24 08:23:42.734  4471  4763 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/seite'
+12-24 08:23:42.897  4471  4471 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@de.foxloader.app>
