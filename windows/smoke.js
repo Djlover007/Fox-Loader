@@ -81,6 +81,19 @@ module.exports = async function (x) {
     id = await add({ url: B + '/a.m4a', name: 'Lied', ext: 'm4a', kind: 'audio', conv: 'mp3', tags: { title: 'Fuchslied Ä', artist: 'Mr.Fox' }, cover: B + '/cover.jpg' }); j = await wait(id, ['done', 'error']); inf = j.state === 'done' ? info(j.path) : ''; ok('MP3 mit Titel und Cover', /Audio: mp3/.test(inf) && /mjpeg/.test(inf) && /Mr\.Fox/.test(inf), j.error || path.basename(j.path));
     ok('Fertige in der Liste', await until(() => ui('hist.length>=5'), 5000) && await until(() => !x.engine.jobs.length, 5000), 'noch im Manager: ' + x.engine.jobs.length);
 
+    // ---- Ganzer Ablauf in der Oberflaeche: Beitrag laden, Adresse laeuft mittendrin ab, frische holen, weiter ----
+    const get0 = x.api.get, S2 = 96 * 1048576 + 5, H2 = sha(S2); let ver = 0;
+    x.api.get = async a => {
+      if (!/tweet-result/.test(a.url)) return get0(a);
+      tok = 't' + (++ver);
+      return { status: 200, url: a.url, type: 'application/json', cookies: '', length: -1, body: JSON.stringify({ __typename: 'Tweet', text: 'Fuchs im Schnee', user: { name: 'Fuchs', screen_name: 'fuchs' }, mediaDetails: [{ type: 'video', media_url_https: B + '/cover.jpg', video_info: { duration_millis: 12000, variants: [{ bitrate: 1, content_type: 'video/mp4', url: B + '/datei?tok=' + tok + '&slow=6&size=' + S2 + '&e=/1280x720/.mp4' }] } }] }) };
+    };
+    hits.length = 0; await ui('go("load");lookup("https://x.com/fuchs/status/123456789");0'); await until(() => ui('!!(cur&&cur.tw&&cur.tw.media.length)'), 8000); await sleep(300); await shot('ui-beitrag', x.win.webContents);
+    await ui('dl(0);0'); const vor = await until(() => { const q = x.engine.jobs[0], n = q ? x.engine.doneBytes(q) : 0; return n > 8e6 ? n : 0; }, 9000, 10) || 0; tok = 'weg'; await shot('ui-laedt', x.win.webContents);
+    const fertig = await until(() => ui('isDone("x:123456789-0")'), 40000), fj = Array.from(fin.values()).pop();
+    ok('Abgelaufener Link: frische Adresse, weiter', fertig && ver >= 2 && vor > 0 && shaF(fj.path) === H2 && !hits.some(h => /tok=t2/.test(h.u) && /^bytes=0-8/.test(h.h.range || '')), ver + ' Abfragen, ' + Math.round(vor / 1048576) + ' MB vorher'); x.api.get = get0;
+    ok('Karte zeigt Gespeichert', await until(() => ui('/Gespeichert/.test(document.querySelector("#main").textContent)'), 4000));
+
     // ---- Datei schreiben ----
     await x.api.fileOpen({ id: 'w', name: 'Text: mit/Zeichen', kind: 'file', ext: 'srt' }); await x.api.fileWrite({ id: 'w', data: Buffer.from('Hallo').toString('base64') }); const w = await x.api.fileClose({ id: 'w' }); ok('Datei schreiben', fs.readFileSync(w.uri, 'utf8') === 'Hallo' && /Text mit Zeichen\.srt$/.test(w.uri), w.file);
 

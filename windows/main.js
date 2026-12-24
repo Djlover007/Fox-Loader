@@ -143,6 +143,15 @@ const api = {
   },
   async openDir(a) { const d = dirFor(a.kind || 'video'); fs.mkdirSync(d, { recursive: true }); const er = await shell.openPath(d); if (er) throw new Error(er); },
 
+  // ---- Favoriten beobachten: die Oberflaeche prueft selbst, hier nur die Meldung ----
+  watch: () => {},
+  notify(a) {
+    if (SMOKE) { api.notes = (api.notes || []).concat(a); return; }
+    if (!Notification.isSupported()) return;
+    const n = new Notification({ title: String(a.title || 'Fox Loader'), body: String(a.text || ''), icon: ICON });
+    n.on('click', () => { show(); if (a.open) emit('shared', { text: String(a.open) }); }); n.show();
+  },
+
   // ---- Windows-Extras ----
   winSet(a) {
     if (a.tray != null) { cfg.tray = !!a.tray; saveCfg(); }

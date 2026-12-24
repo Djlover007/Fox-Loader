@@ -21,7 +21,7 @@ contextBridge.exposeInMainWorld('Capacitor', {
   Plugins: {
     Loader: plugin('', ['dmAdd', 'dmFiles', 'dmSetFiles', 'dmList', 'dmPause', 'dmResume', 'dmCancel', 'dmRemove', 'dmPauseAll', 'dmResumeAll', 'dmConfig', 'dmUpdate', 'probe', 'getShared', 'clip', 'copy', 'get', 'image',
       'webFetch', 'grabStart', 'grabScroll', 'grabStop', 'scanPage', 'browse', 'cookie', 'logins', 'login', 'logout', 'preview', 'cancel', 'fileOpen', 'fileWrite', 'fileClose', 'fileAbort', 'exists', 'remove', 'play', 'share', 'openUrl',
-      'dirs', 'pickDir', 'openDir', 'winSet', 'sysInfo']),
+      'dirs', 'pickDir', 'openDir', 'winSet', 'sysInfo', 'watch', 'notify']),
     Updater: plugin('upd-', ['info', 'download', 'install'])
   }
 });
