@@ -615,7 +615,7 @@ final class FoxBrowser {
         if (u == null) {
             return;
         }
-        String fn = URLUtil.guessFileName(u, cd, mime);
+        String fn = u.startsWith("blob:") || u.startsWith("data:") ? URLUtil.guessFileName(u, cd, mime) : DownloadEngine.fileName(u, cd, mime);
         int dot = fn.lastIndexOf('.');
         String base = dot > 0 ? fn.substring(0, dot) : fn;
         String ext = dot > 0 ? fn.substring(dot + 1).toLowerCase(Locale.ROOT) : "";
@@ -999,7 +999,7 @@ final class FoxBrowser {
         String u = active.url();
         boolean st = u.startsWith(START) || u.startsWith("about:");
         if (!addr.hasFocus()) {
-            addr.setText(st ? "" : u.replaceFirst("^https://(www\\.)?", ""));
+            addr.setText(st ? "" : u.replaceFirst("^https://(www\\.)?", "").replaceFirst("^([^/]+)/$", "$1"));
         }
         boolean m = markIndex(u) >= 0;
         star.setText(m ? "\u2605" : "\u2606");

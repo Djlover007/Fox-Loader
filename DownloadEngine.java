@@ -14,7 +14,6 @@ import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import android.webkit.CookieManager;
 import android.webkit.MimeTypeMap;
-import android.webkit.URLUtil;
 
 import androidx.core.content.FileProvider;
 
@@ -1331,6 +1330,71 @@ public class DownloadEngine {
         }
     }
 
+    private static final Pattern CD_STAR = Pattern.compile("(?i)filename\\*\\s*=\\s*\"?([\\w-]*)'[^']*'([^;\"]+)");
+    private static final Pattern CD_NAME = Pattern.compile("(?i)filename\\s*=\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|([^;]+))");
+
+    private static String percent(String s, String cs) {
+        try {
+            return java.net.URLDecoder.decode(s.replace("+", "%2B"), cs == null || cs.isEmpty() ? "UTF-8" : cs);
+        } catch (Exception e) {
+            return s;
+        }
+    }
+
+    /** Dateiname wie im Browser: Kopfzeile (auch filename*=UTF-8''...), sonst letzter Teil der Adresse. Android selbst kennt die neue Schreibweise nicht. */
+    static String fileName(String url, String cd, String mime) {
+        String n = "";
+        String d = cd == null ? "" : cd;
+        Matcher m = CD_STAR.matcher(d);
+        if (m.find()) {
+            n = percent(m.group(2).trim(), m.group(1));
+        }
+        if (n.isEmpty()) {
+            m = CD_NAME.matcher(d);
+            if (m.find()) {
+                n = (m.group(1) != null ? m.group(1).replaceAll("\\\\(.)", "$1") : m.group(2)).trim();
+                // Kopfzeilen kommen als Latin-1 an, oft steckt UTF-8 darin
+                try {
+                    String u8 = new String(n.getBytes("ISO-8859-1"), "UTF-8");
+                    if (n.matches("(?s).*[\\x80-\\xff].*") && n.matches("(?s)[\\x00-\\xff]*") && u8.indexOf('\ufffd') < 0) {
+                        n = u8;
+                    }
+                } catch (Exception ignored) {
+                    // so lassen
+                }
+                if (n.matches("(?s).*%[0-9A-Fa-f]{2}.*")) {
+                    n = percent(n, "");
+                }
+            }
+        }
+        if (n.isEmpty()) {
+            try {
+                String p = new URL(url).getPath();
+                while (p.endsWith("/")) {
+                    p = p.substring(0, p.length() - 1);
+                }
+                n = percent(p.substring(p.lastIndexOf('/') + 1), "");
+            } catch (Exception e) {
+                n = "";
+            }
+        }
+        n = n.replace('\\', '/');
+        n = n.substring(n.lastIndexOf('/') + 1).trim();
+        if (n.isEmpty()) {
+            n = "download";
+        }
+        String t = mime == null ? "" : mime.split(";")[0].trim().toLowerCase(Locale.ROOT);
+        String e = t.isEmpty() || t.equals("application/octet-stream") ? null : MimeTypeMap.getSingleton().getExtensionFromMimeType(t);
+        int dot = n.lastIndexOf('.');
+        if (dot <= 0 || !n.substring(dot + 1).matches("[A-Za-z0-9]{1,8}")) {
+            return n + "." + (e == null || e.isEmpty() ? "bin" : e);
+        }
+        if (n.matches("(?i).*\\.(php|aspx?|jsp|cgi|do)") && e != null && !e.isEmpty() && !e.startsWith("htm")) {
+            return n.substring(0, dot) + "." + e;
+        }
+        return n;
+    }
+
     /** Prueft eine Adresse: Groesse, Typ, Dateiname, ob Teile/Fortsetzen moeglich sind. */
     JSONObject probe(Job j, String url) throws Exception {
         HttpURLConnection c = open(j, url, "bytes=0-0", "GET");
@@ -1353,8 +1417,7 @@ public class DownloadEngine {
             }
             o.put("size", size);
             o.put("resumable", res);
-            String fn = URLUtil.guessFileName(c.getURL().toString(), cd, ct == null ? null : ct.split(";")[0].trim());
-            o.put("filename", fn == null ? "" : fn);
+            o.put("filename", fileName(c.getURL().toString(), cd, ct));
             return o;
         } finally {
             try {
