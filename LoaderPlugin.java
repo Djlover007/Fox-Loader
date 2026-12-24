@@ -1006,9 +1006,14 @@ public class LoaderPlugin extends Plugin {
     private static final String SCAN_PAGE_JS = "(function(){try{var o={u:location.href,t:document.title||'',f:[],v:[]};"
             + "var fr=document.querySelectorAll('iframe');for(var i=0;i<fr.length;i++){var s=fr[i].src||fr[i].getAttribute('data-src')||'';if(s)o.f.push(s);}"
             + "var vs=document.querySelectorAll('video,source');for(var j=0;j<vs.length;j++){var e=vs[j],s2=e.currentSrc||e.src||'';if(s2&&s2.indexOf('blob:')!==0)o.v.push(s2);}"
-            + "var h=document.documentElement.outerHTML||'';o.h=h.length>1500000?h.slice(0,1500000):h;return JSON.stringify(o);}catch(x){return '{}';}})()";
+            + "o.c=window.__foxCfg||[];var h=document.documentElement.outerHTML||'';o.h=h.length>1500000?h.slice(0,1500000):h;return JSON.stringify(o);}catch(x){return '{}';}})()";
 
-    @SuppressLint("SetJavaScriptEnabled")
+    // Der Vimeo-Player steckt in einem fremden Rahmen: er reicht seine Angaben an die Seite weiter
+    private static final String CFG_JS = "(function(){try{if(location.hostname==='player.vimeo.com'){var n=0,t=setInterval(function(){var c=window.playerConfig;"
+            + "if(c&&c.request){clearInterval(t);window.top.postMessage({__fox:'cfg',c:JSON.stringify(c)},'*');}if(++n>80)clearInterval(t);},250);}"
+            + "if(window===window.top)window.addEventListener('message',function(e){if(e.data&&e.data.__fox==='cfg')(window.__foxCfg=window.__foxCfg||[]).push(String(e.data.c));});}catch(x){}})();";
+
+    @SuppressLint({"SetJavaScriptEnabled", "RequiresFeature"})
     @PluginMethod
     public void scanPage(final PluginCall call) {
         final String url = call.getString("url", "");
@@ -1029,6 +1034,15 @@ public class LoaderPlugin extends Plugin {
                 st.setMediaPlaybackRequiresUserGesture(true);
                 st.setLoadsImagesAutomatically(false);
                 CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+                try {
+                    if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                        HashSet<String> all = new HashSet<>();
+                        all.add("*");
+                        WebViewCompat.addDocumentStartJavaScript(w, CFG_JS, all);
+                    }
+                } catch (Throwable ignored) {
+                    // aeltere WebView: ohne Vimeo-Angaben
+                }
                 final String pageHost = hostOf(url);
                 final org.json.JSONArray net = new org.json.JSONArray();
                 final HashSet<String> seen = new HashSet<>();
@@ -1050,6 +1064,8 @@ public class LoaderPlugin extends Plugin {
                                 o.put("html", r.optString("h", ""));
                                 org.json.JSONArray f = r.optJSONArray("f");
                                 o.put("frames", f == null ? new org.json.JSONArray() : f);
+                                org.json.JSONArray cc = r.optJSONArray("c");
+                                o.put("cfg", cc == null ? new org.json.JSONArray() : cc);
                                 org.json.JSONArray vv = r.optJSONArray("v");
                                 o.put("videos", vv == null ? new org.json.JSONArray() : vv);
                             }
@@ -1088,13 +1104,13 @@ public class LoaderPlugin extends Plugin {
                         String u = req.getUrl().toString();
                         String path = req.getUrl().getPath() == null ? "" : req.getUrl().getPath();
                         boolean hls = path.toLowerCase(java.util.Locale.ROOT).endsWith(".m3u8");
-                        if (MEDIA_EXT.matcher(path).find() && (hls || !SEGMENT.matcher(path).find())) {
+                        if (FoxBrowser.MEDIA_EXT.matcher(path).find() && (hls || !FoxBrowser.SEGMENT.matcher(path).find())) {
                             synchronized (net) {
                                 if (seen.add(u) && net.length() < 40) {
                                     try {
                                         JSONObject x = new JSONObject();
                                         x.put("url", u);
-                                        x.put("ref", reqHeader(req, "Referer"));
+                                        x.put("ref", FoxBrowser.header(req, "Referer"));
                                         net.put(x);
                                     } catch (Exception ignored) {
                                         // egal
@@ -1127,195 +1143,6 @@ public class LoaderPlugin extends Plugin {
                 call.reject(String.valueOf(e.getMessage()));
             }
         });
-    }
-
-    // ---------------- Browser in der App (Seite durchsuchen, dann "Laden") ----------------
-
-    private WebView bv = null;
-    private String bvHost = "";
-    private volatile String bvPage = "";
-    private volatile String bvTitle = "";
-    private final java.util.LinkedHashMap<String, String> bvMedia = new java.util.LinkedHashMap<>();
-    private TextView bvFab = null;
-
-    // Medien-Erkennung (wie bei 1DM): Video-/Ton-Adressen, die eine Seite laedt
-    private static final Pattern MEDIA_EXT = Pattern.compile("(?i)\\.(mp4|m4v|webm|mkv|mov|flv|3gp|avi|wmv|m3u8|mp3|m4a|aac|ogg|oga|opus|wav|flac)$");
-    private static final Pattern SEGMENT = Pattern.compile("(?i)(seg|segment|chunk|frag|fragment|part)[-_]?\\d+|/\\d+\\.(mp4|m4s)$|/init[^/]*$|\\.m4s$");
-    // eingebettete Video-Player (Bunny.net Stream), deren Video Fox Loader selbst aufloesen kann
-    private static final Pattern EMBED = Pattern.compile("(?i)^https?://((iframe|player)\\.mediadelivery\\.net|video\\.bunnycdn\\.com)/(embed|play)/\\d+/[0-9a-f-]{36}");
-    // von welcher Seite eine Adresse angefragt wurde (manche Server liefern nur mit passendem Referer)
-    private final Map<String, String> bvRefs = Collections.synchronizedMap(new HashMap<String, String>());
-
-    public class SniffBridge {
-        @JavascriptInterface
-        public void found(String u, String title) {
-            if (title != null && !title.isEmpty()) {
-                bvTitle = title;
-            }
-            sniff(u, "seite");
-        }
-    }
-
-    private void sniff(String u, String how) {
-        sniff(u, how, null);
-    }
-
-    private void sniff(String u, String how, String ref) {
-        try {
-            if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) {
-                return;
-            }
-            Uri x = Uri.parse(u);
-            String path = x.getPath() == null ? "" : x.getPath();
-            String host = x.getHost() == null ? "" : x.getHost().toLowerCase();
-            if (host.contains("googlevideo.com") || host.contains("doubleclick") || isAd(host, bvHost)) {
-                return;
-            }
-            boolean player = EMBED.matcher(u).find();
-            boolean hls = path.toLowerCase().endsWith(".m3u8");
-            if (!player) {
-                if (!MEDIA_EXT.matcher(path).find()) {
-                    return;
-                }
-                if (!hls && SEGMENT.matcher(path).find()) {
-                    return;
-                }
-            }
-            boolean added;
-            synchronized (bvMedia) {
-                if (bvMedia.containsKey(u) || bvMedia.size() >= 40) {
-                    return;
-                }
-                bvMedia.put(u, player ? "player" : how);
-                added = true;
-            }
-            if (ref != null && !ref.isEmpty()) {
-                bvRefs.put(u, ref);
-            }
-            if (added) {
-                updateFab();
-            }
-        } catch (Exception ignored) {
-            // egal
-        }
-    }
-
-    private static String reqHeader(android.webkit.WebResourceRequest req, String name) {
-        try {
-            Map<String, String> h = req.getRequestHeaders();
-            if (h == null) {
-                return "";
-            }
-            for (Map.Entry<String, String> e : h.entrySet()) {
-                if (e.getKey() != null && e.getKey().equalsIgnoreCase(name)) {
-                    return e.getValue() == null ? "" : e.getValue();
-                }
-            }
-        } catch (Exception ignored) {
-            // egal
-        }
-        return "";
-    }
-
-    private static String originOf(String u) {
-        try {
-            Uri p = Uri.parse(u);
-            if (p.getScheme() == null || p.getHost() == null) {
-                return "";
-            }
-            return p.getScheme() + "://" + p.getHost() + (p.getPort() > 0 ? ":" + p.getPort() : "");
-        } catch (Exception e) {
-            return "";
-        }
-    }
-
-    private void updateFab() {
-        final TextView f = bvFab;
-        if (f == null) {
-            return;
-        }
-        final int n;
-        synchronized (bvMedia) {
-            n = bvMedia.size();
-        }
-        f.post(() -> {
-            f.setText("\uD83C\uDFAC " + n);
-            f.setVisibility(n > 0 ? android.view.View.VISIBLE : android.view.View.GONE);
-        });
-    }
-
-    private static String shortName(String u) {
-        try {
-            String p = Uri.parse(u).getLastPathSegment();
-            if (p == null || p.isEmpty()) {
-                return "Datei";
-            }
-            return p.length() > 40 ? p.substring(0, 37) + "\u2026" : p;
-        } catch (Exception e) {
-            return "Datei";
-        }
-    }
-
-    /** Download aus dem Browser an den Download-Manager geben. */
-    private String browserGrab(String u, String name, String ext, String mime, String kind, String ua) {
-        try {
-            JSONObject spec = new JSONObject();
-            boolean hls = Uri.parse(u).getPath() != null && Uri.parse(u).getPath().toLowerCase().endsWith(".m3u8");
-            spec.put("url", u);
-            spec.put("type", hls ? "hls" : "file");
-            spec.put("name", name == null ? "" : name);
-            spec.put("ext", hls ? "mp4" : (ext == null ? "" : ext));
-            if (mime != null && !mime.isEmpty() && !mime.equals("application/octet-stream")) {
-                spec.put("mime", mime);
-            }
-            spec.put("kind", hls ? "video" : (kind == null ? "auto" : kind));
-            JSONObject h = new JSONObject();
-            h.put("User-Agent", ua == null || ua.isEmpty() ? UA : ua);
-            String ref = bvRefs.get(u);
-            if (ref != null && !ref.isEmpty()) {
-                // so, wie der Player der Seite die Adresse selbst abgefragt hat
-                h.put("Referer", ref);
-                String org = originOf(ref);
-                if (!org.isEmpty()) {
-                    h.put("Origin", org);
-                }
-            } else if (!bvPage.isEmpty()) {
-                h.put("Referer", bvPage);
-            }
-            spec.put("headers", h);
-            spec.put("cookies", true);
-            JSONObject meta = new JSONObject();
-            meta.put("src", "browser");
-            meta.put("page", bvPage);
-            meta.put("title", bvTitle);
-            spec.put("meta", meta.toString());
-            if (needStorage()) {
-                return null;
-            }
-            eng().add(spec);
-            return name;
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-    private void toastOn(Activity act, String msg) {
-        act.runOnUiThread(() -> android.widget.Toast.makeText(act, msg, android.widget.Toast.LENGTH_SHORT).show());
-    }
-
-    private void grabFromPage(Activity act, String u, String kind) {
-        String title = bvTitle == null ? "" : bvTitle.replaceAll("\\s+", " ").trim();
-        String fn = shortName(u);
-        String base = fn;
-        String ext = "";
-        int dot = fn.lastIndexOf('.');
-        if (dot > 0) {
-            base = fn.substring(0, dot);
-            ext = fn.substring(dot + 1).toLowerCase();
-        }
-        String name = !title.isEmpty() && !"file".equals(kind) ? title : base;
-        String r = browserGrab(u, name, ext, "", kind, UA);
-        toastOn(act, r == null ? "Download konnte nicht starten" : "\u2B07 Wird geladen \u2013 siehe Downloads");
     }
 
     // ---- Werbeblocker: blockt Anfragen an bekannte Werbe- und Tracker-Adressen ----
@@ -1427,326 +1254,107 @@ public class LoaderPlugin extends Plugin {
         }
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
+    // ---------------- Browser in der App (siehe FoxBrowser) ----------------
+
+    private FoxBrowser browser = null;
+
     @PluginMethod
     public void browse(final PluginCall call) {
         final String url = call.getString("url", "");
         final boolean adblock = !Boolean.FALSE.equals(call.getBoolean("adblock", true));
         final Activity act = getActivity();
         if (act == null || url == null || !url.startsWith("https://")) {
-            call.reject("Ungueltige Adresse");
+            call.reject("Ungültige Adresse");
             return;
         }
-        if (adblock) {
-            loadAdList();
-        }
+        loadAdList();
+        final JSArray marks = call.getArray("marks", new JSArray());
+        final JSArray sites = call.getArray("sites", new JSArray());
         act.runOnUiThread(() -> {
             try {
-                final String[] action = {"close"};
-                if (bv == null) {
-                    bv = new WebView(act);
-                    WebSettings st = bv.getSettings();
-                    st.setJavaScriptEnabled(true);
-                    st.setDomStorageEnabled(true);
-                    st.setUserAgentString(UA);
-                    st.setSupportMultipleWindows(false);
-                    st.setJavaScriptCanOpenWindowsAutomatically(false);
-                    st.setMediaPlaybackRequiresUserGesture(true);
-                    CookieManager.getInstance().setAcceptThirdPartyCookies(bv, true);
-                    bv.addJavascriptInterface(new SniffBridge(), "FoxSniff");
-                }
-                if (bv.getParent() != null) {
-                    ((ViewGroup) bv.getParent()).removeView(bv);
-                }
-                String h = hostOf(url);
-                if (bv.getUrl() == null || !h.equals(bvHost)) {
-                    bvHost = h;
-                    bv.clearHistory();
-                    bv.loadUrl(url);
-                }
-
-                LinearLayout root = new LinearLayout(act);
-                root.setOrientation(LinearLayout.VERTICAL);
-                root.setBackgroundColor(Color.WHITE);
-                LinearLayout bar = new LinearLayout(act);
-                bar.setOrientation(LinearLayout.HORIZONTAL);
-                bar.setGravity(Gravity.CENTER_VERTICAL);
-                bar.setBackgroundColor(Color.rgb(17, 17, 20));
-                bar.setPadding(dp(act, 4), dp(act, 6), dp(act, 8), dp(act, 6));
-                Button close = new Button(act);
-                close.setText("\u2715");
-                close.setTextColor(Color.WHITE);
-                close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-                close.setBackgroundColor(Color.TRANSPARENT);
-                bar.addView(close, new LinearLayout.LayoutParams(dp(act, 48), dp(act, 46)));
-                Button back = new Button(act);
-                back.setText("\u2039");
-                back.setTextColor(Color.WHITE);
-                back.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
-                back.setBackgroundColor(Color.TRANSPARENT);
-                bar.addView(back, new LinearLayout.LayoutParams(dp(act, 44), dp(act, 46)));
-                final TextView t = new TextView(act);
-                t.setTextColor(Color.rgb(220, 220, 220));
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-                t.setMaxLines(1);
-                t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                t.setText(bv.getUrl() == null ? url : bv.getUrl());
-                bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                final TextView shield = new TextView(act);
-                shield.setTextColor(Color.rgb(120, 220, 160));
-                shield.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-                shield.setPadding(dp(act, 6), 0, dp(act, 8), 0);
-                shield.setText(adblock ? "\uD83D\uDEE1 " + adCount : "");
-                bar.addView(shield);
-                Button load = new Button(act);
-                load.setText("\u2193 Laden");
-                load.setAllCaps(false);
-                load.setTextColor(Color.WHITE);
-                load.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-                load.setBackgroundColor(Color.rgb(232, 100, 12));
-                load.setPadding(dp(act, 14), 0, dp(act, 14), 0);
-                bar.addView(load, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(act, 42)));
-                root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                android.widget.FrameLayout frame = new android.widget.FrameLayout(act);
-                frame.addView(bv, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                final TextView fab = new TextView(act);
-                android.graphics.drawable.GradientDrawable fbg = new android.graphics.drawable.GradientDrawable();
-                fbg.setColor(Color.rgb(232, 100, 12));
-                fbg.setCornerRadius(dp(act, 28));
-                fab.setBackground(fbg);
-                fab.setTextColor(Color.WHITE);
-                fab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-                fab.setPadding(dp(act, 18), dp(act, 12), dp(act, 18), dp(act, 12));
-                fab.setElevation(dp(act, 6));
-                fab.setVisibility(android.view.View.GONE);
-                android.widget.FrameLayout.LayoutParams flp = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                flp.gravity = Gravity.BOTTOM | Gravity.END;
-                flp.setMargins(0, 0, dp(act, 16), dp(act, 24));
-                frame.addView(fab, flp);
-                root.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-                bvFab = fab;
-                updateFab();
-                final String[] outUrl = {null};
-                final String[] outRef = {null};
-
-                fab.setOnClickListener(v -> {
-                    final List<String> keys;
-                    synchronized (bvMedia) {
-                        keys = new ArrayList<>(bvMedia.keySet());
-                    }
-                    if (keys.isEmpty()) {
-                        return;
-                    }
-                    String[] labels = new String[keys.size()];
-                    final boolean[] isPlayer = new boolean[keys.size()];
-                    for (int i = 0; i < keys.size(); i++) {
-                        String u = keys.get(i);
-                        String lp = u.toLowerCase();
-                        boolean hlsU = lp.contains(".m3u8");
-                        boolean aud = lp.matches(".*\\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)(\\?.*)?$");
-                        String host = Uri.parse(u).getHost();
-                        String how;
-                        synchronized (bvMedia) {
-                            how = bvMedia.get(u);
+                if (browser == null) {
+                    browser = new FoxBrowser(new FoxBrowser.Host() {
+                        @Override
+                        public boolean isAd(String host, String page) {
+                            return LoaderPlugin.this.isAd(host, page);
                         }
-                        isPlayer[i] = "player".equals(how);
-                        labels[i] = (isPlayer[i] ? "\u25B6 Eingebetteter Video-Player" : hlsU ? "\uD83D\uDCFA Stream (HLS)" : aud ? "\uD83C\uDFB5 " + shortName(u) : "\uD83C\uDFAC " + shortName(u)) + "  \u00B7  " + (host == null ? "" : host);
-                    }
-                    new android.app.AlertDialog.Builder(act)
-                            .setTitle("Gefundene Medien (" + keys.size() + ") \u2013 antippen zum Laden")
-                            .setItems(labels, (dlg, which) -> {
-                                if (isPlayer[which]) {
-                                    // Player-Seite in Fox Loader aufloesen (Qualitaeten, Titel, Vorschau)
-                                    outUrl[0] = keys.get(which);
-                                    outRef[0] = bvPage;
-                                    action[0] = "load";
-                                    ((Dialog) bv.getTag()).dismiss();
-                                } else {
-                                    grabFromPage(act, keys.get(which), "auto");
+
+                        @Override
+                        public boolean grab(JSONObject spec) {
+                            try {
+                                if (needStorage()) {
+                                    return false;
                                 }
-                            })
-                            .setNegativeButton("Schlie\u00DFen", null)
-                            .show();
-                });
-
-                // Dateien, die die Seite zum Herunterladen anbietet (ZIP, APK, PDF ...)
-                bv.setDownloadListener((u, ua, cd, mime, len) -> {
-                    if (u == null || !(u.startsWith("https://") || u.startsWith("http://"))) {
-                        toastOn(act, "Diese Datei erzeugt die Seite selbst, die kann ich nicht laden.");
-                        return;
-                    }
-                    String fn = URLUtil.guessFileName(u, cd, mime);
-                    String base = fn;
-                    String ext = "";
-                    int dot = fn.lastIndexOf('.');
-                    if (dot > 0) {
-                        base = fn.substring(0, dot);
-                        ext = fn.substring(dot + 1).toLowerCase();
-                    }
-                    String r = browserGrab(u, base, ext, mime, "auto", ua);
-                    toastOn(act, r == null ? "Download konnte nicht starten" : "\u2B07 " + fn + " wird geladen \u2013 siehe Downloads");
-                });
-
-                // Lange druecken auf Link oder Bild
-                bv.setOnLongClickListener(v -> {
-                    WebView.HitTestResult hr = bv.getHitTestResult();
-                    if (hr == null) {
-                        return false;
-                    }
-                    final String ex = hr.getExtra();
-                    int ty = hr.getType();
-                    if (ex == null || !(ex.startsWith("https://") || ex.startsWith("http://"))) {
-                        return false;
-                    }
-                    boolean img = ty == WebView.HitTestResult.IMAGE_TYPE || ty == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE;
-                    boolean link = ty == WebView.HitTestResult.SRC_ANCHOR_TYPE;
-                    if (!img && !link) {
-                        return false;
-                    }
-                    String[] items = img
-                            ? new String[]{"Bild speichern", "Bild in Fox Loader \u00F6ffnen", "Bildadresse kopieren"}
-                            : new String[]{"In Fox Loader \u00F6ffnen (Video suchen)", "Als Datei laden", "Link kopieren"};
-                    new android.app.AlertDialog.Builder(act)
-                            .setTitle(shortName(ex))
-                            .setItems(items, (dlg, which) -> {
-                                if (which == 0 && img) {
-                                    grabFromPage(act, ex, "image");
-                                } else if (which == 0 || (which == 1 && img)) {
-                                    outUrl[0] = ex;
-                                    outRef[0] = bvPage;
-                                    action[0] = "load";
-                                    ((Dialog) bv.getTag()).dismiss();
-                                } else if (which == 1) {
-                                    grabFromPage(act, ex, "auto");
-                                } else {
-                                    ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
-                                    if (cm != null) {
-                                        cm.setPrimaryClip(ClipData.newPlainText("Link", ex));
-                                        toastOn(act, "Kopiert");
-                                    }
-                                }
-                            })
-                            .show();
-                    return true;
-                });
-
-                bv.setWebViewClient(new WebViewClient() {
-                    @Override
-                    public void onPageStarted(WebView view, String u, android.graphics.Bitmap icon) {
-                        bvPage = u;
-                        bvTitle = "";
-                        synchronized (bvMedia) {
-                            bvMedia.clear();
+                                eng().add(spec);
+                                return true;
+                            } catch (Exception e) {
+                                return false;
+                            }
                         }
-                        bvRefs.clear();
-                        updateFab();
-                    }
 
-                    @Override
-                    public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest req) {
-                        if (adblock && !req.isForMainFrame() && isAd(req.getUrl().getHost(), bvHost)) {
-                            adCount++;
-                            shield.post(() -> shield.setText("\uD83D\uDEE1 " + adCount));
-                            return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
+                        @Override
+                        public void event(String name, JSONObject data) {
+                            try {
+                                notifyListeners(name, new JSObject(data.toString()), "magnet".equals(name));
+                            } catch (Exception ignored) {
+                                // egal
+                            }
                         }
-                        if (!req.isForMainFrame()) {
-                            sniff(req.getUrl().toString(), "netz", reqHeader(req, "Referer"));
-                        }
-                        return null;
-                    }
 
-                    @Override
-                    public void onPageFinished(WebView view, String u) {
-                        bvPage = u;
-                        view.evaluateJavascript("(function(){if(window.__foxSniff)return;window.__foxSniff=1;var seen={};"
-                                + "function chk(){try{var els=document.querySelectorAll('video,audio,source');for(var i=0;i<els.length;i++){var e=els[i];"
-                                + "var u=e.currentSrc||e.src||'';if(u&&u.indexOf('blob:')!==0&&u.indexOf('data:')!==0&&!seen[u]){seen[u]=1;FoxSniff.found(u,document.title||'');}}"
-                                + "var fr=document.querySelectorAll('iframe');for(var k=0;k<fr.length;k++){var s=fr[k].src||fr[k].getAttribute('data-src')||'';"
-                                + "if(/mediadelivery\\.net\\/(embed|play)\\/|video\\.bunnycdn\\.com\\/(embed|play)\\//.test(s)&&!seen[s]){seen[s]=1;FoxSniff.found(s,document.title||'');}}"
-                                + "if(document.title)FoxSniff.found('',document.title);}catch(x){}}chk();setInterval(chk,2500);})();", null);
-                        if (adblock) {
-                            // uebliche Werbeflaechen ausblenden
-                            view.evaluateJavascript("(function(){if(document.getElementById('foxab'))return;var s=document.createElement('style');s.id='foxab';"
-                                    + "s.textContent='[id^=\"ad-\"],[id^=\"ads-\"],[class*=\"advert\"],[class*=\"ad-banner\"],[class*=\"adsbox\"],[class*=\"ad-container\"],"
-                                    + "[class*=\"sponsor\"],iframe[src*=\"ads\"],ins.adsbygoogle,.exo-native-widget,.remove-ads,#video-ad,.video-ad{display:none!important}';"
-                                    + "(document.head||document.documentElement).appendChild(s);})();", null);
+                        @Override
+                        public String save(String name, String mime, byte[] data) throws Exception {
+                            return saveBytes(name, mime, data);
                         }
-                    }
-
-                    @Override
-                    public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest req) {
-                        String s = req.getUrl().toString();
-                        if (s.startsWith("magnet:")) {
-                            onMagnet(act, s);
-                            return true;
-                        }
-                        // keine fremden Apps oder Werbe-Weiterleitungen starten
-                        return !(s.startsWith("https://") || s.startsWith("http://"));
-                    }
-
-                    @Override
-                    public void doUpdateVisitedHistory(WebView view, String u, boolean reload) {
-                        t.setText(u);
-                        bvPage = u;
-                    }
-                });
-
-                final Dialog d = new Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
-                bv.setTag(d);
-                close.setOnClickListener(v -> d.dismiss());
-                back.setOnClickListener(v -> {
-                    if (bv.canGoBack()) {
-                        bv.goBack();
-                    }
-                });
-                load.setOnClickListener(v -> {
-                    action[0] = "load";
-                    d.dismiss();
-                });
-                d.setOnKeyListener((di, code, ev) -> {
-                    if (code == android.view.KeyEvent.KEYCODE_BACK && ev.getAction() == android.view.KeyEvent.ACTION_UP) {
-                        if (bv.canGoBack()) {
-                            bv.goBack();
-                        } else {
-                            d.dismiss();
-                        }
-                        return true;
-                    }
-                    return code == android.view.KeyEvent.KEYCODE_BACK;
-                });
-                d.setOnDismissListener(di -> {
-                    bvFab = null;
-                    String cu = outUrl[0] != null ? outUrl[0] : bv.getUrl();
-                    try {
-                        bv.onPause();
-                        bv.evaluateJavascript("document.querySelectorAll('video,audio').forEach(function(m){try{m.pause()}catch(e){}})", null);
-                        if (bv.getParent() != null) {
-                            ((ViewGroup) bv.getParent()).removeView(bv);
-                        }
-                    } catch (Exception ignored) {
-                        // egal
-                    }
+                    });
+                }
+                browser.open(act, url, adblock, marks, sites, (action, u, ref) -> {
                     JSObject o = new JSObject();
-                    o.put("action", action[0]);
-                    o.put("url", cu == null ? "" : cu);
-                    o.put("ref", outRef[0] == null ? "" : outRef[0]);
+                    o.put("action", action);
+                    o.put("url", u);
+                    o.put("ref", ref);
                     call.resolve(o);
                 });
-                bv.onResume();
-                d.setContentView(root);
-                d.show();
             } catch (Throwable e) {
                 call.reject(String.valueOf(e.getMessage()));
             }
         });
     }
 
-    /** Magnet-Link (Torrent) aus dem Browser. */
-    private void onMagnet(Activity act, String magnet) {
+    /** Kleine, von einer Seite erzeugte Datei speichern und in der Liste zeigen. */
+    private String saveBytes(String name, String mime, byte[] data) throws Exception {
+        String n = name == null || name.isEmpty() ? "download" : name;
+        int dot = n.lastIndexOf('.');
+        String base = clean(dot > 0 ? n.substring(0, dot) : n);
+        String ext = dot > 0 ? n.substring(dot + 1).toLowerCase().replaceAll("[^a-z0-9]", "") : "";
+        if (ext.isEmpty() || "bin".equals(ext)) {
+            String e = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(mime);
+            ext = e == null ? "bin" : e;
+        }
+        String mt = mime == null || mime.isEmpty() ? DownloadEngine.mimeOf(ext) : mime.split(";")[0];
+        String kind = DownloadEngine.kindOf(mt);
+        Saved sv = newFile(kind, "", mt, base, ext);
+        try {
+            sv.out.write(data);
+            sv.out.close();
+        } catch (Exception e) {
+            sv.abort();
+            throw e;
+        }
+        String uri = finish(sv, mt);
         JSObject o = new JSObject();
-        o.put("text", magnet);
-        notifyListeners("magnet", o, true);
-        toastOn(act, "Torrent erkannt \u2013 siehe Downloads");
+        o.put("id", "b" + System.currentTimeMillis());
+        o.put("type", "file");
+        o.put("state", "done");
+        o.put("name", base);
+        o.put("ext", ext);
+        o.put("kind", kind);
+        o.put("mime", mt);
+        o.put("uri", uri);
+        o.put("done", data.length);
+        o.put("total", data.length);
+        o.put("meta", "{\"src\":\"browser\"}");
+        notifyListeners("dm", o);
+        return base + "." + ext;
     }
 
     // ---------------- Anmeldung (Instagram, Facebook) ----------------
@@ -2294,6 +1902,175 @@ public class LoaderPlugin extends Plugin {
                 cancelled.remove(id);
             }
         }).start();
+    }
+
+    // ---------------- Ton dekodieren: liefert 16-Bit-Werte in Stuecken fuer die MP3-Umwandlung ----------------
+
+    private static class Pcm {
+        MediaExtractor ex;
+        MediaCodec dec;
+        boolean inEnd = false;
+        boolean outEnd = false;
+        int rate = 44100;
+        int ch = 2;
+        boolean flt = false;
+        byte[] first;
+
+        void close() {
+            try {
+                if (dec != null) {
+                    dec.stop();
+                }
+            } catch (Exception ignored) {
+                // egal
+            }
+            try {
+                if (dec != null) {
+                    dec.release();
+                }
+                if (ex != null) {
+                    ex.release();
+                }
+            } catch (Exception ignored) {
+                // egal
+            }
+        }
+
+        void format(MediaFormat f) {
+            if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE)) {
+                rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE);
+            }
+            if (f.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) {
+                ch = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT);
+            }
+            flt = Build.VERSION.SDK_INT >= 24 && f.containsKey(MediaFormat.KEY_PCM_ENCODING) && f.getInteger(MediaFormat.KEY_PCM_ENCODING) == 4;
+        }
+
+        byte[] read(int want) throws Exception {
+            ByteArrayOutputStream bo = new ByteArrayOutputStream(want + 65536);
+            MediaCodec.BufferInfo bi = new MediaCodec.BufferInfo();
+            long idle = System.currentTimeMillis();
+            while (!outEnd && bo.size() < want) {
+                if (!inEnd) {
+                    int i = dec.dequeueInputBuffer(0);
+                    if (i >= 0) {
+                        ByteBuffer b = dec.getInputBuffer(i);
+                        int n = b == null ? -1 : ex.readSampleData(b, 0);
+                        if (n < 0) {
+                            dec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                            inEnd = true;
+                        } else {
+                            dec.queueInputBuffer(i, 0, n, ex.getSampleTime(), 0);
+                            ex.advance();
+                        }
+                    }
+                }
+                int o = dec.dequeueOutputBuffer(bi, 10000);
+                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    format(dec.getOutputFormat());
+                } else if (o >= 0) {
+                    idle = System.currentTimeMillis();
+                    ByteBuffer b = dec.getOutputBuffer(o);
+                    if (b != null && bi.size > 0) {
+                        b.position(bi.offset);
+                        b.limit(bi.offset + bi.size);
+                        byte[] d = new byte[bi.size];
+                        b.get(d);
+                        if (flt) {
+                            ByteBuffer f = ByteBuffer.wrap(d).order(java.nio.ByteOrder.nativeOrder());
+                            byte[] s = new byte[d.length / 2];
+                            for (int k = 0; k + 3 < d.length; k += 4) {
+                                int v = Math.round(Math.max(-1f, Math.min(1f, f.getFloat(k))) * 32767f);
+                                s[k / 2] = (byte) v;
+                                s[k / 2 + 1] = (byte) (v >> 8);
+                            }
+                            d = s;
+                        }
+                        bo.write(d, 0, d.length);
+                    }
+                    dec.releaseOutputBuffer(o, false);
+                    if ((bi.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
+                        outEnd = true;
+                    }
+                }
+                if (System.currentTimeMillis() - idle > 15000) {
+                    throw new Exception("Ton-Umwandlung haengt");
+                }
+            }
+            return bo.toByteArray();
+        }
+    }
+
+    private final Map<String, Pcm> pcms = Collections.synchronizedMap(new HashMap<String, Pcm>());
+
+    @PluginMethod
+    public void pcmOpen(final PluginCall call) {
+        final String id = call.getString("id", "x");
+        final String path = call.getString("path", "");
+        new Thread(() -> {
+            Pcm p = new Pcm();
+            try {
+                if (!new File(path).getCanonicalPath().startsWith(getContext().getCacheDir().getCanonicalPath())) {
+                    throw new Exception("Pfad passt nicht");
+                }
+                p.ex = new MediaExtractor();
+                p.ex.setDataSource(path);
+                int t = track(p.ex, "audio/");
+                if (t < 0) {
+                    throw new Exception("Keine Tonspur");
+                }
+                p.ex.selectTrack(t);
+                MediaFormat f = p.ex.getTrackFormat(t);
+                p.format(f);
+                p.flt = false;
+                long dur = f.containsKey(MediaFormat.KEY_DURATION) ? f.getLong(MediaFormat.KEY_DURATION) : 0;
+                p.dec = MediaCodec.createDecoderByType(f.getString(MediaFormat.KEY_MIME));
+                p.dec.configure(f, null, null, 0);
+                p.dec.start();
+                p.first = p.read(262144); // erst danach stehen Rate und Kanaele sicher fest
+                if (p.first.length == 0) {
+                    throw new Exception("Kein Ton");
+                }
+                pcms.put(id, p);
+                JSObject o = new JSObject();
+                o.put("rate", p.rate);
+                o.put("ch", p.ch);
+                o.put("dur", dur / 1000000.0);
+                call.resolve(o);
+            } catch (Throwable e) {
+                p.close();
+                call.reject(String.valueOf(e.getMessage()));
+            }
+        }).start();
+    }
+
+    @PluginMethod
+    public void pcmRead(final PluginCall call) {
+        final Pcm p = pcms.get(call.getString("id", "x"));
+        if (p == null) {
+            call.reject("Ton nicht offen");
+            return;
+        }
+        new Thread(() -> {
+            try {
+                byte[] b = p.first != null ? p.first : p.read(1048576);
+                p.first = null;
+                JSObject o = new JSObject();
+                o.put("data", b.length == 0 ? "" : Base64.encodeToString(b, Base64.NO_WRAP));
+                call.resolve(o);
+            } catch (Throwable e) {
+                call.reject(String.valueOf(e.getMessage()));
+            }
+        }).start();
+    }
+
+    @PluginMethod
+    public void pcmClose(PluginCall call) {
+        Pcm p = pcms.remove(call.getString("id", "x"));
+        if (p != null) {
+            p.close();
+        }
+        call.resolve();
     }
 
     // ---------------- Datei stueckweise schreiben (fuer Telegram: Daten kommen aus der App-Seite) ----------------
