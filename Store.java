@@ -13,6 +13,7 @@ import android.os.Environment;
 import android.os.ParcelFileDescriptor;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
+import android.webkit.MimeTypeMap;
 
 import androidx.core.content.FileProvider;
 
@@ -23,6 +24,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Wohin fertige Dateien kommen: normal in die Galerie bzw. den Download-Ordner,
@@ -172,6 +174,18 @@ final class Store {
 
     // ---------------- Datei anlegen, fertigstellen, loeschen ----------------
 
+    /** Der Dateityp muss zur Endung passen, sonst macht Android aus "buch.epub" ein "buch.epub.zip". */
+    private static String mimeFor(String kind, String ext, String mime) {
+        if (ext == null || ext.isEmpty()) {
+            return mime;
+        }
+        String e = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext.toLowerCase(Locale.ROOT));
+        if ("file".equals(kind)) {
+            return e == null ? "application/octet-stream" : e;
+        }
+        return e != null && e.startsWith(kind + "/") ? e : mime;
+    }
+
     /** Neue, noch unfertige Datei anlegen. */
     static Ref create(Context c, String kind, String sub, String name, String ext, String mime) throws Exception {
         Ref r = new Ref();
@@ -179,7 +193,7 @@ final class Store {
         String s = sub == null ? "" : sub;
         String base = name == null || name.isEmpty() ? "download" : name;
         String file = ext == null || ext.isEmpty() ? base : base + "." + ext;
-        String mt = mime == null || mime.isEmpty() ? "application/octet-stream" : mime;
+        String mt = mimeFor(kind, ext, mime == null || mime.isEmpty() ? "application/octet-stream" : mime);
         ContentResolver cr = c.getContentResolver();
         if (!tree(c).isEmpty()) {
             Uri dir = treeDir(c, kind, s);
@@ -206,6 +220,7 @@ final class Store {
             if (u == null && !"file".equals(kind)) {
                 // passt nicht in Galerie/Musik: in den Download-Ordner
                 r.kind = "file";
+                v.put(MediaStore.MediaColumns.MIME_TYPE, mimeFor("file", ext, mt));
                 v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + (s.isEmpty() ? "" : "/" + s));
                 u = cr.insert(collectionFor("file"), v);
             }

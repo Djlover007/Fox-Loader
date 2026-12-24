@@ -1876,7 +1876,7 @@ public class LoaderPlugin extends Plugin {
         final Req r = reqOf(call);
         r.method = "GET";
         r.body = null;
-        if (url == null || !url.startsWith("https://")) {
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
             call.reject("Ungültige Adresse");
             return;
         }
