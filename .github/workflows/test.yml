@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   android:
+    if: "!contains(github.event.head_commit.message, '[nur windows]')"
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -67,7 +68,7 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           sdcard-path-or-size: 512M
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -HardwareDecoder
           disable-animations: true
           script: timeout 2400 node test/android.mjs "$(cat test/nur.txt)"
       - name: Bilder und Ergebnis in den Zweig "test-ergebnis" legen
@@ -79,3 +80,37 @@ jobs:
           git init -q -b test-ergebnis && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Testlauf ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-ergebnis
+
+  windows:
+    if: "!contains(github.event.head_commit.message, '[nur android]')"
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: windows
+        run: npm install
+      - working-directory: windows
+        run: node build.js 901 ${{ github.repository }}
+      - working-directory: windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win dir --x64 --publish never
+      - name: Selbsttest mit echtem Internet
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ergebnis | Out-Null
+          $env:FOX_SMOKE = "$pwd\ergebnis\smoke.json"; $env:FOX_SHOTS = "$pwd\ergebnis"; $env:FOX_NETZ = "$pwd\ergebnis\netz.txt"; $env:FOX_EXTRA = "$pwd\test\windows-netz.js"
+          $p = Start-Process -FilePath "windows/dist/win-unpacked/Fox Loader.exe" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(1200000)) { $p.Kill(); Write-Host "Zeit abgelaufen" }
+          Get-Content $env:FOX_SMOKE -Encoding utf8; Write-Host "=== NETZ ==="; Get-Content $env:FOX_NETZ -Encoding utf8
+      - name: Bilder in den Zweig "test-ergebnis-win" legen
+        if: always()
+        shell: bash
+        run: |
+          cd ergebnis && git init -q -b test-ergebnis-win && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Testlauf ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-ergebnis-win

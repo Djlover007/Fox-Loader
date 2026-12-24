@@ -26,7 +26,7 @@ function ui() {
   return [];
 }
 const hit = q => a => typeof q === 'function' ? q(a) : a.text === q || a['content-desc'] === q;
-async function see(q, ms = 12000) { const e = Date.now() + ms; for (;;) { const n = ui().find(a => hit(q)(a) && a.b[2] > a.b[0]); if (n) return n; if (Date.now() > e) return null; await sleep(300); } }
+async function see(q, ms = 12000) { const e = Date.now() + ms; for (;;) { const l = ui(), n = l.find(a => hit(q)(a) && a.b[2] > a.b[0]); if (n) return n; if (!l.length && !da()) throw new Error('Emulator weg'); if (Date.now() > e) return null; await sleep(300); } }
 async function tap(q, ms) { const n = await see(q, ms); if (!n) { say('  nicht gefunden: ' + q); shot('fehlt-' + (++tapN)); return false; } const [a, b, c, d] = n.b; sh(`input tap ${(a + c) >> 1} ${(b + d) >> 1}`); await sleep(700); return true; }
 let tapN = 0;
 const texts = () => ui().map(a => a.text || a['content-desc']).filter(Boolean).join(' | ');
@@ -59,7 +59,9 @@ function crashes() {
   say('--- davor:\n' + l.slice(Math.max(0, i - 45), i + 12).map(x => x.slice(0, 260)).join('\n')); adb('logcat', '-b', 'crash', '-c'); return true;
 }
 async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (sh('pidof ' + PKG).trim() || 'keiner')); say(sh(`dumpsys activity exit-info ${PKG} | head -40`)); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
-const step = async (n, f) => { say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n)) crashes(); };
+let weg = false;
+const da = () => { try { return execFileSync('adb', ['shell', 'echo da'], { timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'da'; } catch (e) { return false; } };
+const step = async (n, f) => { if (weg) return; if (!da()) { weg = true; bad++; say('\nEMULATOR WEG vor: ' + n); return; } say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n) && da()) crashes(); };
 
 const nur = (process.argv[2] || '').split(',').filter(Boolean), want = n => !nur.length || nur.includes(n);
 await srv.start(8123);
@@ -84,7 +86,7 @@ await start(); await sleep(1500); shot('start');
 
 if (want('laden')) await step('Download-Manager, Streams, MP3', async () => {
   const S = 30 * 1048576 + 77, H = srv.sha(S);
-  let j = await job({ url: B + '/file?size=' + S + '&name=Gr%C3%BC%C3%9Fe%20Paket.zip', parts: 8 }), p = where(j.uri || ''); T('Datei in 8 Teilen', j.state === 'done' && sh(`sha256sum '${p}'`).startsWith(H), [j.state, j.error, p, 'gleichzeitig ' + srv.st.maxPar]);
+  let j = await job({ url: B + '/file?size=' + S + '&name=Gr%C3%BC%C3%9Fe%20Paket.zip', parts: 8 }), p = where(j.uri || ''); T('Datei in 8 Teilen, Name aus der Kopfzeile', j.state === 'done' && /Grüße Paket\.zip$/.test(p) && sh(`sha256sum '${p}'`).startsWith(H), [j.state, j.error, p, 'gleichzeitig ' + srv.st.maxPar]);
   for (const [n, d] of [['TS', 'ts'], ['getrennter Ton', 'sep'], ['fMP4 mit Bereichen + Ton', 'br']]) {
     j = await job({ type: 'hls', url: `${B}/${d}/master.m3u8`, name: 'Stream ' + d, ext: 'mp4', kind: 'video' }); p = where(j.uri || ''); const f = p && pull(p, d + '.mp4'), q = f ? probe(f) : ''; T('Stream ' + n, /video/.test(q) && /audio/.test(q) && /\b(19|20)\.\d/.test(q), [j.state, j.error, q, p]);
   }
@@ -93,10 +95,10 @@ if (want('laden')) await step('Download-Manager, Streams, MP3', async () => {
   q = f ? execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,sample_rate,channels:format=duration:format_tags=title,artist', '-of', 'default=nw=1', f]).toString().replace(/\n/g, ' ') : ''; T('MP3 (4:20 min) mit Titel und Cover', /codec_name=mp3/.test(q) && /codec_name=(mjpeg|png)/.test(q) && /duration=260/.test(q) && /Fuchs Lied – Ä/.test(q) && /48000/.test(q), [m, q, Math.round((Date.now() - t0) / 1000) + ' s']);
   if (f) { const vol = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i '${f}' -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'`]).toString().replace(/\s+/g, ' '); T('Ton ist wirklich drin', /mean_volume: -(1\d|2[0-6])\./.test(vol), vol); }
   // Pause, Weiter, Benachrichtigung
-  const id = (await app.ev(`L.dmAdd({url:'${B}/file?size=${S}&slow=12',name:'Langsam',ext:'zip',parts:4})`)).id; await sleep(2500); T('Hintergrund-Dienst laeuft', /isForeground=true/.test(sh(`dumpsys activity services ${PKG}`))); sh('cmd statusbar expand-notifications'); await sleep(1200); shot('benachrichtigung'); sh('cmd statusbar collapse');
+  const id = (await app.ev(`L.dmAdd({url:'${B}/file?size=${S}&slow=120',name:'Langsam',ext:'zip',parts:4})`)).id; await sleep(2500); T('Hintergrund-Dienst laeuft', /isForeground=true/.test(sh(`dumpsys activity services ${PKG}`))); sh('cmd statusbar expand-notifications'); await sleep(1200); shot('benachrichtigung'); sh('cmd statusbar collapse');
   await app.ev(`L.dmPause({id:'${id}'})`); await sleep(1200); let k = await app.ev(`window.__snap['${id}']`); T('Pause', k.state === 'pause' && k.done > 0 && k.done < S, [k.state, k.done]); srv.st.hits.length = 0; await app.ev(`L.dmResume({id:'${id}'})`); k = await until(async () => { const x = await app.ev(`window.__snap['${id}']`); return x.state === 'done' || x.state === 'error' ? x : null; }, 60000); p = where((k || {}).uri || ''); T('Weiter an derselben Stelle', k && k.state === 'done' && sh(`sha256sum '${p}'`).startsWith(H) && !srv.st.hits.some(h => /bytes=0-/.test(h)), [k && k.state, k && k.error]);
   // Tempolimit
-  await app.ev("set.limit=2;dmCfg();1"); const t1 = Date.now(); j = await job({ url: B + '/file?size=' + 8 * 1048576, name: 'Limit', ext: 'bin' }); const s = (Date.now() - t1) / 1000; T('Tempolimit 2 MB/s', j.state === 'done' && s > 3 && s < 7.5, s.toFixed(1) + ' s'); await app.ev("set.limit=0;dmCfg();1");
+  await app.ev("set.limit=2;dmCfg();1"); const t1 = Date.now(); j = await job({ url: B + '/file?size=' + 8 * 1048576, name: 'Limit', ext: 'epub' }); const s = (Date.now() - t1) / 1000; T('Tempolimit 2 MB/s', j.state === 'done' && s > 3 && s < 7.5, s.toFixed(1) + ' s'); T('Endung bleibt (epub als zip gemeldet)', /Limit\.epub$/.test(where(j.uri || '')), where(j.uri || '')); await app.ev("set.limit=0;dmCfg();1");
   shot('nach-laden'); await app.ev("go('list');1"); await sleep(800); shot('liste'); T('Downloads-Liste gefuellt', await app.ev("document.querySelectorAll('.hist').length") >= 6, await app.ev("hist.length"));
   // Loeschen mehrerer Dateien
   const n0 = await app.ev('hist.length'), del = await app.ev("hist.slice(0,2).map(function(h){return h.uri})"), pd = del.map(where); await app.ev("hSel=hist.slice(0,2);histDelete(true)"); await sleep(1500); T('zwei Dateien geloescht', await app.ev('hist.length') === n0 - 2 && pd.every(x => x && /No such file/.test(sh(`ls '${x}'`))), pd);
