@@ -9,3 +9,7 @@ windows/app/
 windows/bin/
 windows/dist/
 windows/.torrent-entry.mjs
+
+ergebnis/
+test/media/
+*.apk
