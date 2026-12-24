@@ -1,0 +1,38 @@
+Android 9 API 28 ABI x86_64,x86
+
+== Schluesselwechsel: Version 28 -> neue Version mit neuem Schluessel
+ok    alte Version installiert (alt900.apk)
+ok    laeuft als 900  | {"versionCode":900,"versionName":"1.902"}
+ok    App nimmt die Datei an  | ok
+ok    Update installiert  |     versionCode=901 minSdk=22 targetSdk=34 ~     signatures=PackageSignatures{6e8dc3c version:3, signatures:[33472cba], past signatures:[bf85f60b flags: 17, 33472cba flags: 17]} ~ 
+ok    laeuft als neue Version, Daten noch da  | {"versionCode":901,"versionName":"1.902"}
+ok    APK mit altem, oeffentlichem Schluessel wird abgelehnt  | Performing Streamed Install ~ adb: failed to install alt902.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package de.foxloader.app signatures do not match previously installed version; ignoring!] ~  ~ 
+ok    Neue Version installiert
+
+== Download-Manager, Streams, MP3
+ok    Datei in 8 Teilen, Name aus der Kopfzeile  | ["done","","/sdcard/Download/Fox Loader/Grüße Paket.zip","gleichzeitig 8"]
+ok    Stream TS  | ["done","","h264,video aac,audio 20.160000","/sdcard/Movies/Fox Loader/Stream ts.mp4"]
+ok    Stream getrennter Ton  | ["done","","h264,video aac,audio 20.160000","/sdcard/Movies/Fox Loader/Stream sep.mp4"]
+ok    Stream fMP4 mit Bereichen + Ton  | ["done","","h264,video aac,audio 20.160400","/sdcard/Movies/Fox Loader/Stream br.mp4"]
+ok    Bild + Ton, eigener Unterordner  | ["done","","h264,video aac,audio 20.160400","/sdcard/Movies/Fox Loader/TikTok/Bild und Ton.mp4"]
+FEHLT MP3 (4:20 min) mit Titel und Cover  | [{"uri":"content://de.foxloader.app.foxupdate/ext/Music/Fox%20Loader/Fuchs%20Lied.mp3","mime":"audio/mpeg","file":"Fuchs Lied.mp3","size":6244665},"codec_name=mp3 sample_rate=48000 channels=2 codec_name=mjpeg duration=259.032000 TAG:title=Fuchs Lied – Ä TAG:artist=Mr.Fox ","39 s"]
+ok    Ton ist wirklich drin  | [Parsed_volumedetect_0 @ 0x7f8d34002000] mean_volume: -21.3 dB [Parsed_volumedetect_0 @ 0x7f8d34002000] max_volume: -15.2 dB 
+ok    Hintergrund-Dienst laeuft
+ok    Pause  | ["pause",8080640]
+ok    Weiter an derselben Stelle  | ["done",""]
+ok    Tempolimit 2 MB/s  | 4.3 s
+ok    Endung bleibt (epub als zip gemeldet)  | /sdcard/Download/Fox Loader/Limit.epub
+ok    Downloads-Liste gefuellt  | 7
+FEHLT zwei Dateien geloescht  | ["/sdcard/Download/Fox Loader/Limit.epub","/sdcard/Download/Fox Loader/Langsam.zip"]
+
+== Zeitplan: App zu, Download startet zur Uhrzeit
+ok    wartet  | ["wait","Wartet bis 06:44 Uhr (Zeitplan)"]
+ok    Wecker gestellt  |       tag=*walarm*:fox.dm.SCHED ~       type=0 expectedWhenElapsed=+1m6s274ms expectedMaxWhenElapsed=+1m6s274ms whenElapsed=+1m6s274ms maxWhenElapsed=+1m6s274ms when=2026-12-24 06:44:05.793 ~       window=0 repeatInterval=0 count=0 flags=0x5 ~ 
+  App-Prozess nach dem Beenden: keiner
+ok    von selbst geladen  | 06:44:08 geplant 06:44
+ok    in der Liste
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+
+2 FEHLER
