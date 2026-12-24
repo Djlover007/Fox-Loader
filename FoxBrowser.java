@@ -200,6 +200,12 @@ final class FoxBrowser {
         return b;
     }
 
+    /** Knopf mit Zeichen statt Text: Name fuer die Sprachausgabe. */
+    private static TextView named(TextView b, String name) {
+        b.setContentDescription(name);
+        return b;
+    }
+
     private static GradientDrawable round(int color, float r) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(color);
@@ -504,6 +510,7 @@ final class FoxBrowser {
                 bar.setVisibility(View.GONE);
                 tools.setVisibility(View.GONE);
                 fab.setVisibility(View.GONE);
+                systemBars(false);
             }
 
             @Override
@@ -528,7 +535,17 @@ final class FoxBrowser {
         }
         bar.setVisibility(View.VISIBLE);
         tools.setVisibility(View.VISIBLE);
+        systemBars(true);
         refresh();
+    }
+
+    /** Statusleiste und Navigationsleiste fuer Vollbild-Videos aus- und wieder einblenden. */
+    private void systemBars(boolean show) {
+        if (dlg != null && dlg.getWindow() != null) {
+            dlg.getWindow().getDecorView().setSystemUiVisibility(show ? 0
+                    : View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        }
     }
 
     static String header(WebResourceRequest q, String name) {
@@ -891,7 +908,7 @@ final class FoxBrowser {
         }
         r.addView(c, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (del != null) {
-            r.addView(button("\u2715", 17, del), new LinearLayout.LayoutParams(dp(46), dp(44)));
+            r.addView(named(button("\u2715", 17, del), "Entfernen"), new LinearLayout.LayoutParams(dp(46), dp(44)));
         } else {
             r.setMinimumHeight(dp(50));
         }
@@ -1021,7 +1038,7 @@ final class FoxBrowser {
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.setPadding(dp(4), dp(6), dp(6), dp(6));
         bar = top;
-        top.addView(button("\u2715", 19, v -> dlg.dismiss()), new LinearLayout.LayoutParams(dp(44), dp(44)));
+        top.addView(named(button("\u2715", 19, v -> dlg.dismiss()), "Browser schlie\u00DFen"), new LinearLayout.LayoutParams(dp(44), dp(44)));
         addr = new EditText(act);
         addr.setSingleLine(true);
         addr.setTextColor(Color.WHITE);
@@ -1051,13 +1068,13 @@ final class FoxBrowser {
             return false;
         });
         top.addView(addr, new LinearLayout.LayoutParams(0, dp(42), 1f));
-        star = button("\u2606", 23, v -> toggleMark());
+        star = named(button("\u2606", 23, v -> toggleMark()), "Lesezeichen");
         top.addView(star, new LinearLayout.LayoutParams(dp(44), dp(44)));
         root.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         frame = new FrameLayout(act);
         frame.setBackgroundColor(Color.WHITE);
-        fab = button("", 17, v -> showMedia());
+        fab = named(button("", 17, v -> showMedia()), "Gefundene Videos");
         fab.setBackground(round(Color.rgb(232, 100, 12), dp(28)));
         fab.setPadding(dp(18), dp(12), dp(18), dp(12));
         fab.setElevation(dp(6));
@@ -1071,16 +1088,16 @@ final class FoxBrowser {
         tools.setGravity(Gravity.CENTER_VERTICAL);
         tools.setPadding(dp(4), dp(5), dp(8), dp(5));
         LinearLayout.LayoutParams one = new LinearLayout.LayoutParams(0, dp(44), 1f);
-        tools.addView(button("\u2039", 27, v -> {
+        tools.addView(named(button("\u2039", 27, v -> {
             if (active != null && active.web.canGoBack()) {
                 active.web.goBack();
             }
-        }), one);
-        tools.addView(button("\u203A", 27, v -> {
+        }), "Zur\u00FCck"), one);
+        tools.addView(named(button("\u203A", 27, v -> {
             if (active != null && active.web.canGoForward()) {
                 active.web.goForward();
             }
-        }), one);
+        }), "Vor"), one);
         reload = button("\u21BB", 20, v -> {
             if (active == null) {
                 return;
@@ -1091,8 +1108,8 @@ final class FoxBrowser {
                 active.web.reload();
             }
         });
-        tools.addView(reload, one);
-        count = button("1", 14, v -> showTabs());
+        tools.addView(named(reload, "Neu laden"), one);
+        count = named(button("1", 14, v -> showTabs()), "Tabs");
         GradientDrawable cg = round(Color.TRANSPARENT, dp(6));
         cg.setStroke(dp(2), Color.WHITE);
         FrameLayout cf = new FrameLayout(act);
@@ -1101,10 +1118,10 @@ final class FoxBrowser {
         cf.addView(count, new FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER));
         cf.setOnClickListener(v -> showTabs());
         tools.addView(cf, one);
-        shield = button("", 12, v -> showMenu());
+        shield = named(button("", 12, v -> showMenu()), "Werbeblocker");
         shield.setTextColor(Color.rgb(120, 220, 160));
         tools.addView(shield, one);
-        tools.addView(button("\u2630", 19, v -> showMenu()), one);
+        tools.addView(named(button("\u2630", 19, v -> showMenu()), "Men\u00FC"), one);
         TextView load = button("\u2193 Laden", 16, v -> {
             if (active != null && active.url().startsWith("http") && !active.url().startsWith(START)) {
                 leave(active.url(), "");
@@ -1116,8 +1133,16 @@ final class FoxBrowser {
         tools.addView(load, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(42)));
         root.addView(tools, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        dlg = new Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        dlg = new Dialog(act, android.R.style.Theme_Black_NoTitleBar);
         dlg.setContentView(root);
+        android.view.Window win = dlg.getWindow();
+        if (win != null) {
+            // Tastatur schiebt die Seite hoch, statt Eingabefelder zu verdecken
+            win.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            win.addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            win.setStatusBarColor(Color.rgb(17, 17, 20));
+            win.setNavigationBarColor(Color.rgb(17, 17, 20));
+        }
         dlg.setOnKeyListener((di, code, ev) -> {
             if (code != KeyEvent.KEYCODE_BACK) {
                 return false;
