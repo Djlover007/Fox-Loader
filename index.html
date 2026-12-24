@@ -472,8 +472,9 @@ function findXId(t){
   m=t.trim().match(/^(\d{8,25})$/);
   return m?m[1]:null;
 }
+var plainHttp={};   // Adressen, die mit http:// kamen
 function urlsIn(t){
-  var u=(String(t||'').match(/https?:\/\/[^\s<>"'“”]+/gi)||[]).map(function(x){return x.replace(/[),.!?;:]+$/,'').replace(/^http:/i,'https:');});
+  var u=(String(t||'').match(/https?:\/\/[^\s<>"'“”]+/gi)||[]).map(function(x){x=x.replace(/[),.!?;:]+$/,'');var y=x.replace(/^http:/i,'https:');if(y!==x)plainHttp[y]=1;return y;});
   if(!u.length){var s=String(t||'').trim();if(/^(www\.)?[\w-]+(\.[\w-]+)+\/\S*$/i.test(s))u=['https://'+s];}
   return u;
 }
@@ -1544,6 +1545,7 @@ async function webMedia(bn,page,img,net){
   return out;
 }
 async function getWeb(url){
+  if(plainHttp[url]){try{await L.probe({url:url});}catch(e){url=url.replace(/^https:/,'http:');}}
   var direct=url.match(/\.(mp4|m4v|mov|jpe?g|png|gif|webp|mp3|m4a)(\?|#|$)/i);
   function one(u,ext){
     ext=ext.toLowerCase().replace('jpeg','jpg').replace('m4v','mp4').replace('mov','mp4');
@@ -2868,12 +2870,12 @@ async function getVimeo(url,ref){
   var x=vimeoId(url);if(!x)throw new Error('Das ist kein Link zu einem Vimeo-Video. Öffne ein einzelnes Video und kopiere dessen Link.');
   ref=ref||refHint[url]||'';
   var pu='https://player.vimeo.com/video/'+x.id+(x.h?'?h='+x.h:''),c=null,st=0,b='';
-  try{var r=await get(pu,{headers:{'Accept':'text/html','User-Agent':DESK,'Referer':ref||'https://vimeo.com/'+x.id}});st=r.status;b=r.body||'';c=st===200?vimeoCfg(b):null;}catch(e){}
+  try{var r=await get(pu,{cookies:true,headers:{'Accept':'text/html','User-Agent':DESK,'Referer':ref||'https://vimeo.com/'+x.id}});st=r.status;b=r.body||'';c=st===200?vimeoCfg(b):null;}catch(e){}
   if(!c&&!/privacy settings|Datenschutz/i.test(b)){try{var r2=await L.webFetch({origin:'https://player.vimeo.com',url:pu,headers:{'Accept':'text/html'}});st=r2.status||st;b=r2.body||b;c=st===200?vimeoCfg(b):null;}catch(e){}}
   if(!c&&ref&&!/vimeo\.com/.test(ref)){   // nur auf der eigenen Seite erlaubt: diese Seite unsichtbar öffnen
     try{var sc=await L.scanPage({url:ref,wait:6000});c=(sc.cfg||[]).map(vimeoCfg).filter(function(k){return k&&String((k.video||{}).id)===x.id;})[0]||null;}catch(e){}
   }
-  if(!c)throw new Error(/privacy settings|Datenschutz/i.test(b)?'Dieses Vimeo-Video darf nur auf einer bestimmten Webseite laufen. Füge den Link dieser Webseite ein.':st===404?'Dieses Vimeo-Video gibt es nicht (mehr).':'Vimeo gibt das Video gerade nicht heraus ('+(st||'keine Antwort')+').');
+  if(!c)throw new Error(/privacy settings|Datenschutz/i.test(b)?'Dieses Vimeo-Video darf nur auf einer bestimmten Webseite laufen. Füge den Link dieser Webseite ein.':st===404?'Dieses Vimeo-Video gibt es nicht (mehr).':st===401||st===429?'Vimeo traut deiner Internetverbindung gerade nicht ('+st+'). Ohne VPN, in einem anderen Netz oder später klappt es oft.':'Vimeo gibt das Video gerade nicht heraus ('+(st||'keine Antwort')+').');
   if(c.view===4)throw new Error('Dieses Vimeo-Video ist mit einem Passwort geschützt.');
   var m=await vimeoMedia(c),o=(c.video||{}).owner||{};
   return {id:x.id,text:m.title,name:o.name||'Vimeo',handle:'',avatar:o.img||'',media:[m],link:'https://vimeo.com/'+x.id+(x.h?'/'+x.h:'')};
