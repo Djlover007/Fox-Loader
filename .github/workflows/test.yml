@@ -17,6 +17,14 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[nur windows]')"
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 34
+            nur: update,laden,browser,ordner,zeitplan,netz,glocke
+          - api: 28
+            nur: update,laden,zeitplan
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,7 +48,9 @@ jobs:
         run: |
           O=android/app/build/outputs/apk/debug/app-debug.apk
           (cd android && chmod +x gradlew && ./gradlew assembleDebug -q) && cp $O alt902.apk
-          sed -i 's/versionCode 902/versionCode 901/' android/app/build.gradle
+          sed -i 's/versionCode 902/versionCode 900/' android/app/build.gradle
+          (cd android && ./gradlew assembleDebug -q) && cp $O alt900.apk
+          sed -i 's/versionCode 900/versionCode 901/' android/app/build.gradle
           (cd android && ./gradlew assembleDebug -q) && cp $O neu.apk && cp $O rot.apk
           P=$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
           keytool -genkeypair -keystore probe.p12 -storetype PKCS12 -alias fox -keyalg RSA -keysize 4096 -validity 9000 -dname "CN=Probe" -storepass "$P" -keypass "$P" 2>/dev/null
@@ -60,7 +70,7 @@ jobs:
       - name: Auf dem Emulator testen
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -70,16 +80,16 @@ jobs:
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -feature -HardwareDecoder
           disable-animations: true
-          script: timeout 2400 node test/android.mjs "$(cat test/nur.txt)"
-      - name: Bilder und Ergebnis in den Zweig "test-ergebnis" legen
+          script: timeout 2400 node test/android.mjs "$(cat test/nur-${{ matrix.api }}.txt 2>/dev/null || echo ${{ matrix.nur }})"
+      - name: Bilder und Ergebnis in den Zweig "test-ergebnis-…" legen
         if: always()
         run: |
           [ -d ergebnis ] || exit 0
           cd ergebnis
           for f in *.png; do [ -f "$f" ] && ffmpeg -hide_banner -loglevel error -y -i "$f" -vf scale=540:-2 -q:v 4 "${f%.png}.jpg" && rm "$f"; done
-          git init -q -b test-ergebnis && git add -A
+          git init -q -b test-ergebnis-${{ matrix.api }} && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Testlauf ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-ergebnis
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-ergebnis-${{ matrix.api }}
 
   windows:
     if: "!contains(github.event.head_commit.message, '[nur android]')"

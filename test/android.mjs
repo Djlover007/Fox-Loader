@@ -48,7 +48,9 @@ async function start() { sh(`am start -W -n ${PKG}/.MainActivity`); if (app) app
   await app.ev("window.__snap={};L.addListener('dm',function(j){if(j.state!=='removed')window.__snap[j.id]=Object.assign({},j);});1"); }
 async function until(f, ms = 15000, step = 300) { const e = Date.now() + ms; for (;;) { let v = null; try { v = await f(); } catch (x) {} if (v) return v; if (Date.now() > e) return null; await sleep(step); } }
 async function job(spec, ms = 90000) { const id = (await app.ev(`L.dmAdd(${JSON.stringify(spec)})`)).id, j = await until(async () => { const j = await app.ev(`window.__snap[${JSON.stringify(id)}]||null`); return j && (j.state === 'done' || j.state === 'error') ? j : null; }, ms, 400); return j || Object.assign({ state: 'zeit' }, await app.ev(`window.__snap[${JSON.stringify(id)}]||{}`)); }
-const where = uri => (/_data=(.*)/.exec(sh(`content query --uri '${uri}' --projection _data`)) || [])[1]?.trim() || '';
+const pidOf = () => { const x = sh('pidof ' + PKG).trim(); return /^\d/.test(x) ? x : ''; };
+const API = +sh('getprop ro.build.version.sdk').trim();
+const where = uri => /foxupdate\/ext\//.test(uri) ? '/sdcard/' + decodeURIComponent(uri.split('/foxupdate/ext/')[1]) : (/_data=(.*)/.exec(sh(`content query --uri '${uri}' --projection _data`)) || [])[1]?.trim() || '';
 function pull(p, n) { const f = path.join(OUT, '..', 'geholt-' + n); try { adb('pull', p, f); return f; } catch (e) { return ''; } }
 const probe = f => { try { return execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name:format=duration', '-of', 'csv=p=0', f]).toString().trim().replace(/\n/g, ' '); } catch (e) { return 'defekt ' + String(e.stderr || '').slice(0, 200); } };
 // Abstuerze sofort zeigen, mit allem, was das System in den Sekunden davor gemeldet hat
@@ -58,19 +60,20 @@ function crashes() {
   say('FEHLT ABSTURZ:\n' + c.split('\n').slice(0, 70).join('\n')); const l = adb('logcat', '-d', '-t', '3000').split('\n'), i = l.findIndex(x => /FATAL EXCEPTION|Fatal signal|has died/.test(x) && 1);
   say('--- davor:\n' + l.slice(Math.max(0, i - 45), i + 12).map(x => x.slice(0, 260)).join('\n')); adb('logcat', '-b', 'crash', '-c'); return true;
 }
-async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (sh('pidof ' + PKG).trim() || 'keiner')); say(sh(`dumpsys activity exit-info ${PKG} | head -40`)); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
+async function ensure() { let ok = false; try { ok = await app.ev('1+1', 5000) === 2; } catch (e) {} if (ok) return; say('  App antwortet nicht, Neustart. Prozess: ' + (pidOf() || 'keiner')); shot('neustart-' + (++tapN)); sh('am force-stop ' + PKG); await sleep(800); await start(); }
 let weg = false;
 const da = () => { try { return execFileSync('adb', ['shell', 'echo da'], { timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'da'; } catch (e) { return false; } };
 const step = async (n, f) => { if (weg) return; if (!da()) { weg = true; bad++; say('\nEMULATOR WEG vor: ' + n); return; } say('\n== ' + n); try { if (app) await ensure(); await f(); } catch (e) { T(n, false, 'abgebrochen: ' + e.message); shot('abbruch-' + n.replace(/\W+/g, '_')); } if (!/Schluesselwechsel/.test(n) && da()) crashes(); };
 
 const nur = (process.argv[2] || '').split(',').filter(Boolean), want = n => !nur.length || nur.includes(n);
 await srv.start(8123);
+sh('settings put global hide_error_dialogs 1'); await sleep(+process.env.RUHE || 25000); key(3); await sleep(1500);
 sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put secure show_ime_with_hard_keyboard 1');
 say('Android ' + sh('getprop ro.build.version.release').trim() + ' API ' + sh('getprop ro.build.version.sdk').trim() + ' ABI ' + sh('getprop ro.product.cpu.abilist').trim());
 
 if (want('update')) await step('Schluesselwechsel: Version 28 -> neue Version mit neuem Schluessel', async () => {
-  T('Version 28 installiert', /Success/.test(adb('install', '-r', '-g', 'b28.apk'))); await start(); await app.ev("localStorage.setItem('fuchs','bleibt da');1");
-  const v0 = await app.ev('Capacitor.Plugins.Updater.info()'); T('laeuft als 28', String(v0.versionCode) === '28', v0);
+  const alt = API >= 30 ? 'b28.apk' : 'alt900.apk', av = API >= 30 ? '28' : '900'; T('alte Version installiert (' + alt + ')', /Success/.test(adb('install', '-r', '-g', alt))); await start(); await app.ev("localStorage.setItem('fuchs','bleibt da');1");
+  const v0 = await app.ev('Capacitor.Plugins.Updater.info()'); T('laeuft als ' + av, String(v0.versionCode) === av, v0);
   await sleep(1500);
   adb('push', 'rot.apk', '/data/local/tmp/rot.apk'); sh(`run-as ${PKG} cp /data/local/tmp/rot.apk cache/update.apk`); sh(`appops set ${PKG} REQUEST_INSTALL_PACKAGES allow`);
   let r = await app.ev("Capacitor.Plugins.Updater.install().then(function(){return 'ok'},function(e){return 'nein: '+(e&&e.message||e)})").catch(e => 'zu: ' + e.message); T('App nimmt die Datei an', r === 'ok' || /^zu/.test(r), r);
@@ -150,14 +153,14 @@ if (want('ordner')) await step('Eigener Speicherort', async () => {
 if (want('zeitplan')) await step('Zeitplan: App zu, Download startet zur Uhrzeit', async () => {
   const now = sh('date +%H:%M:%S').trim().split(':').map(Number), m = (now[0] * 60 + now[1] + (now[2] > 25 ? 2 : 1)) % 1440, hm = x => String(Math.floor(x / 60) % 24).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
   await app.ev(`set.schedOn=true;set.schedFrom='${hm(m)}';set.schedTo='${hm((m + 60) % 1440)}';saveSet();dmCfg();1`); await sleep(800); const id = (await app.ev(`L.dmAdd({url:'${B}/file?size=2000000',name:'Nachts',ext:'bin',meta:'{"p":"web","name":"Nachts"}'})`)).id; await sleep(1000); const j = await app.ev(`window.__snap['${id}']`); T('wartet', j.state === 'wait' && /Zeitplan/.test(j.note), [j.state, j.note]); await app.ev("go('list');1"); await sleep(500); shot('z1-wartet');
-  T('Wecker gestellt', /fox\.dm\.SCHED/.test(sh('dumpsys alarm | grep -B2 -A3 fox.dm.SCHED')), sh('dumpsys alarm | grep -A2 fox.dm.SCHED').slice(0, 300)); key(3); await sleep(1500); sh('am kill ' + PKG); await sleep(1000); const pid = sh('pidof ' + PKG).trim(); say('  App-Prozess nach dem Beenden: ' + (pid || 'keiner'));
+  T('Wecker gestellt', /fox\.dm\.SCHED/.test(sh('dumpsys alarm | grep -B2 -A3 fox.dm.SCHED')), sh('dumpsys alarm | grep -A2 fox.dm.SCHED').slice(0, 300)); key(3); await sleep(1500); sh('am kill ' + PKG); await sleep(1000); const pid = pidOf(); say('  App-Prozess nach dem Beenden: ' + (pid || 'keiner'));
   const ok = await until(() => /Nachts\.bin/.test(sh("ls '/sdcard/Download/Fox Loader/'")), 150000, 3000); T('von selbst geladen', ok, sh('date +%H:%M:%S').trim() + ' geplant ' + hm(m)); await start(); await sleep(1500); T('in der Liste', await app.ev("hist.some(function(h){return h.name==='Nachts'})")); await app.ev('set.schedOn=false;saveSet();dmCfg();1');
 });
 
 if (want('netz')) await step('Seiten im echten Internet (vom Rechenzentrum aus, manche sperren das)', async () => {
   const list = await app.ev("TESTS.map(function(t,i){return [i,t[0]]}).filter(function(t){return !/XNXX|XVideos/.test(t[1])})");
   for (const [i, n] of list) { const t0 = Date.now(), r = await app.ev(`testOne(TESTS[${i}]).then(function(r){return r},function(e){return '✗ '+errText(e)})`, 90000).catch(e => '✗ ' + e.message); say('  ' + n + ': ' + r.slice(0, 400) + '  (' + Math.round((Date.now() - t0) / 1000) + ' s)'); }
-  for (const u of ['https://www.youtube.com/playlist?list=PLzH6n4zXuckpKAj1_88VS-8Z6yn9zX_P6', 'https://www.tiktok.com/@tiktok', 'https://www.pinterest.com/pinterest/', 'https://www.twitch.tv/twitch/clips', 'https://t.me/telegram', 'https://vimeo.com/76979871', 'https://www.youtube.com/watch?v=aqz-KE-bpKQ']) {
+  for (const u of fs.readFileSync('test/links.txt', 'utf8').split(/\s+/).filter(Boolean)) {
     await app.ev(`cur=null;lastErr='';needLogin='';go('load');lookup('${u}');1`); await sleep(1500); const r = await until(() => app.ev("(!busy&&!(cur&&cur.loading)&&(cur||lastErr||needLogin))?JSON.stringify({n:cur&&cur.kind==='profile'?cur.user.name+': '+cur.items.length+' Beitraege, zuerst: '+((cur.items[0]||{}).text||'').slice(0,60)+' '+((cur.items[0]||{m:{}}).m.dur||''):cur&&cur.tw?cur.tw.text+' '+cur.tw.media.map(function(m){return m.variants.map(function(v){return v.label}).join('/')}).join(' + ')+(cur.tw.subs?' Untertitel '+cur.tw.subs.length:''):null,e:lastErr||(cur&&cur.err)||'',l:needLogin}):null"), 70000, 700); say('  ' + u + '\n     ' + r); await sleep(1200); shot('n-' + u.replace(/^https:\/\/(www\.)?/, '').replace(/\W+/g, '_').slice(0, 30));
   }
   say('  Protokoll: ' + (await app.ev('flogs.slice(-40).join(" ~ ")')));
