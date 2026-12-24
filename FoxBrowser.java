@@ -2,7 +2,6 @@ package de.foxloader.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -109,7 +108,16 @@ final class FoxBrowser {
         volatile String title = "";
         volatile String host = "";
         final LinkedHashMap<String, Media> media = new LinkedHashMap<>();
-        int ads = 0;
+        volatile int ads = 0;
+        volatile boolean cleared = false;
+
+        /** Neue Seite: Funde und Zaehler der alten vergessen. */
+        void clear() {
+            ads = 0;
+            synchronized (media) {
+                media.clear();
+            }
+        }
 
         String url() {
             return page.isEmpty() ? pending : page;
@@ -432,16 +440,18 @@ final class FoxBrowser {
                 t.page = u;
                 t.host = hostOf(u);
                 t.title = "";
-                t.ads = 0;
-                synchronized (t.media) {
-                    t.media.clear();
+                if (!t.cleared) {
+                    t.clear();
                 }
+                t.cleared = false;
                 refresh();
             }
 
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest q) {
                 if (q.isForMainFrame()) {
+                    t.clear();
+                    t.cleared = true;
                     return null;
                 }
                 if (adblock && host.isAd(q.getUrl().getHost(), t.host)) {
@@ -674,19 +684,21 @@ final class FoxBrowser {
             return;
         }
         l.sort((a, b) -> (b.player ? 2 : b.hls ? 1 : 0) - (a.player ? 2 : a.hls ? 1 : 0));
-        String[] n = new String[l.size()];
-        for (int i = 0; i < n.length; i++) {
-            Media m = l.get(i);
-            n[i] = (m.player ? "\u25B6 Eingebetteter Video-Player" : m.hls ? "\uD83D\uDCFA Stream (beste Qualit\u00E4t)" : (m.audio ? "\uD83C\uDFB5 " : "\uD83C\uDFAC ") + shortName(m.url)) + "  \u00B7  " + hostOf(m.url);
+        final LinearLayout box = new LinearLayout(act);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final Dialog d = sheet("Gefundene Videos (" + l.size() + ")", box);
+        for (final Media m : l) {
+            String n = m.player ? "\u25B6  Eingebetteter Video-Player" : m.hls ? "\uD83D\uDCFA  Stream (beste Qualit\u00E4t)" : (m.audio ? "\uD83C\uDFB5  " : "\uD83C\uDFAC  ") + shortName(m.url);
+            box.addView(line(n, "Antippen zum Laden \u00B7 " + hostOf(m.url), false, v -> {
+                d.dismiss();
+                if (m.player) {
+                    leave(m.url, t.page);
+                } else {
+                    fromPage(t, m, "auto");
+                }
+            }, null));
         }
-        new AlertDialog.Builder(act).setTitle("Gefundene Videos (" + n.length + ") \u2013 antippen zum Laden").setItems(n, (d, w) -> {
-            Media m = l.get(w);
-            if (m.player) {
-                leave(m.url, t.page);
-            } else {
-                fromPage(t, m, "auto");
-            }
-        }).setNegativeButton("Schlie\u00DFen", null).show();
+        d.show();
     }
 
     private boolean longPress(final Tab t) {
@@ -707,30 +719,30 @@ final class FoxBrowser {
         if (!(ex.startsWith("https://") || ex.startsWith("http://"))) {
             return false;
         }
-        String[] items = img ? new String[]{"Bild speichern", "Bild in Fox Loader \u00F6ffnen", "Bildadresse kopieren"}
-                : new String[]{"In Fox Loader \u00F6ffnen (Video suchen)", "In neuem Tab \u00F6ffnen", "Als Datei laden", "Link kopieren"};
-        new AlertDialog.Builder(act).setTitle(shortName(ex)).setItems(items, (d, w) -> {
-            Media m = new Media();
-            m.url = ex;
-            if (img) {
-                if (w == 0) {
-                    fromPage(t, m, "image");
-                } else if (w == 1) {
-                    leave(ex, t.page);
-                } else {
-                    copy(ex);
-                }
-            } else if (w == 0) {
-                leave(ex, t.page);
-            } else if (w == 1) {
-                add(ex);
-            } else if (w == 2) {
-                fromPage(t, m, "auto");
-            } else {
-                copy(ex);
-            }
-        }).show();
+        final Media m = new Media();
+        m.url = ex;
+        final LinearLayout box = new LinearLayout(act);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final Dialog d = sheet(shortName(ex), box);
+        if (img) {
+            box.addView(pickLine(d, "Bild speichern", () -> fromPage(t, m, "image")));
+            box.addView(pickLine(d, "Bild in Fox Loader \u00F6ffnen", () -> leave(ex, t.page)));
+            box.addView(pickLine(d, "Bildadresse kopieren", () -> copy(ex)));
+        } else {
+            box.addView(pickLine(d, "In Fox Loader \u00F6ffnen (Video suchen)", () -> leave(ex, t.page)));
+            box.addView(pickLine(d, "In neuem Tab \u00F6ffnen", () -> add(ex)));
+            box.addView(pickLine(d, "Als Datei laden", () -> fromPage(t, m, "auto")));
+            box.addView(pickLine(d, "Link kopieren", () -> copy(ex)));
+        }
+        d.show();
         return true;
+    }
+
+    private LinearLayout pickLine(final Dialog d, String text, final Runnable r) {
+        return line(text, "", false, v -> {
+            d.dismiss();
+            r.run();
+        }, null);
     }
 
     private void copy(String s) {
@@ -853,6 +865,9 @@ final class FoxBrowser {
         }
         if (addr != null) {
             addr.clearFocus();
+        }
+        if (active != null && active.web != null) {
+            active.web.requestFocus();
         }
     }
 
