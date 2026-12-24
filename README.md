@@ -27,7 +27,18 @@ Zusätzlich:
 
 Die Daten kommen direkt von den Seiten; als Ersatz FxTwitter, vxTwitter und TikWM. Keine Werbung. YouTube und Instagram ändern ihre Schnittstellen öfter, dann hilft ein App-Update.
 
-Die APK baut GitHub Actions bei jedem Push auf `main` und hängt sie an ein Release. Updates kommen danach direkt über die App.
+## Windows-App
+Dieselbe Oberfläche gibt es auch für Windows 10/11: **`FoxLoader-Setup.exe`** im neuesten Release. Alles wie auf dem Handy, dazu:
+- eigener **Fox-Browser** mit Tabs, Adresszeile, Lesezeichen, Werbeblocker und Video-Erkennung (auch in eingebetteten Seiten)
+- **Vorschau** mit Tastatur und Mausrad (Pfeil runter = nächstes Video)
+- Links und .torrent-Dateien ins Fenster ziehen, Strg+V überall
+- läuft neben der Uhr weiter, Fortschritt in der Taskleiste, Meldung wenn fertig
+- **Speicherort** frei wählbar; Standard sind „Fox Loader“-Ordner in Videos, Musik, Bilder und Downloads
+- Videos, Streams und MP3 (mit Titel und Cover) verarbeitet das mitgelieferte [ffmpeg](https://ffmpeg.org) (GPL, Lizenz liegt im Programmordner)
+
+Beim ersten Start warnt Windows, weil der Installer nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
+
+Die APK und den Windows-Installer baut GitHub Actions bei jedem Push auf `main` und hängt sie an ein Release. Updates kommen danach direkt über die App.
 
 Nur für den privaten Gebrauch: Videos anderer nicht als eigene wieder hochladen.
 

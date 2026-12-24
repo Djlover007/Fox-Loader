@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Fox Loader Browser</title>
+<style>
+:root{--bg:#111114;--s:#1d1d23;--s2:#2a2a32;--f:#f4f4f6;--m:#a4a4ae;--l:#2f2f38;--o:#ff7a1a;--oi:#1b0c02;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--f);font:500 13.5px/1.2 Figtree,'Segoe UI',system-ui,sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--o);outline-offset:-2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#tabs{height:38px;display:flex;align-items:flex-end;gap:2px;padding:6px 8px 0;overflow:hidden}
+.t{display:flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border-radius:10px 10px 0 0;background:transparent;color:var(--m);flex:0 1 210px;min-width:44px;cursor:pointer}
+.t:hover{background:var(--s)}.t.on{background:var(--s);color:var(--f)}
+.t img,.t .d{width:16px;height:16px;border-radius:4px;flex:none}.t .d{background:var(--s2)}
+.t.ld .d,.t.ld img{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.25}}
+.t span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t .x{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none}.t .x:hover{background:var(--s2)}.t .x svg{width:12px;height:12px;stroke-width:2.6}
+#new{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--m);flex:none}#new:hover{background:var(--s);color:var(--f)}
+#bar{height:50px;background:var(--s);display:flex;align-items:center;gap:4px;padding:0 10px}
+.b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}.b:hover{background:var(--s2)}.b:disabled{opacity:.3;cursor:default;background:none}
+#f{flex:1;min-width:80px;display:flex;align-items:center;background:var(--bg);border-radius:12px;height:36px;margin:0 6px;border:1.5px solid transparent}
+#f:focus-within{border-color:var(--o)}#u{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--f);font:inherit;padding:0 4px 0 14px;user-select:text}
+#f .b{width:32px;height:30px;border-radius:9px;margin-right:2px;color:var(--m)}#mk.on{color:var(--o)}#mk.on svg{fill:currentColor}
+#sh{color:#78dca0;font-size:12.5px;padding:0 8px;white-space:nowrap;flex:none}
+#md{background:var(--s2);border-radius:11px;height:36px;padding:0 12px;font-weight:700;flex:none;white-space:nowrap}#md.hit{background:#46301f;color:#ffb27a}#md[hidden]{display:none}
+#ld{background:var(--o);color:var(--oi);border-radius:11px;height:36px;padding:0 16px;font-weight:800;font-size:14.5px;flex:none;white-space:nowrap}#ld:hover{filter:brightness(1.08)}#ld:disabled{opacity:.4;cursor:default}
+#in{height:44px;background:#2b2118;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px}#in[hidden]{display:none}#in span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ia{color:var(--o);font-weight:800;padding:8px 10px;border-radius:9px}#ia:hover{background:rgba(255,122,26,.14)}#ia[hidden]{display:none}
+</style></head><body>
+<div id="tabs" role="tablist"></div>
+<div id="bar">
+  <button class="b" id="bk" title="Zurück (Alt+←)" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="b" id="fw" title="Vorwärts (Alt+→)" aria-label="Vorwärts"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="b" id="rl" title="Neu laden (F5)" aria-label="Neu laden"></button>
+  <form id="f"><input id="u" spellcheck="false" autocomplete="off" placeholder="Adresse oder Suche" aria-label="Adresse oder Suche"><button type="button" class="b" id="mk" title="Lesezeichen (Strg+D)" aria-label="Lesezeichen"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></form>
+  <button class="b" id="mn" title="Lesezeichen und mehr" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+  <span id="sh" title="Geblockte Werbung"></span>
+  <button id="md" title="Gefundene Videos und Töne" hidden></button>
+  <button id="ld" title="Diese Seite an Fox Loader geben (Strg+S)">↓ Laden</button>
+</div>
+<div id="in" hidden role="status"><span></span><button id="ia"></button><button class="b" id="ix" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<script>
+var S={tabs:[]},$=function(i){return document.getElementById(i);},B=window.FoxBar,X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function draw(){
+  var box=$('tabs');box.textContent='';
+  S.tabs.forEach(function(t){
+    var d=document.createElement('div');d.className='t'+(t.on?' on':'')+(t.loading?' ld':'');d.title=t.title;d.setAttribute('role','tab');d.setAttribute('aria-selected',t.on);
+    var ic=document.createElement(t.icon?'img':'i');ic.className='d';if(t.icon){ic.src=t.icon;ic.onerror=function(){ic.removeAttribute('src');};}
+    var s=document.createElement('span');s.textContent=t.title;var x=document.createElement('button');x.className='x';x.innerHTML=X;x.setAttribute('aria-label','Tab schließen');
+    x.onclick=function(e){e.stopPropagation();B.send('close',t.id);};d.onmousedown=function(e){if(e.button===1){e.preventDefault();B.send('close',t.id);}else if(e.button===0&&!e.target.closest('.x'))B.send('pick',t.id);};
+    d.append(ic,s,x);box.append(d);
+  });
+  var n=document.createElement('button');n.id='new';n.title='Neuer Tab (Strg+T)';n.setAttribute('aria-label','Neuer Tab');n.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';n.onclick=function(){B.send('new');};box.append(n);
+  if(document.activeElement!==$('u')||S.fresh!==S.url){if(document.activeElement!==$('u'))$('u').value=S.url||'';S.fresh=S.url;}
+  $('bk').disabled=!S.back;$('fw').disabled=!S.fwd;$('mk').className='b'+(S.marked?' on':'');
+  $('rl').innerHTML=S.loading?X:'<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>';
+  $('sh').textContent=S.adblock?'🛡 '+(S.ads||0):'';$('md').hidden=!S.media;$('md').textContent='🎬 '+S.media;$('md').className=S.media?'hit':'';$('ld').disabled=!S.url;
+  $('in').hidden=!S.info;if(S.info){$('in').firstChild.textContent=S.info.text;$('ia').hidden=!S.info.action;$('ia').textContent=S.info.action;}
+}
+B.on(function(c,d){if(c==='state'){d.fresh=S.fresh;S=d;draw();}else if(c==='focus'){$('u').focus();$('u').select();}});
+$('f').onsubmit=function(e){e.preventDefault();var v=$('u').value;$('u').blur();B.send('go',v);};
+$('u').onfocus=function(){setTimeout(function(){$('u').select();},0);};
+$('u').onkeydown=function(e){if(e.key==='Escape'){$('u').value=S.url||'';$('u').blur();B.send('page');}};
+[['bk','back'],['fw','fwd'],['rl','reload'],['mk','mark'],['ld','load'],['ia','info'],['ix','infox']].forEach(function(a){$(a[0]).onclick=function(){B.send(a[1]);};});
+$('md').onclick=function(){var r=$('md').getBoundingClientRect();B.send('media',Math.max(0,r.right-360),r.bottom+4);};
+$('mn').onclick=function(){var r=$('mn').getBoundingClientRect();B.send('menu',r.left,r.bottom+4);};
+draw();
+</script></body></html>

@@ -1,0 +1,71 @@
+{
+  "name": "fox-loader",
+  "productName": "Fox Loader",
+  "version": "1.0.0",
+  "description": "Videos speichern – Design by Mr.Fox",
+  "author": "Mr.Fox",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node build.js",
+    "start": "node build.js && electron .",
+    "dist": "node build.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.27.0",
+    "ffmpeg-static": "^5.3.0",
+    "hls.js": "^1.7.5",
+    "webtorrent": "^3.0.21"
+  },
+  "build": {
+    "appId": "de.foxloader.app",
+    "productName": "Fox Loader",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "net.js",
+      "engine.js",
+      "torrent.js",
+      "web.js",
+      "adhosts.js",
+      "browser.js",
+      "browser-preload.js",
+      "browser.html",
+      "player.html",
+      "player-preload.js",
+      "preload-grab.js",
+      "smoke.js",
+      "icon.png",
+      "icon.ico",
+      "app/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "electronLanguages": [
+      "de",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "FoxLoader-Setup.exe",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fox Loader",
+      "runAfterFinish": true
+    }
+  }
+}

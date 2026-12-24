@@ -226,6 +226,55 @@ img.gone{visibility:hidden}
 .fileb b{overflow-wrap:anywhere}
 .fileb small{color:var(--muted)}
 .dmres{display:flex;flex-direction:column;gap:8px}
+.meds,.hists{display:flex;flex-direction:column;gap:14px}
+.note{color:var(--muted);font-size:14.5px;margin:0}
+.bnav .wnav{display:none}
+.dropz{position:fixed;inset:14px;z-index:90;border:3px dashed var(--accent);border-radius:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);display:none;place-items:center;text-align:center;font:700 24px/1.3 var(--font-display);pointer-events:none}
+.dropz.on{display:grid}
+@media (hover:hover){
+  .btn:hover:not(:disabled),.chip:hover,.plats button:hover{filter:brightness(.95)}
+  .ib:hover{background:var(--surface2)}
+  .tile:hover img,.med .pv:hover img{filter:brightness(1.12)}
+}
+.win ::-webkit-scrollbar{width:12px;height:12px}
+.win ::-webkit-scrollbar-thumb{background:var(--line);border:3px solid var(--bg);border-radius:8px}
+.win ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+/* Breite Fenster: Menue links, Inhalt rechts, Blaetter als Fenster in der Mitte */
+@media (min-width:860px){
+  body{display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .head{grid-column:1;grid-row:1;padding:22px 12px 14px 18px;background:var(--surface);border-right:1px solid var(--line)}
+  .head .ib{display:none}
+  .bnav .wnav{display:flex;margin-top:10px}
+  main{grid-column:2;grid-row:1 / 3;padding:28px 32px 48px}
+  .view{max-width:1000px;gap:16px}
+  .bnav{grid-column:1;grid-row:2;grid-template-columns:1fr;align-content:start;gap:4px;padding:6px 12px;border-top:0;border-right:1px solid var(--line)}
+  .bnav button{flex-direction:row;gap:10px;font-size:15.5px;padding:7px 8px;border-radius:14px}
+  .bnav button .pill{width:40px;height:34px}
+  .bnav button:hover{background:var(--surface2)}
+  .bnav button[aria-current="page"]{background:var(--accent-soft)}
+  .bnav button[aria-current="page"] .pill{background:none}
+  .hero{padding:22px;gap:14px}
+  .hero .inrow input{font-size:17px;padding:13px 16px}
+  .meds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .meds.one{grid-template-columns:1fr}
+  .meds.one .med:not(.aud){flex-direction:row;align-items:stretch}
+  .meds.one .med:not(.aud) .pv{flex:0 0 56%;aspect-ratio:auto;min-height:300px}
+  .meds.one .med:not(.aud) .bd{flex:1;min-width:0;padding:20px;justify-content:center;gap:14px}
+  .meds.one .med .fileb{flex:0 0 46%;justify-content:center}
+  .hists,.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin:0}
+  .how div{padding:16px 12px;font-size:14px}
+  .plats{justify-content:flex-start}
+  .plats button{font-size:13.5px;padding:8px 14px}
+  .hero .hint{text-align:left!important}
+  .pbar{top:-28px;padding:12px 0}
+  .pbar .btn.pri{flex:0 1 auto}
+  .toast{left:260px;right:32px;bottom:28px}
+  .sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(620px,calc(100vw - 40px));max-height:min(86vh,900px);border-radius:24px;padding:22px 24px 24px;transform:translate(-50%,-47%);opacity:0;visibility:hidden;transition:transform .18s ease,opacity .18s ease,visibility 0s .18s;box-shadow:0 24px 70px var(--shadow)}
+  .sheet.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .18s ease,opacity .18s ease}
+  .sheet .grip{display:none}
+}
+@media (min-width:1500px){.view{max-width:1240px}}
 </style>
 </head>
 <body>
@@ -249,6 +298,7 @@ img.gone{visibility:hidden}
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -272,16 +322,21 @@ img.gone{visibility:hidden}
   <button data-tab="load" aria-current="page"><span class="pill"><svg class="i"><use href="#i-down"/></svg></span>Laden</button>
   <button data-tab="prof"><span class="pill"><svg class="i"><use href="#i-users"/></svg></span>Profile</button>
   <button data-tab="list"><span class="pill"><svg class="i"><use href="#i-list"/></svg><span class="bdg" id="dmbdg" style="display:none">0</span></span>Downloads</button>
+  <button class="wnav" data-act="settings"><span class="pill"><svg class="i"><use href="#i-gear"/></svg></span>Einstellungen</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="dropz" id="dropz">Link oder Torrent-Datei<br>hier ablegen</div>
 
 <script>
 'use strict';
 /* ================= Grundlagen ================= */
 var REPO='__REPO__';
+var WIN=!!window.FOX_WIN;   // Windows-App: gleiche Oberfläche, anderer Unterbau
+if(WIN)document.documentElement.classList.add('win');
+function pc(handy,win){return WIN?win:handy;}
 function $(s,r){return (r||document).querySelector(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>';}
@@ -317,6 +372,7 @@ function uniq(list,key){var s={};return list.filter(function(x){var k=key(x);if(
 var SITES=[['X','https://x.com/'],['TikTok','https://www.tiktok.com/'],['Instagram','https://www.instagram.com/'],['Facebook','https://m.facebook.com/'],['Reddit','https://www.reddit.com/'],['YouTube','https://m.youtube.com/'],['Telegram','https://t.me/s/telegram'],['XNXX','https://www.xnxx.com/'],['XVideos','https://www.xvideos.com/']];
 var PLAT={x:'X',tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',reddit:'Reddit',youtube:'YouTube',telegram:'Telegram',tgpriv:'Telegram',xnxx:'XNXX',xvideos:'XVideos',bunny:'Bunny Stream',torrent:'Torrent',web:'Webseite'};
 var DESK='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+if(WIN)SITES.forEach(function(x){x[1]=x[1].replace('//m.','//www.');});
 var L=plug('Loader');
 if(L){try{L.addListener('progress',window.__foxProg=function(e){
   if(!cur)return;var k=String(e.id||'');var d=cur.dl[k];if(!d)return;
@@ -875,7 +931,7 @@ async function tgNew(sess){
   var st=tgStore();await tgLib();
   if(!st.apiId||!st.apiHash)throw new Error('LOGIN:telegram');
   var c=new FoxTG.TelegramClient(new FoxTG.StringSession(sess||''),Number(st.apiId),String(st.apiHash),
-    {connectionRetries:3,useWSS:true,deviceModel:'Fox Loader',systemVersion:'Android',appVersion:'1.0',langCode:'de',systemLangCode:'de'});
+    {connectionRetries:3,useWSS:true,deviceModel:'Fox Loader',systemVersion:pc('Android','Windows'),appVersion:'1.0',langCode:'de',systemLangCode:'de'});
   try{c.setLogLevel('error');}catch(e){}
   await c.connect();
   return c;
@@ -939,7 +995,7 @@ function tgSheet(step,msg){
     '<input type="tel" id="tgphone" autocomplete="tel" placeholder="+49 …" value="'+esc(tgL.phone||'')+'">'+
     '<button class="btn pri wide" data-act="tgphone">Code anfordern</button><button class="btn wide" data-act="tgqr">Mit QR-Code (zweites Gerät)</button><button class="btn wide" data-act="tgkey">Schlüssel ändern</button>'+cancel);
   else if(step==='code')openSheet('<h3>Code eingeben</h3>'+e+
-    '<div class="srow"><small>Telegram hat dir einen Code '+(tgL.viaApp?'in der Telegram-App (Chat „Telegram“)':'per SMS')+' geschickt. Tipp: Du kannst den Code auch oben in der Benachrichtigung lesen, ohne Fox Loader zu verlassen.</small></div>'+
+    '<div class="srow"><small>Telegram hat dir einen Code '+(tgL.viaApp?'in der Telegram-App (Chat „Telegram“)':'per SMS')+' geschickt. Tipp: '+pc('Du kannst den Code auch oben in der Benachrichtigung lesen, ohne Fox Loader zu verlassen.','Schau auf dein Handy oder in Telegram am PC.')+'</small></div>'+
     '<input type="text" id="tgcode" inputmode="numeric" autocomplete="one-time-code" placeholder="Code">'+
     '<button class="btn pri wide" data-act="tgcode">Anmelden</button>'+cancel);
   else if(step==='pw')openSheet('<h3>Telegram-Passwort</h3>'+e+
@@ -1131,7 +1187,7 @@ function tgQrShow(token){
   var q=FoxTG.qrcode(0,'M');q.addData(link);q.make();
   var svg=q.createSvgTag({cellSize:6,margin:3,scalable:true});
   openSheet('<h3>Mit Telegram anmelden</h3>'+
-    '<small class="hint">Scanne den Code mit Telegram auf einem zweiten Gerät (PC, Tablet, anderes Handy): Einstellungen › Geräte › Gerät verbinden. Mit demselben Handy geht das nicht. Der Code erneuert sich alle 30 Sekunden.</small>'+
+    '<small class="hint">Scanne den Code mit Telegram '+pc('auf einem zweiten Gerät (PC, Tablet, anderes Handy)','auf deinem Handy')+': Einstellungen › Geräte › Gerät verbinden. '+pc('Mit demselben Handy geht das nicht.','Mit dem Handy, auf dem Telegram läuft, geht es am einfachsten.')+' Der Code erneuert sich alle 30 Sekunden.</small>'+
     '<div class="qrbox">'+svg+'</div>'+
     '<button class="btn wide" data-act="tgphoneway">Stattdessen mit Telefonnummer</button>'+
     '<button class="btn wide" data-act="tgqrcancel">Abbrechen</button>');
@@ -1192,7 +1248,7 @@ async function tgDownload(key,pid,name,kind,ext){
 async function tgPreview(m,onLoad){
   var v=m.variants[0],key=v.tg;
   openSheet('<h3>Vorschau</h3><div class="pimg"><span class="spin"></span></div>'+
-    '<small class="hint" style="text-align:center">'+(m.kind==='video'?'Video'+(m.dur?' · '+tm(m.dur):'')+(v.size?' · '+mb(v.size):'')+'. Abspielen geht nach dem Laden in deiner Galerie.':'Bild')+'</small>'+
+    '<small class="hint" style="text-align:center">'+(m.kind==='video'?'Video'+(m.dur?' · '+tm(m.dur):'')+(v.size?' · '+mb(v.size):'')+''+pc('. Abspielen geht nach dem Laden in deiner Galerie.','. Abspielen geht nach dem Laden.'):'Bild')+'</small>'+
     (m.locked?'<div class="err">'+esc(TGLOCK)+'</div>':'<button class="btn pri wide" data-act="pvload">'+ic('down')+(m.kind==='video'?'Video speichern':'Bild speichern')+'</button>')+
     '<button class="btn wide" data-act="close">Schließen</button>');
   pvCb=m.locked?null:onLoad;
@@ -1403,7 +1459,7 @@ async function getWeb(url){
   if(!media.length&&res.err)throw new Error(res.err);
   if(!media.length&&res.vimeo)throw new Error('Auf dieser Seite ist ein Vimeo-Video eingebettet. Das kann Fox Loader noch nicht laden.');
   if(!media.length&&img)media.push({kind:'image',thumb:img,variants:[{url:img,label:'Vorschaubild',ext:/\.png/i.test(img)?'png':'jpg'}]});
-  if(!media.length)throw new Error('Auf dieser Seite habe ich kein Video gefunden. Tipp: Öffne die Seite im Browser, starte das Video und tippe auf den orangen 🎬-Knopf.');
+  if(!media.length)throw new Error('Auf dieser Seite habe ich kein Video gefunden. Tipp: Öffne die Seite im Browser, starte das Video und '+pc('tippe auf den orangen 🎬-Knopf.','klicke oben auf den 🎬-Knopf.'));
   return {id:String(Date.now()),text:htmlDec(title).trim(),name:meta('og:site_name')||host,handle:'',avatar:'',media:media,link:url};
 }
 
@@ -1804,7 +1860,7 @@ async function profWorker(pr){
     profTile(k);profBar();
   }
   pqRun--;
-  if(!pqRun&&cur===pr){var n=Object.keys(pr.dl).filter(function(k){return pr.dl[k]&&pr.dl[k].state==='done';}).length;toast(n+' gespeichert in Movies/Fox Loader');renderLoad();}
+  if(!pqRun&&cur===pr){var n=Object.keys(pr.dl).filter(function(k){return pr.dl[k]&&pr.dl[k].state==='done';}).length;toast(n+' gespeichert: '+folderOf('video'));renderLoad();}
 }
 function tileInner(pr,it){
   var d=pr.dl[it.key],s=pr.sel[it.key];
@@ -1839,7 +1895,7 @@ function renderProfile(pr){
     '<button class="ib star'+(isFav(pr)?' on':'')+'" data-act="fav" aria-label="Favorit">'+ic('star')+'</button>'+
     '<button class="ib" data-act="clear" aria-label="Schließen">'+ic('x')+'</button></div>'+
     '<div class="chips"><button class="chip" data-act="ponly" data-k="video" aria-pressed="'+(pr.only==='video')+'">Nur Videos</button><button class="chip" data-act="ponly" data-k="all" aria-pressed="'+(pr.only==='all')+'">Videos und Bilder</button></div>'+
-    '<small class="hint">'+(pr.p==='tgpriv'?'Antippen = Vorschaubild ansehen. Kreis oben rechts = auswählen.':'Antippen = Vorschau (im Player nach oben wischen = nächstes Video). Kreis oben rechts = auswählen. Qualität: '+(set.q==='best'?'beste':set.q==='small'?'kleinste':'bis 720p')+' (Einstellungen).')+'</small></div>';
+    '<small class="hint">'+(pr.p==='tgpriv'?pc('Antippen','Anklicken')+' = Vorschaubild ansehen. Kreis oben rechts = auswählen.':pc('Antippen = Vorschau (im Player nach oben wischen = nächstes Video)','Anklicken = Vorschau (im Player mit Pfeil nach unten oder Mausrad zum nächsten Video)')+'. Kreis oben rechts = auswählen. Qualität: '+(set.q==='best'?'beste':set.q==='small'?'kleinste':'bis 720p')+' (Einstellungen).')+'</small></div>';
   if(u.prot&&!vis.length&&pr.done)h+='<div class="err">Das Profil ist geschützt. Du siehst die Videos nur, wenn du dem Konto folgst.</div>';
   if(vis.length){
     h+=profBarHtml(pr)+'<div class="grid">'+vis.map(function(it){return '<div class="tile'+(pr.sel[it.key]?' on':'')+'" data-act="tprev" data-tile="'+it.key+'" role="button" aria-label="'+(it.m.kind==='video'?'Video ansehen':'Bild ansehen')+'">'+tileInner(pr,it)+'</div>';}).join('')+'</div>';
@@ -1888,8 +1944,9 @@ async function previewList(list,start){
 if(L){try{L.addListener('previewDownload',function(e){var x=pvList&&pvList[e.index];if(x&&x.onLoad){x.onLoad();toast('Wird geladen …',1500);}});}catch(x){}}
 
 /* ================= Laden ================= */
+var lookNext='';
 async function lookup(text,fromShare){
-  if(busy)return;
+  if(busy){if(WIN&&text)lookNext=String(text);return;}
   text=String(text||'').trim();
   if(!text){toast('Füge zuerst einen Link ein.');return;}
   if(!fromShare||true)save('fl-last',{text:text});
@@ -1938,6 +1995,7 @@ async function lookup(text,fromShare){
   if(cur&&cur.tw.media.length&&fromShare&&set.shareDl){
     cur.tw.media.forEach(function(m,i){if(m.kind!=='audio')dl(i);});
   }
+  if(lookNext){var ln=lookNext;lookNext='';lookup(ln);}
 }
 function pickQ(v){
   if(set.q==='best'||v.length<2)return 0;
@@ -1945,7 +2003,10 @@ function pickQ(v){
   for(var i=0;i<v.length;i++){var p=parseInt(v[i].label);if(p&&p<=720)return i;}
   return Math.floor(v.length/2);
 }
-function folderOf(kind){return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':kind==='file'?'Download/Fox Loader':'Movies/Fox Loader';}
+var winDirs=null;
+function loadDirs(){if(WIN&&L)L.dirs().then(function(d){winDirs=d;}).catch(function(){});}
+loadDirs();
+function folderOf(kind){if(WIN)return (winDirs&&(winDirs[kind]||winDirs.video))||'Fox Loader';return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':kind==='file'?'Download/Fox Loader':'Movies/Fox Loader';}
 async function dl(i){
   if(!cur||!L)return;
   var tw=cur.tw,m=tw.media[i],k=tw.id+'-'+i,v=m.variants[cur.sel[i]||0];
@@ -1960,13 +2021,14 @@ async function dl(i){
     if(v.audio)opt.audio=v.audio;
     var h=v.headers||m.headers;if(h)opt.headers=h;
     if(v.cookies)opt.cookies=true;
+    if(v.mp3){opt.tags={title:tw.text||m.title||'',artist:String(tw.name||'').replace(/ · über (Piped|Invidious)$/,'')};opt.cover=/^https?:/.test(m.thumb||'')?m.thumb:'';}
     if(m.locked)throw new Error(TGLOCK);
     var r;
     var viaDm=false;
     var meta={p:tw.p,name:m.title||tw.name,handle:tw.handle,text:tw.text,link:tw.link,q:v.label,thumb:m.thumb,th:m.headers};
     try{
       if(v.tg)r=await tgDownload(v.tg,k,name,kind,v.ext||'mp4');
-      else if(v.mp3)r=await toMp3(k,v,name,h);
+      else if(v.mp3&&!WIN)r=await toMp3(k,v,name,h);
       else{viaDm=true;r=await dmRun(dmSpecFromOpt(opt,v,kind),meta);}
     }
     catch(e1){
@@ -1981,7 +2043,7 @@ async function dl(i){
       tw.media[i]=nm;m=nm;v=nv;h=nm.headers;
       opt.url=v.url;if(v.audio)opt.audio=v.audio;else delete opt.audio;opt.headers=h;
       meta.thumb=m.thumb;meta.th=m.headers;
-      if(v.mp3)r=await toMp3(k,v,name,h);else{viaDm=true;r=await dmRun(dmSpecFromOpt(opt,v,kind),meta);}
+      if(v.mp3&&!WIN)r=await toMp3(k,v,name,h);else{viaDm=true;r=await dmRun(dmSpecFromOpt(opt,v,kind),meta);}
     }
     cur.dl[k]={state:'done',uri:r.uri,mime:r.mime,size:r.size,kind:r.kind||kind};
     if(!viaDm){
@@ -2280,7 +2342,7 @@ function dmStatus(j){
   }
   if(j.state==='wait')return j.note||'Wartet in der Warteschlange …';
   if(j.state==='pause')return 'Pausiert'+(j.done?' · '+mb(j.done)+(j.total>0?' von '+mb(j.total):''):'')+(j.resumable===false&&j.done>0&&j.type==='file'?' · beginnt beim Fortsetzen von vorn':'');
-  if(j.state==='merge')return j.type==='hls'?'Stream wird zu MP4 zusammengesetzt …':'Bild und Ton werden zusammengefügt …';
+  if(j.state==='merge')return j.phase==='mp3'?'Wird in MP3 umgewandelt …':j.type==='hls'?'Stream wird zu MP4 zusammengesetzt …':'Bild und Ton werden zusammengefügt …';
   if(j.state==='error')return 'Fehler: '+(j.error||'unbekannt');
   if(j.state==='done')return 'Fertig · '+mb(j.done);
   return '';
@@ -2308,7 +2370,7 @@ function onDm(j){
   else{
     dmJobs[j.id]=j;
     if(j.tag&&window.__foxProg){
-      var ph=j.state==='merge'?(j.type==='hls'?'hlsmux':'mux'):j.state==='pause'?'pause':j.state==='wait'?'wait':j.type==='hls'?'hls':'load';
+      var ph=j.state==='merge'?(j.phase==='mp3'?'mp3':j.type==='hls'?'hlsmux':'mux'):j.state==='pause'?'pause':j.state==='wait'?'wait':j.type==='hls'?'hls':'load';
       window.__foxProg({id:j.tag,pct:dmPct(j),got:j.done,phase:ph});
     }
     if(j.state==='done')dmFinish(j);
@@ -2349,6 +2411,7 @@ function dmSpecFromOpt(opt,v,kind){
   if(v.mime)s.mime=v.mime;
   if(v.hls){s.type='hls';s.ext='mp4';s.kind='video';}
   else if(opt.audio){s.type='mux';s.audio=opt.audio;s.ext='mp4';s.kind='video';}
+  if(v.mp3){s.conv='mp3';s.ext='m4a';s.kind='audio';s.tags=opt.tags||null;s.cover=opt.cover||'';}   // nur Windows: ffmpeg wandelt um
   if(v.chunked)s.parts=opt.audio?2:1;   // YouTube: wenige Verbindungen, sonst sperrt es schneller
   return s;
 }
@@ -2377,7 +2440,7 @@ async function dmProbe(){
   try{p=await L.probe({url:u,cookies:true});}catch(e){box.innerHTML='<div class="err">'+esc(errText(e))+'</div>';return;}
   if(p.status!==200&&p.status!==206){box.innerHTML='<div class="err">Der Server antwortet mit '+p.status+'.</div>';return;}
   if(/text\/html|application\/xhtml/.test(p.type||'')){
-    box.innerHTML='<div class="srow"><b>Das ist eine Webseite, keine Datei</b><small>Fox Loader kann darauf nach Videos suchen, oder du öffnest die Seite im Browser und tippst dort die Datei an.</small></div>'+
+    box.innerHTML='<div class="srow"><b>Das ist eine Webseite, keine Datei</b><small>Fox Loader kann darauf nach Videos suchen, oder du öffnest die Seite im Browser und '+pc('tippst','klickst')+' dort die Datei an.</small></div>'+
       '<button class="btn pri wide" data-act="dmlookup">Video auf der Seite suchen</button><button class="btn wide" data-act="dmbrowse">Im Browser öffnen</button>';
     return;
   }
@@ -2444,7 +2507,7 @@ function torSheet(id,tries){
   openSheet('<h3 id="tortitle">'+esc(dmName(j))+'</h3><small class="hint" id="torstat">'+esc(dmStatus(j))+'</small>'+
     '<div class="row" id="toracts" style="gap:6px">'+torActs(j)+'</div>'+
     '<p class="lbl" style="margin:4px 0 0">Dateien</p><div id="torfiles"><div class="srow"><span><span class="spin"></span> Dateiliste wird geladen …</span></div></div>'+
-    '<small class="hint">Hinweis: Beim Torrent lädt dein Handy gleichzeitig Teile für andere hoch. Bei geschützten Filmen, Serien oder Musik drohen in Deutschland Abmahnungen.</small>'+
+    '<small class="hint">Hinweis: Beim Torrent lädt dein '+pc('Handy','PC')+' gleichzeitig Teile für andere hoch. Bei geschützten Filmen, Serien oder Musik drohen in Deutschland Abmahnungen.</small>'+
     '<button class="btn wide" data-act="close">Schließen</button>');
   torLoad(id);
   if(torTimer)clearInterval(torTimer);
@@ -2497,13 +2560,28 @@ async function torSave(){
 }
 
 /* ================= Browser in der App ================= */
+var marks=load('fl-marks',[]);
+function browseGo(r){
+  if(!r||!r.url)return;
+  if(r.ref&&r.ref!==r.url)refHint[r.url]=r.ref;
+  go('load');var u=$('#url');if(u)u.value=r.url;lookup(r.url);
+}
 async function browseSite(url){
   if(!L)return;
   try{
-    var r=await L.browse({url:url,adblock:set.adblock!==false});
+    var r=await L.browse({url:url,adblock:set.adblock!==false,marks:marks});
     await refreshLogins();
-    if(r&&r.action==='load'&&r.url){if(r.ref&&r.ref!==r.url)refHint[r.url]=r.ref;go('load');var u=$('#url');if(u)u.value=r.url;lookup(r.url);}
+    if(r&&r.action==='load')browseGo(r);   // Windows: das Browser-Fenster bleibt offen und meldet sich über das Ereignis „browse“
   }catch(e){toast(errText(e));}
+}
+if(L){
+  try{L.addListener('browse',function(r){refreshLogins();browseGo(r);});}catch(x){}
+  try{L.addListener('marks',function(e){if(e&&Array.isArray(e.list)){marks=e.list;save('fl-marks',marks);}});}catch(x){}
+  if(WIN){
+    L.addListener('adblock',function(e){set.adblock=!!(e&&e.on);saveSet();});
+    L.addListener('goto',function(e){if(e&&e.tab)go(e.tab);});
+    L.addListener('note',function(e){if(e&&e.text)toast(e.text,5000);});
+  }
 }
 
 /* ================= Ansichten ================= */
@@ -2522,7 +2600,7 @@ function renderLoad(){
     '<div class="inrow"><input type="text" id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link einfügen" value="'+esc(val)+'" aria-label="Link zum Beitrag">'+
     '<button class="btn" data-act="paste" aria-label="Aus Zwischenablage einfügen">'+ic('paste')+'</button></div>'+
     '<button class="btn pri wide" data-act="go"'+(busy?' disabled':'')+'>'+(busy?'<span class="spin"></span>Suche Video …':ic('down')+'Laden')+'</button>'+
-    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button></div><small class="hint" style="text-align:center">Antippen öffnet die Seite in Fox Loader. Video öffnen, dann oben auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
+    '<div class="plats">'+SITES.map(function(x,i){return '<button data-act="site" data-i="'+i+'">'+x[0]+'</button>';}).join('')+'<button data-act="siteown">andere Seite …</button></div><small class="hint" style="text-align:center">'+pc('Antippen öffnet die Seite in Fox Loader.','Anklicken öffnet die Seite im Fox-Browser.')+' Video öffnen, dann oben auf „↓ Laden“.</small>'+(logins.telegram?'<button class="btn wide" data-act="tgchats">'+ic('list')+'Meine Telegram-Chats</button>':'')+'</div>';
 
   if(lastErr)h+='<div class="err">'+esc(lastErr)+'</div>'+(lastWebUrl&&!busy?'<button class="btn wide" data-act="errbrowse">'+ic('link')+'Seite im Browser öffnen</button>':'');
   if(needLogin){
@@ -2541,6 +2619,7 @@ function renderLoad(){
       (tw.text?'<p class="ttext">'+esc(String(tw.text).replace(/\s*https:\/\/t\.co\/\w+\s*$/,''))+'</p>':'')+'</div>';
     var openN=tw.media.filter(function(m,i){var d=cur.dl[tw.id+'-'+i];return m.kind!=='audio'&&(!d||d.state==='err');}).length;
     if(openN>1)h+='<button class="btn grn wide" data-act="all">'+ic('down')+'Alle '+openN+' laden</button>';
+    h+='<div class="meds'+(tw.media.filter(function(m){return m.kind!=='audio';}).length<2&&tw.media.length<2?' one':'')+'">';
     tw.media.forEach(function(m,i){
       var k=tw.id+'-'+i,d=cur.dl[k],sel=cur.sel[i]||0,v=m.variants[sel];
       var kind=v.kind||m.kind;
@@ -2549,7 +2628,7 @@ function renderLoad(){
       }else
       h+='<div class="med'+(m.kind==='audio'?' aud':'')+'"><div class="pv" data-act="pv" data-i="'+i+'" role="button" aria-label="Vorschau ansehen">'+(m.thumb?'<img data-src="'+esc(m.thumb)+'" data-m="'+i+'" alt="">':'')+
         (m.kind==='video'?'<span class="pl">'+ic('play')+'</span>':m.kind==='audio'?'<span class="pl">'+ic('music')+'</span>':'')+
-        '<span class="tag">'+(m.kind==='image'?'Bild':m.kind==='audio'?'Nur Ton':m.gif?'GIF':'Video')+(m.dur?' · '+tm(m.dur):'')+'</span><span class="pvh">'+(m.kind==='image'?'Antippen zum Vergrößern':'Antippen für Vorschau')+'</span></div><div class="bd">';
+        '<span class="tag">'+(m.kind==='image'?'Bild':m.kind==='audio'?'Nur Ton':m.gif?'GIF':'Video')+(m.dur?' · '+tm(m.dur):'')+'</span><span class="pvh">'+pc('Antippen ','Klicken ')+(m.kind==='image'?'zum Vergrößern':'für Vorschau')+'</span></div><div class="bd">';
       if(m.title&&m.title!==tw.text)h+='<b class="mt">'+esc(m.title)+'</b>';
       if(m.variants.length>1&&!(d&&(d.state==='run'||d.state==='done'))){
         h+='<div class="chips">'+m.variants.map(function(x,j){
@@ -2563,15 +2642,17 @@ function renderLoad(){
       }else if(d&&d.state==='done'){
         h+='<div class="ok">'+ic('check')+'Gespeichert'+(d.size?' · '+mb(d.size):'')+'</div>'+
           '<div class="row"><button class="btn pri" data-act="play" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+ic(d.kind==='image'?'img':d.kind==='file'?'file':'play')+(d.kind==='image'?'Ansehen':d.kind==='file'?'Öffnen':'Abspielen')+'</button>'+
-          '<button class="btn" data-act="share" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+ic('share')+'Teilen</button></div>';
+          '<button class="btn" data-act="share" data-uri="'+esc(d.uri)+'" data-mime="'+esc(d.mime)+'">'+pc(ic('share')+'Teilen',ic('folder')+'Im Ordner zeigen')+'</button></div>';
       }else{
         if(d&&d.state==='err')h+='<div class="err">Fehler beim Laden: '+esc(d.msg)+'</div>';
         h+='<button class="btn '+(m.kind==='audio'?'':'pri ')+'wide" data-act="dl" data-i="'+i+'">'+ic(m.kind==='audio'?'music':'down')+(kind==='image'?'Bild speichern':kind==='audio'?'Nur Ton speichern':kind==='file'?'Datei speichern':'Video speichern')+'</button>';
       }
       h+='</div></div>';
     });
+    h+='</div>';
   }else if(!busy&&!lastErr&&!needLogin){
-    h+='<div class="how"><div><b>1</b>In der App auf Teilen tippen</div><div><b>2</b>„Fox Loader“ wählen oder Link kopieren</div><div><b>3</b>Video ist in der Galerie</div></div>'+
+    h+=pc('<div class="how"><div><b>1</b>In der App auf Teilen tippen</div><div><b>2</b>„Fox Loader“ wählen oder Link kopieren</div><div><b>3</b>Video ist in der Galerie</div></div>',
+      '<div class="how"><div><b>1</b>Link zum Beitrag kopieren</div><div><b>2</b>Hier einfügen (Strg+V) oder reinziehen</div><div><b>3</b>Video liegt im Ordner „Fox Loader“</div></div>')+
       '<p class="note">Funktioniert mit öffentlichen Beiträgen: Videos, Reels, Storys, GIFs und Bilder, auch mehrere in einem Beitrag. Neu: Link zu einem X- oder Instagram-Profil oder einem Telegram-Kanal einfügen (z. B. x.com/name, instagram.com/name, t.me/kanal), dann siehst du alle Videos des Kontos und kannst viele auf einmal laden. Dafür und für manche Instagram- und Facebook-Beiträge brauchst du eine Anmeldung (Einstellungen › Konten).</p>';
   }
   $('#main').innerHTML=h+'</div>';
@@ -2593,6 +2674,7 @@ function renderList(){
     if(!act.length)h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Hier erscheinen deine Downloads: Videos, Bilder, Töne, Torrents und jede andere Datei. Laufende Downloads kannst du pausieren und fortsetzen.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
   }else{
     h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Fertig ('+hist.length+')</p><button class="btn sm" data-act="clearhist">Liste leeren</button></div>';
+    h+='<div class="hists">';
     hist.forEach(function(x,i){
       var k=x.kind==='image'?'Bild':x.kind==='audio'?'Ton':x.kind==='file'?'Datei':'Video';
       var th=/^data:/.test(x.thumb||'')||(x.thumb&&/twimg\.com/.test(x.thumb))?x.thumb:'';
@@ -2600,10 +2682,11 @@ function renderList(){
         '<div class="tx"><b>'+esc(x.name||PLAT[x.p||'x']||'Beitrag')+'</b>'+
         '<small>'+esc(PLAT[x.p||'x']||'')+' · '+k+(x.q&&!/^(Original|Video|Standard)/.test(x.q)?' · '+esc(x.q):'')+(x.size?' · '+mb(x.size):'')+'<br>'+dateDE(x.t)+'</small>'+
         '<div class="acts"><button class="ib sm" data-act="play" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Öffnen">'+ic(x.kind==='file'?'file':'play')+'</button>'+
-        '<button class="ib sm" data-act="share" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Teilen">'+ic('share')+'</button>'+
+        '<button class="ib sm" data-act="share" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="'+pc('Teilen','Im Ordner zeigen')+'" title="'+pc('Teilen','Im Ordner zeigen')+'">'+ic(pc('share','folder'))+'</button>'+
         (x.link?'<button class="ib sm" data-act="post" data-i="'+i+'" aria-label="Beitrag öffnen">'+ic('link')+'</button>':'')+
         '<button class="ib sm" data-act="del" data-i="'+i+'" aria-label="Löschen">'+ic('trash')+'</button></div></div></div>';
     });
+    h+='</div>';
   }
   $('#main').innerHTML=h+'</div>';
   dmBadge();
@@ -2621,27 +2704,39 @@ function accRow(site,nm){
   return '<div class="srow line"><div><b>'+nm+'</b><br><small>'+(on?'Angemeldet':'Nicht angemeldet')+'</small></div>'+
     '<button class="btn sm'+(on?'':' pri')+'" data-act="'+(on?'logout':'login')+'" data-k="'+site+'">'+(on?'Abmelden':'Anmelden')+'</button></div>';
 }
+var winSt={};
+function winRows(){
+  function sw(id,t,sub){return '<div class="srow line"><div><b>'+t+'</b><br><small>'+sub+'</small></div><input type="checkbox" class="sw" id="'+id+'"'+(winSt[id.slice(2)]?' checked':'')+' aria-label="'+t+'"></div>';}
+  var d=winDirs||{};
+  return '<div class="srow"><b>Speicherort</b><small style="overflow-wrap:anywhere">'+(d.folder?esc(d.folder)+' (mit Unterordnern Videos, Musik, Bilder, Dateien)':'Standard: jeweils „Fox Loader“ in deinen Ordnern Videos, Musik, Bilder und Downloads')+'</small><div class="row"><button class="btn sm" data-act="wdir">'+ic('folder')+'Ordner wählen</button><button class="btn sm" data-act="wopen">Öffnen</button>'+(d.folder?'<button class="btn sm" data-act="wdirstd">Standard</button>':'')+'</div></div>'+
+    sw('w-tray','Im Hintergrund weiterlaufen','Beim Schließen bleibt Fox Loader neben der Uhr aktiv')+
+    sw('w-login','Mit Windows starten','Startet unsichtbar neben der Uhr')+
+    sw('w-magnet','Magnet-Links öffnen','Torrents aus anderen Browsern landen direkt in Fox Loader');
+}
 async function settingsSheet(){
   await loadVer();await refreshLogins();
+  if(WIN){try{winSt=await L.winSet({});winDirs=await L.dirs();}catch(e){}}
   function q(k,t){return '<button class="chip" data-act="setq" data-k="'+k+'" aria-pressed="'+(set.q===k)+'">'+t+'</button>';}
   openSheet('<h3>Einstellungen</h3>'+
     '<div class="srow"><b>Qualität vorauswählen</b><div class="chips">'+q('best','Beste')+q('mid','Bis 720p')+q('small','Kleinste')+'</div><small>Du kannst sie bei jedem Video noch ändern.</small></div>'+
-    '<div class="srow line"><div><b>Beim Teilen sofort laden</b><br><small>Teilen an Fox Loader speichert direkt</small></div><input type="checkbox" class="sw" id="shareDl"'+(set.shareDl?' checked':'')+' aria-label="Beim Teilen sofort laden"></div>'+
-    '<div class="srow line"><div><b>Kopierten Link erkennen</b><br><small>Beim Öffnen schaut Fox Loader in die Zwischenablage</small></div><input type="checkbox" class="sw" id="autoClip"'+(set.autoClip?' checked':'')+' aria-label="Kopierten Link erkennen"></div>'+
+    (WIN?winRows():'')+
+    (WIN?'':'<div class="srow line"><div><b>Beim Teilen sofort laden</b><br><small>Teilen an Fox Loader speichert direkt</small></div><input type="checkbox" class="sw" id="shareDl"'+(set.shareDl?' checked':'')+' aria-label="Beim Teilen sofort laden"></div>')+
+    '<div class="srow line"><div><b>Kopierten Link erkennen</b><br><small>'+pc('Beim Öffnen','Sobald du das Fenster anklickst,')+' schaut Fox Loader in die Zwischenablage</small></div><input type="checkbox" class="sw" id="autoClip"'+(set.autoClip?' checked':'')+' aria-label="Kopierten Link erkennen"></div>'+
     '<div class="srow line"><div><b>Werbeblocker im Browser</b><br><small>Blockt Werbung, Pop-ups und Tracker auf den Seiten in Fox Loader</small></div><input type="checkbox" class="sw" id="adblock"'+(set.adblock!==false?' checked':'')+' aria-label="Werbeblocker"></div>'+
     '<p class="lbl" style="margin:6px 0 0">Download-Manager</p>'+
     '<div class="srow"><b>Turbo: Teile pro Datei</b><div class="chips">'+[1,4,8,16].map(function(n){return '<button class="chip" data-act="setparts" data-k="'+n+'" aria-pressed="'+((set.parts||8)===n)+'">'+n+'</button>';}).join('')+'</div><small>Fox Loader lädt eine Datei in mehreren Teilen gleichzeitig. Mehr Teile = schneller, wenn der Server mitmacht.</small></div>'+
     '<div class="srow"><b>Gleichzeitige Downloads</b><div class="chips">'+[1,2,3,5].map(function(n){return '<button class="chip" data-act="setmax" data-k="'+n+'" aria-pressed="'+((set.maxActive||3)===n)+'">'+n+'</button>';}).join('')+'</div><small>Weitere warten in der Warteschlange.</small></div>'+
-    '<div class="srow line"><div><b>Nur über WLAN laden</b><br><small>Mit mobilen Daten warten Downloads, bis WLAN da ist</small></div><input type="checkbox" class="sw" id="wifiOnly"'+(set.wifiOnly?' checked':'')+' aria-label="Nur über WLAN laden"></div>'+
+    (WIN?'':'<div class="srow line"><div><b>Nur über WLAN laden</b><br><small>Mit mobilen Daten warten Downloads, bis WLAN da ist</small></div><input type="checkbox" class="sw" id="wifiOnly"'+(set.wifiOnly?' checked':'')+' aria-label="Nur über WLAN laden"></div>')+
     '<div class="srow line"><div><b>Unterbrochene Downloads fortsetzen</b><br><small>Nach Neustart oder Abbruch selbst weitermachen</small></div><input type="checkbox" class="sw" id="autoResume"'+(set.autoResume!==false?' checked':'')+' aria-label="Unterbrochene Downloads fortsetzen"></div>'+
     '<p class="lbl" style="margin:6px 0 0">Konten</p>'+accRow('x','X')+accRow('instagram','Instagram')+accRow('facebook','Facebook')+accRow('telegram','Telegram')+
     '<small class="hint">Nur nötig für Profile und Beiträge, die man ohne Anmeldung nicht sieht. Das Passwort gibst du direkt bei X, Instagram oder Facebook ein, Fox Loader speichert es nicht. Tipp: lieber ein Zweitkonto nehmen.</small>'+
-    (isNative()?'<button class="srow" style="border:0;text-align:left" data-act="upd"><b>App-Update</b><small>'+(appVer?'Version '+appVer.code+' · ':'')+'Tippen zum Prüfen'+(upd?' · Neu: '+upd.ver:'')+'</small></button>'+
+    (isNative()?'<button class="srow" style="border:0;text-align:left" data-act="upd"><b>App-Update</b><small>'+(appVer?'Version '+appVer.code+' · ':'')+pc('Tippen','Klicken')+' zum Prüfen'+(upd?' · Neu: '+upd.ver:'')+'</small></button>'+
     '<div class="srow line"><div><b>Updates automatisch suchen</b><br><small>Die Installation bestätigst du selbst</small></div><input type="checkbox" class="sw" id="autoUpd"'+(set.autoUpd?' checked':'')+' aria-label="Updates automatisch suchen"></div>':'')+
-    '<div class="srow"><b>So funktioniert es</b><small>Fox Loader liest die Daten des Beitrags direkt bei der jeweiligen Seite und lädt die Datei auf dein Handy. Bei YouTube und Reddit kommen Bild und Ton getrennt, Fox Loader fügt sie auf dem Handy zusammen. Klappt X oder TikTok nicht direkt, fragt Fox Loader FxTwitter, vxTwitter oder TikWM.</small></div>'+
+    '<div class="srow"><b>So funktioniert es</b><small>Fox Loader liest die Daten des Beitrags direkt bei der jeweiligen Seite und lädt die Datei auf '+pc('dein Handy','deinen PC')+'. Bei YouTube und Reddit kommen Bild und Ton getrennt, Fox Loader fügt sie '+pc('auf dem Handy ','')+'zusammen. Klappt X oder TikTok nicht direkt, fragt Fox Loader FxTwitter, vxTwitter oder TikWM.</small></div>'+
     '<div class="srow"><b>Nur für dich</b><small>Videos anderer sind für den privaten Gebrauch. Die Rechte bleiben bei den Urhebern, also nicht als eigene wieder hochladen.</small></div>'+
     '<p class="hint" style="text-align:center">Fox Loader · Design by <b style="color:var(--accent)">Mr.Fox</b></p>');
   ['shareDl','autoClip','autoUpd','adblock','wifiOnly','autoResume'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();if(k==='wifiOnly'||k==='autoResume')dmCfg();});});
+  if(WIN)['tray','login','magnet'].forEach(function(k){var el=$('#w-'+k);if(el)el.addEventListener('change',function(){var o={};o[k]=el.checked;L.winSet(o).then(function(r){winSt=r;el.checked=!!r[k];}).catch(function(e){toast(errText(e));});});});
 }
 
 /* ================= App-Update über GitHub ================= */
@@ -2654,10 +2749,10 @@ async function checkUpdate(manual){
     var r=await fetchT('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'}},12000);
     if(!r.ok)throw new Error('GitHub '+r.status);
     var j=await r.json(),m=String(j.tag_name||'').match(/(\d+)\s*$/),ver=m?parseInt(m[1],10):0;
-    var asset=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name);})[0];
-    if(!asset)throw new Error('keine APK im Release');
+    var asset=(j.assets||[]).filter(function(a){return (WIN?/setup\.exe$/i:/\.apk$/i).test(a.name);})[0];
+    if(!asset){if(WIN&&appVer&&ver>appVer.code){if(manual)toast('Version '+ver+' wird für Windows gerade noch gebaut. Versuch es in 10 Minuten nochmal.',6000);return;}throw new Error(pc('keine APK im Release','keine Windows-Datei im Release'));}
     if(appVer&&ver>appVer.code){
-      upd={ver:ver,url:asset.browser_download_url,size:asset.size,done:false,notes:String(j.body||'').split(/\r?\n/).map(function(l){return l.replace(/^[\s*•-]+/,'').trim();}).filter(function(l){return l&&!/^(co-authored-by|claude-session)/i.test(l)&&!/^https?:/.test(l);})};
+      upd={ver:ver,url:asset.browser_download_url,digest:asset.digest||'',size:asset.size,done:false,notes:String(j.body||'').split(/\r?\n/).map(function(l){return l.replace(/^[\s*•-]+/,'').trim();}).filter(function(l){return l&&!/^(co-authored-by|claude-session)/i.test(l)&&!/^https?:/.test(l);})};
       updateSheet();
     }else if(manual)toast('Du hast die neueste Version ('+(appVer?appVer.code:'?')+').');
   }catch(e){if(manual)toast('Update-Prüfung fehlgeschlagen: '+errText(e).slice(0,100));}
@@ -2679,16 +2774,20 @@ async function doUpdate(){
   try{
     if(!upd.done){
       openSheet('<h3>Update wird geladen</h3><div class="srow"><b id="updP">Lade … 0 %</b><div class="prog"><i id="updB" style="width:0"></i></div></div>');
-      await P.download({url:upd.url});upd.done=true;
+      await P.download({url:upd.url,digest:upd.digest});upd.done=true;
     }
-    closeSheet();await P.install();
+    closeSheet();if(WIN)toast('Fox Loader schließt sich kurz und startet neu …',8000);await P.install();
   }catch(e){var m=errText(e);closeSheet();
     if(/permission/i.test(m))toast('Erlaube Fox Loader in den Einstellungen „Apps installieren“ und tippe danach nochmal auf App-Update.',6000);
     else toast('Update fehlgeschlagen: '+m.slice(0,200),6000);}
 }
 
 /* ================= Eingaben ================= */
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&/^tg(id|hash|phone|code|pw)$/.test(e.target.id||'')){e.preventDefault();tgAct({tgid:'tgapi',tghash:'tgapi',tgphone:'tgphone',tgcode:'tgcode',tgpw:'tgpw'}[e.target.id]);return;}if(e.key==='Enter'&&e.target.id==='url'){e.preventDefault();e.target.blur();lookup(e.target.value);}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&/^tg(id|hash|phone|code|pw)$/.test(e.target.id||'')){e.preventDefault();tgAct({tgid:'tgapi',tghash:'tgapi',tgphone:'tgphone',tgcode:'tgcode',tgpw:'tgpw'}[e.target.id]);return;}if(e.key==='Enter'&&e.target.id==='url'){e.preventDefault();e.target.blur();lookup(e.target.value);return;}
+  if(e.key==='Enter'&&e.target.id==='dmurl'){e.preventDefault();dmProbe();return;}
+  if(e.key==='Enter'&&e.target.id==='ownurl'){e.preventDefault();var ob=document.querySelector('[data-act="ownopen"]');if(ob)ob.click();return;}
+  if(e.key==='Escape'&&$('#sheet').classList.contains('open')&&tgL.step!=='busy'){closeSheet();return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"],[role="checkbox"]')&&e.target.dataset.act){e.preventDefault();e.target.click();}});
 document.addEventListener('click',async function(e){
   var b=e.target.closest('[data-act]');if(!b)return;
   var a=b.dataset.act, i=b.dataset.i!=null?+b.dataset.i:-1;
@@ -2708,7 +2807,7 @@ document.addEventListener('click',async function(e){
     case 'dl':dl(i);break;
     case 'all':cur.tw.media.forEach(function(m,j){var d=cur.dl[cur.tw.id+'-'+j];if(m.kind!=='audio'&&(!d||d.state==='err'))dl(j);});break;
     case 'stop':tgCancel[b.dataset.k]=1;setTimeout(function(k2){delete tgCancel[k2];},5000,b.dataset.k);try{await L.cancel({id:b.dataset.k});}catch(x){}break;
-    case 'play':L.play({uri:b.dataset.uri,mime:b.dataset.mime||'video/mp4'}).catch(function(){toast('Datei nicht gefunden. Wurde sie in der Galerie gelöscht?');});break;
+    case 'play':L.play({uri:b.dataset.uri,mime:b.dataset.mime||'video/mp4'}).then(function(r){if(r&&r.folder)toast('Programme startet Fox Loader nicht selbst. Der Ordner ist offen.',5000);}).catch(function(err){toast(pc('Datei nicht gefunden. Wurde sie in der Galerie gelöscht?',errText(err)));});break;
     case 'share':L.share({uri:b.dataset.uri,mime:b.dataset.mime||'video/mp4'}).catch(function(err){toast(errText(err));});break;
     case 'post':L.openUrl({url:hist[i].link}).catch(function(){toast('Link lässt sich nicht öffnen.');});break;
     case 'login':{
@@ -2716,15 +2815,15 @@ document.addEventListener('click',async function(e){
       if(site==='telegram'){tgLoginSheet();break;}
       try{var lr=await L.login({site:site});await refreshLogins();
         if(lr.ok){toast('Angemeldet bei '+(site==='facebook'?'Facebook':site==='x'?'X':'Instagram')+'.');if(wasErr){var u4=$('#url');lookup(u4?u4.value:'');}}
-        else toast('Nicht angemeldet. Melde dich im Fenster an und tippe dann auf „Fertig“.',6000);
+        else toast(pc('Nicht angemeldet. Melde dich im Fenster an und tippe dann auf „Fertig“.','Nicht angemeldet. Melde dich im Fenster an, danach schließt es sich von selbst.'),6000);
       }catch(x){toast(errText(x));}
       break;}
     case 'logout':{var s2=b.dataset.k;if(s2==='telegram'){await tgLogout();}else try{await L.logout({site:s2});}catch(x){}await refreshLogins();toast('Abgemeldet.');settingsSheet();break;}
-    case 'del':openSheet('<h3>Download löschen?</h3><div class="srow"><small style="color:var(--fg)">Du kannst ihn nur aus der Liste nehmen oder auch die Datei auf dem Handy löschen.</small></div>'+
+    case 'del':openSheet('<h3>Download löschen?</h3><div class="srow"><small style="color:var(--fg)">Du kannst ihn nur aus der Liste nehmen oder auch die Datei '+pc('auf dem Handy löschen','in den Papierkorb legen')+'.</small></div>'+
       '<button class="btn pri wide" data-act="delfile" data-i="'+i+'">'+ic('trash')+'Auch die Datei löschen</button><button class="btn wide" data-act="dellist" data-i="'+i+'">Nur aus der Liste</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'delfile':closeSheet();try{await L.remove({uri:hist[i].uri});}catch(x){toast('Datei ließ sich nicht löschen, sie ist nur aus der Liste raus.');}hist.splice(i,1);saveHist();renderList();break;
     case 'dellist':closeSheet();hist.splice(i,1);saveHist();renderList();break;
-    case 'clearhist':openSheet('<h3>Liste leeren?</h3><div class="srow"><small style="color:var(--fg)">Die Dateien bleiben auf deinem Handy.</small></div><button class="btn pri wide" data-act="clearyes">Ja, Liste leeren</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
+    case 'clearhist':openSheet('<h3>Liste leeren?</h3><div class="srow"><small style="color:var(--fg)">Die Dateien bleiben auf deinem '+pc('Handy','PC')+'.</small></div><button class="btn pri wide" data-act="clearyes">Ja, Liste leeren</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'clearyes':closeSheet();hist=[];saveHist();renderList();break;
     case 'dmnew':dmNewSheet();break;
     case 'dmprobe':dmProbe();break;
@@ -2796,6 +2895,8 @@ document.addEventListener('click',async function(e){
     case 'site':{var st0=SITES[i];if(st0)browseSite(st0[1]);break;}
     case 'siteown':openSheet('<h3>Andere Seite öffnen</h3><input type="text" id="ownurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="z. B. pinterest.com" value="'+esc(load('fl-own',''))+'"><button class="btn pri wide" data-act="ownopen">Öffnen</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;ou=ou.replace(/^http:/i,'https:');save('fl-own',ou);closeSheet();browseSite(ou);break;}
+    case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in '+r.folder:'Neue Downloads landen wieder in den Standard-Ordnern.',5000);settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
+    case 'wopen':L.openDir({kind:'video'}).catch(function(err){toast(errText(err));});break;
     case 'upd':closeSheet();checkUpdate(true);break;
     case 'updgo':doUpdate();break;
   }
@@ -2843,6 +2944,27 @@ if(L){
   try{L.addListener('shared',function(e){takeShared(e&&e.text);});}catch(x){}
   L.getShared().then(function(r){if(r&&r.text)takeShared(r.text);else{restoreLast();setTimeout(checkClip,1500);}}).catch(function(){restoreLast();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(checkClip,400);});
+}
+if(WIN){
+  // Zwischenablage beim Wechsel ins Fenster, Strg+V überall, Links und .torrent-Dateien hereinziehen
+  window.addEventListener('focus',function(){setTimeout(checkClip,250);});
+  document.addEventListener('paste',function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||''))return;
+    var t=String((e.clipboardData&&e.clipboardData.getData('text'))||'').trim();if(!t)return;e.preventDefault();dropText(t);
+  });
+  var dz=$('#dropz'),dzT;
+  document.addEventListener('dragover',function(e){e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';dz.classList.add('on');clearTimeout(dzT);dzT=setTimeout(function(){dz.classList.remove('on');},300);});
+  document.addEventListener('drop',function(e){
+    e.preventDefault();dz.classList.remove('on');var d=e.dataTransfer;if(!d)return;
+    var f=d.files&&d.files[0];
+    if(f){if(/\.torrent$/i.test(f.name))readTorrentFile(f);else toast('Damit kann Fox Loader nichts anfangen. Ziehe einen Link oder eine Torrent-Datei hierher.',5000);return;}
+    var t=String(d.getData('text/uri-list')||d.getData('text')||'').split(/\r?\n/).filter(function(l){return l&&l[0]!=='#';})[0]||'';if(t)dropText(t);
+  });
+}
+function dropText(t){
+  if(/^magnet:/i.test(t)){addTorrent(t);return;}
+  if(!detect(t)){toast('Das ist kein Link.');return;}
+  lastClip=t;save('fl-clip',t);go('load');var u=$('#url');if(u)u.value=t;lookup(t);
 }
 if(isNative()&&set.autoUpd){
   var lastU=0;try{lastU=Number(localStorage.getItem('fl-upd-t')||0);}catch(e){}

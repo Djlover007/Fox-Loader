@@ -60,3 +60,37 @@ jobs:
           name: Fox Loader ${{ github.run_number }}
           body_path: notes.md
           files: FoxLoader.apk
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten installieren
+        working-directory: windows
+        run: npm install
+      - name: Oberfläche, Torrent-Teil und ffmpeg zusammenstellen
+        working-directory: windows
+        run: node build.js ${{ github.run_number }} ${{ github.repository }}
+      - name: Windows-Installer bauen
+        working-directory: windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win nsis --x64 --publish never
+      - name: Selbsttest auf Windows
+        shell: pwsh
+        run: |
+          $env:FOX_SMOKE = "$env:RUNNER_TEMP\smoke.json"
+          $p = Start-Process -FilePath "windows/dist/win-unpacked/Fox Loader.exe" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(200000)) { $p.Kill(); Write-Host "Zeit abgelaufen" }
+          if (Test-Path $env:FOX_SMOKE) { Get-Content $env:FOX_SMOKE -Encoding utf8 }
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Installer ans Release hängen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          files: windows/dist/FoxLoader-Setup.exe
