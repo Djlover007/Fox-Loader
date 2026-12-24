@@ -3678,7 +3678,7 @@ document.addEventListener('click',async function(e){
     case 'dmgo':dmGo();break;
     case 'dmlookup':{closeSheet();go('load');var lu=$('#url');if(lu)lu.value=dmProbeUrl;lookup(dmProbeUrl);break;}
     case 'dmbrowse':closeSheet();browseSite(dmProbeUrl);break;
-    case 'errbrowse':if(lastWebUrl)browseSite(lastWebUrl.replace(/^http:/i,'https:'));break;
+    case 'errbrowse':if(lastWebUrl)browseSite(plainHttp[lastWebUrl]?lastWebUrl.replace(/^https:/,'http:'):lastWebUrl);break;
     case 'dmpause':L.dmPause({id:b.dataset.k}).catch(function(){});break;
     case 'dmresume':{var rj=dmJobs[b.dataset.k];if(rj&&rj.state==='error'&&/^(401|403|404|410)$/.test(String(rj.code||0))&&rj.type!=='torrent'){dmFresh[rj.id]=0;dmTryFresh(rj).then(function(okf){if(!okf)toast('Keine frische Adresse gefunden. Öffne den Beitrag neu und tippe dort auf Laden.',5000);});dmShow(rj);break;}
       L.dmResume({id:b.dataset.k}).catch(function(err){if(errText(err)==='storage')toast('Erlaube Fox Loader den Speicher.');});break;}
@@ -3757,9 +3757,9 @@ document.addEventListener('click',async function(e){
     case 'pdel':{e.stopPropagation();var dl0=b.dataset.l==='fav'?favs:recent;if(dl0===favs&&favs[i]&&watch[pkey(favs[i])]){delete watch[pkey(favs[i])];watchSave();setTimeout(function(){watchPlan();pfBadge();},0);}dl0.splice(i,1);save(b.dataset.l==='fav'?'fl-favs':'fl-recent',dl0);renderProfiles();break;}
     case 'pfload':pfLoad(b.dataset.k);break;
     case 'site':{var st0=SITES[i];if(st0)browseSite(st0[1]);break;}
-    case 'markopen':if(marks[i])browseSite(marks[i].u.replace(/^http:/i,'https:'));break;
+    case 'markopen':if(marks[i])browseSite(marks[i].u);break;
     case 'siteown':openSheet('<h3>Andere Seite öffnen</h3><input type="text" id="ownurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="z. B. pinterest.com" value="'+esc(load('fl-own',''))+'"><button class="btn pri wide" data-act="ownopen">Öffnen</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
-    case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;ou=ou.replace(/^http:/i,'https:');save('fl-own',ou);closeSheet();browseSite(ou);break;}
+    case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;save('fl-own',ou);closeSheet();browseSite(ou);break;}
     case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in: '+r.folder:'Neue Downloads landen wieder am gewohnten Ort.',5000);loadDirs();settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
     case 'wopen':L.openDir({kind:'video'}).catch(function(err){toast(errText(err));});break;
     case 'report':reportSheet();break;
