@@ -1,0 +1,30 @@
+Android 14 API 34 ABI x86_64
+ok    Neue Version installiert
+
+== Download-Manager, Streams, MP3
+ok    Datei in 8 Teilen, Name aus der Kopfzeile  | ["done","","/storage/emulated/0/Download/Fox Loader/Grüße Paket.zip","gleichzeitig 8"]
+ok    Stream TS  | ["done","","h264,video aac,audio 20.039800","/storage/emulated/0/Movies/Fox Loader/Stream ts.mp4"]
+ok    Stream getrennter Ton  | ["done","","h264,video aac,audio 20.039800","/storage/emulated/0/Movies/Fox Loader/Stream sep.mp4"]
+ok    Stream fMP4 mit Bereichen + Ton  | ["done","","h264,video aac,audio 20.038821","/storage/emulated/0/Movies/Fox Loader/Stream br.mp4"]
+ok    Bild + Ton, eigener Unterordner  | ["done","","h264,video aac,audio 20.015601","/storage/emulated/0/Movies/Fox Loader/TikTok/Bild und Ton.mp4"]
+ok    MP3 (4:20 min) mit Titel und Cover  | [{"uri":"content://media/external_primary/audio/media/1000000041","mime":"audio/mpeg","file":"Fuchs Lied.mp3","size":6269892},"codec_name=mp3 sample_rate=48000 channels=2 codec_name=mjpeg duration=260.064000 TAG:title=Fuchs Lied – Ä TAG:artist=Mr.Fox ","21 s"]
+ok    Ton ist wirklich drin  | [Parsed_volumedetect_0 @ 0x7f0ef0002000] mean_volume: -21.3 dB [Parsed_volumedetect_0 @ 0x7f0ef0002000] max_volume: -15.2 dB 
+ok    Ton vollstaendig dekodiert, normale M4A  | {"rate":48000,"ch":2,"dur":260.021333,"bytes":49922048,"stuecke":49,"letztes":376832,"sek":260.0106666666667}
+ok    Ton vollstaendig dekodiert, wie bei YouTube  | {"rate":48000,"ch":2,"dur":260.021333,"bytes":49926144,"stuecke":49,"letztes":380928,"sek":260.032}
+ok    Hintergrund-Dienst laeuft
+ok    Pause  | ["pause",7217120]
+ok    Weiter an derselben Stelle  | ["done",""]
+ok    Pause sofort, obwohl der Server stockt  | pause
+ok    danach gleich weiter  | ["done","3 s"]
+ok    Tempolimit 2 MB/s  | 4.5 s
+ok    Endung bleibt (epub als zip gemeldet)  | /storage/emulated/0/Download/Fox Loader/Limit.epub
+ok    Downloads-Liste gefuellt  | 8
+  geloescht nach 29 ms, Liste 6 von 8 ["content://media/external_primary/downloads/1000000044","content://media/external_primary/downloads/1000000043"]
+ok    zwei Dateien geloescht  | ["/storage/emulated/0/Download/Fox Loader/Limit.epub","/storage/emulated/0/Download/Fox Loader/Stockt.zip"]
+  (91 s)
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+  (0 s)
+
+ALLES GUT
