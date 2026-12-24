@@ -105,6 +105,8 @@ textarea{min-height:84px;resize:none;font-size:18px;line-height:1.4}
 .sw{appearance:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw:checked{background:var(--green)}
+.tmi{display:flex;align-items:center;gap:8px;font-weight:600}
+.tmi input{border:0;border-radius:12px;background:var(--surface2);padding:10px 12px;font-weight:700}
 .sw:checked::after{transform:translateX(20px)}
 input[type=range]{width:100%;accent-color:var(--accent)}
 
@@ -2123,10 +2125,12 @@ function pickQ(v){
   return Math.floor(v.length/2);
 }
 var winDirs=null;
-function loadDirs(){if(WIN&&L)L.dirs().then(function(d){winDirs=d;}).catch(function(){});}
+function loadDirs(){if(L&&!BG)L.dirs().then(function(d){winDirs=d;}).catch(function(){});}
 loadDirs();
 function twKey(tw,i){var k=postKey(tw.link);return k?k+'-'+i:'';}
-function folderOf(kind){if(WIN)return (winDirs&&(winDirs[kind]||winDirs.video))||'Fox Loader';return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':kind==='file'?'Download/Fox Loader':'Movies/Fox Loader';}
+function folderOf(kind){if(WIN)return (winDirs&&(winDirs[kind]||winDirs.video))||'Fox Loader';
+  if(winDirs&&winDirs.folder)return winDirs.folder+' › '+(kind==='image'?'Bilder':kind==='audio'?'Musik':kind==='file'?'Dateien':'Videos');
+  return kind==='image'?'Pictures/Fox Loader':kind==='audio'?'Music/Fox Loader':kind==='file'?'Download/Fox Loader':'Movies/Fox Loader';}
 async function dl(i){
   if(!cur||!L)return;
   var tw=cur.tw,m=tw.media[i],k=tw.id+'-'+i,v=m.variants[cur.sel[i]||0];
@@ -3072,7 +3076,8 @@ function dmSpecFromOpt(opt,v,kind){
 }
 function dmCfg(){
   if(!L)return;
-  L.dmConfig({parts:set.parts||8,maxActive:set.maxActive||3,wifiOnly:!!set.wifiOnly,autoResume:set.autoResume!==false}).catch(function(){});
+  L.dmConfig({parts:set.parts||8,maxActive:set.maxActive||3,wifiOnly:!!set.wifiOnly,autoResume:set.autoResume!==false,limit:Math.round((set.limit||0)*1048576),
+    sched:{on:!!set.schedOn,from:set.schedFrom||'01:00',to:set.schedTo||'06:00'}}).catch(function(){});
 }
 async function dmNewSheet(pre){
   var u=pre||'';
@@ -3401,21 +3406,30 @@ function accRow(site,nm){
     '<button class="btn sm'+(on?'':' pri')+'" data-act="'+(on?'logout':'login')+'" data-k="'+site+'">'+(on?'Abmelden':'Anmelden')+'</button></div>';
 }
 var winSt={};
+function placeRows(){
+  var d=winDirs||{};
+  return '<p class="lbl" style="margin:6px 0 0">Speichern</p>'+
+    '<div class="srow"><b>Speicherort</b><small style="overflow-wrap:anywhere">'+(d.folder?esc(d.folder)+' (mit Unterordnern Videos, Musik, Bilder, Dateien)':pc('Standard: Galerie (Movies, Pictures, Music) und Download-Ordner, jeweils „Fox Loader“','Standard: jeweils „Fox Loader“ in deinen Ordnern Videos, Musik, Bilder und Downloads'))+'</small><div class="row"><button class="btn sm" data-act="wdir">'+ic('folder')+pc('Ordner oder SD-Karte wählen','Ordner wählen')+'</button>'+(WIN?'<button class="btn sm" data-act="wopen">Öffnen</button>':'')+(d.folder?'<button class="btn sm" data-act="wdirstd">Standard</button>':'')+'</div></div>'+
+    '<div class="srow line"><div><b>Ein Ordner je Seite</b><br><small>Zum Beispiel „Fox Loader/TikTok“ und „Fox Loader/YouTube“</small></div><input type="checkbox" class="sw" id="siteDirs"'+(set.siteDirs?' checked':'')+' aria-label="Ein Ordner je Seite"></div>';
+}
+function limitRows(){
+  return '<div class="srow"><b>Tempolimit</b><div class="chips">'+[0,1,2,5,10,20].map(function(n){return '<button class="chip" data-act="setlimit" data-k="'+n+'" aria-pressed="'+((set.limit||0)===n)+'">'+(n?n+' MB/s':'Aus')+'</button>';}).join('')+'</div><small>Gilt für alle Downloads zusammen, damit Filme und Spiele nebenbei nicht ruckeln.</small></div>'+
+    '<div class="srow"><div class="srow line" style="padding:0;background:none"><div><b>Zeitplan</b><br><small>Downloads nur in diesem Zeitraum laden, zum Beispiel nachts</small></div><input type="checkbox" class="sw" id="schedOn"'+(set.schedOn?' checked':'')+' aria-label="Zeitplan"></div>'+
+    '<div class="row" id="schedR"'+(set.schedOn?'':' hidden')+'><label class="tmi">von <input type="time" id="schedFrom" value="'+(set.schedFrom||'01:00')+'"></label><label class="tmi">bis <input type="time" id="schedTo" value="'+(set.schedTo||'06:00')+'"></label></div>'+
+    '<small id="schedH"'+(set.schedOn?'':' hidden')+'>Unter „Downloads“ kannst du einzelne mit „Jetzt laden“ sofort starten.'+pc('',' Fox Loader muss dafür laufen, also am besten „Im Hintergrund weiterlaufen“ einschalten.')+'</small></div>';
+}
 function winRows(){
   function sw(id,t,sub){return '<div class="srow line"><div><b>'+t+'</b><br><small>'+sub+'</small></div><input type="checkbox" class="sw" id="'+id+'"'+(winSt[id.slice(2)]?' checked':'')+' aria-label="'+t+'"></div>';}
-  var d=winDirs||{};
-  return '<div class="srow"><b>Speicherort</b><small style="overflow-wrap:anywhere">'+(d.folder?esc(d.folder)+' (mit Unterordnern Videos, Musik, Bilder, Dateien)':'Standard: jeweils „Fox Loader“ in deinen Ordnern Videos, Musik, Bilder und Downloads')+'</small><div class="row"><button class="btn sm" data-act="wdir">'+ic('folder')+'Ordner wählen</button><button class="btn sm" data-act="wopen">Öffnen</button>'+(d.folder?'<button class="btn sm" data-act="wdirstd">Standard</button>':'')+'</div></div>'+
-    sw('w-tray','Im Hintergrund weiterlaufen','Beim Schließen bleibt Fox Loader neben der Uhr aktiv')+
+  return sw('w-tray','Im Hintergrund weiterlaufen','Beim Schließen bleibt Fox Loader neben der Uhr aktiv')+
     sw('w-login','Mit Windows starten','Startet unsichtbar neben der Uhr')+
     sw('w-magnet','Magnet-Links öffnen','Torrents aus anderen Browsern landen direkt in Fox Loader');
 }
 async function settingsSheet(){
   await loadVer();await refreshLogins();
-  if(WIN){try{winSt=await L.winSet({});winDirs=await L.dirs();}catch(e){}}
+  try{winDirs=await L.dirs();if(WIN)winSt=await L.winSet({});}catch(e){}
   function q(k,t){return '<button class="chip" data-act="setq" data-k="'+k+'" aria-pressed="'+(set.q===k)+'">'+t+'</button>';}
   openSheet('<h3>Einstellungen</h3>'+
     '<div class="srow"><b>Qualität vorauswählen</b><div class="chips">'+q('best','Beste')+q('mid','Bis 720p')+q('small','Kleinste')+'</div><small>Du kannst sie bei jedem Video noch ändern.</small></div>'+
-    (WIN?winRows():'')+
     (WIN?'':'<div class="srow line"><div><b>Beim Teilen sofort laden</b><br><small>Teilen an Fox Loader speichert direkt</small></div><input type="checkbox" class="sw" id="shareDl"'+(set.shareDl?' checked':'')+' aria-label="Beim Teilen sofort laden"></div>')+
     '<div class="srow line"><div><b>Kopierten Link erkennen</b><br><small>'+pc('Beim Öffnen','Sobald du das Fenster anklickst,')+' schaut Fox Loader in die Zwischenablage</small></div><input type="checkbox" class="sw" id="autoClip"'+(set.autoClip?' checked':'')+' aria-label="Kopierten Link erkennen"></div>'+
     '<div class="srow line"><div><b>Werbeblocker im Browser</b><br><small>Blockt Werbung, Pop-ups und Tracker auf den Seiten in Fox Loader</small></div><input type="checkbox" class="sw" id="adblock"'+(set.adblock!==false?' checked':'')+' aria-label="Werbeblocker"></div>'+
@@ -3424,6 +3438,7 @@ async function settingsSheet(){
     '<div class="srow"><b>Gleichzeitige Downloads</b><div class="chips">'+[1,2,3,5].map(function(n){return '<button class="chip" data-act="setmax" data-k="'+n+'" aria-pressed="'+((set.maxActive||3)===n)+'">'+n+'</button>';}).join('')+'</div><small>Weitere warten in der Warteschlange.</small></div>'+
     (WIN?'':'<div class="srow line"><div><b>Nur über WLAN laden</b><br><small>Mit mobilen Daten warten Downloads, bis WLAN da ist</small></div><input type="checkbox" class="sw" id="wifiOnly"'+(set.wifiOnly?' checked':'')+' aria-label="Nur über WLAN laden"></div>')+
     '<div class="srow line"><div><b>Unterbrochene Downloads fortsetzen</b><br><small>Nach Neustart oder Abbruch selbst weitermachen</small></div><input type="checkbox" class="sw" id="autoResume"'+(set.autoResume!==false?' checked':'')+' aria-label="Unterbrochene Downloads fortsetzen"></div>'+
+    limitRows()+placeRows()+(WIN?'<p class="lbl" style="margin:6px 0 0">Windows</p>'+winRows():'')+
     '<p class="lbl" style="margin:6px 0 0">Konten</p>'+accRow('x','X')+accRow('instagram','Instagram')+accRow('facebook','Facebook')+accRow('telegram','Telegram')+
     '<small class="hint">Nur nötig für Profile und Beiträge, die man ohne Anmeldung nicht sieht. Das Passwort gibst du direkt bei X, Instagram oder Facebook ein, Fox Loader speichert es nicht. Tipp: lieber ein Zweitkonto nehmen.</small>'+
     (isNative()?'<button class="srow" style="border:0;text-align:left" data-act="upd"><b>App-Update</b><small>'+(appVer?'Version '+appVer.code+' · ':'')+pc('Tippen','Klicken')+' zum Prüfen'+(upd?' · Neu: '+upd.ver:'')+'</small></button>'+
@@ -3431,7 +3446,9 @@ async function settingsSheet(){
     '<div class="srow"><b>So funktioniert es</b><small>Fox Loader liest die Daten des Beitrags direkt bei der jeweiligen Seite und lädt die Datei auf '+pc('dein Handy','deinen PC')+'. Bei YouTube und Reddit kommen Bild und Ton getrennt, Fox Loader fügt sie '+pc('auf dem Handy ','')+'zusammen. Klappt X oder TikTok nicht direkt, fragt Fox Loader FxTwitter, vxTwitter oder TikWM.</small></div>'+
     '<div class="srow"><b>Nur für dich</b><small>Videos anderer sind für den privaten Gebrauch. Die Rechte bleiben bei den Urhebern, also nicht als eigene wieder hochladen.</small></div>'+
     '<p class="hint" style="text-align:center">Fox Loader · Design by <b style="color:var(--accent)">Mr.Fox</b></p>');
-  ['shareDl','autoClip','autoUpd','adblock','wifiOnly','autoResume'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();if(k==='wifiOnly'||k==='autoResume')dmCfg();});});
+  ['schedFrom','schedTo'].forEach(function(k){$('#'+k).addEventListener('change',function(e){if(e.target.value){set[k]=e.target.value;saveSet();dmCfg();}});});
+  $('#schedOn').addEventListener('change',function(e){$('#schedR').hidden=$('#schedH').hidden=!e.target.checked;});
+  ['shareDl','autoClip','autoUpd','adblock','wifiOnly','autoResume','siteDirs','schedOn'].forEach(function(k){var el=$('#'+k);if(el)el.addEventListener('change',function(e){set[k]=e.target.checked;saveSet();if(k==='wifiOnly'||k==='autoResume'||k==='schedOn')dmCfg();if(k==='wifiOnly'&&watchAny())watchPlan();});});
   if(WIN)['tray','login','magnet'].forEach(function(k){var el=$('#w-'+k);if(el)el.addEventListener('change',function(){var o={};o[k]=el.checked;L.winSet(o).then(function(r){winSt=r;el.checked=!!r[k];}).catch(function(e){toast(errText(e));});});});
 }
 
@@ -3553,6 +3570,7 @@ document.addEventListener('click',async function(e){
     case 'dmresumeall':L.dmResumeAll().catch(function(){});break;
     case 'cardpause':{var tj=dmByTag(b.dataset.k);if(!tj){toast('Dieser Download lässt sich nicht pausieren.');break;}if(tj.state==='pause')L.dmResume({id:tj.id}).catch(function(){});else L.dmPause({id:tj.id}).catch(function(){});break;}
     case 'setparts':set.parts=+b.dataset.k;saveSet();dmCfg();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
+    case 'setlimit':set.limit=+b.dataset.k;saveSet();dmCfg();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
     case 'setmax':set.maxActive=+b.dataset.k;saveSet();dmCfg();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
     case 'setq':set.q=b.dataset.k;saveSet();Array.prototype.forEach.call(b.parentNode.children,function(c){c.setAttribute('aria-pressed',String(c===b));});break;
     case 'tsel':{if(!cur||cur.kind!=='profile')break;var tk=b.dataset.tile,td=cur.dl[tk];
@@ -3617,7 +3635,7 @@ document.addEventListener('click',async function(e){
     case 'site':{var st0=SITES[i];if(st0)browseSite(st0[1]);break;}
     case 'siteown':openSheet('<h3>Andere Seite öffnen</h3><input type="text" id="ownurl" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="z. B. pinterest.com" value="'+esc(load('fl-own',''))+'"><button class="btn pri wide" data-act="ownopen">Öffnen</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'ownopen':{var ou=($('#ownurl').value||'').trim();if(!ou)break;if(!/^https?:\/\//i.test(ou))ou='https://'+ou;ou=ou.replace(/^http:/i,'https:');save('fl-own',ou);closeSheet();browseSite(ou);break;}
-    case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in '+r.folder:'Neue Downloads landen wieder in den Standard-Ordnern.',5000);settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
+    case 'wdir':case 'wdirstd':L.pickDir({reset:a==='wdirstd'}).then(function(r){if(r&&r.canceled)return;toast(r.folder?'Neue Downloads landen jetzt in: '+r.folder:'Neue Downloads landen wieder am gewohnten Ort.',5000);loadDirs();settingsSheet();}).catch(function(err){toast(errText(err),5000);});break;
     case 'wopen':L.openDir({kind:'video'}).catch(function(err){toast(errText(err));});break;
     case 'upd':closeSheet();checkUpdate(true);break;
     case 'updgo':doUpdate();break;

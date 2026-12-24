@@ -16,9 +16,8 @@ public class SchedReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent i) {
         try {
             DownloadEngine e = DownloadEngine.get(c);
-            if (i != null && "fox.dm.SCHED".equals(i.getAction())) {
-                e.kick();
-            }
+            // auch nach einem Neustart des Handys: wer gerade laden darf, laedt weiter
+            e.kick();
             plan(c, e);
         } catch (Throwable ignored) {
             // egal
