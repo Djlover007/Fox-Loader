@@ -1,0 +1,385 @@
+12-24 08:19:38.194  1052  1347 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:19:38.215  1052  1052 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:19:38.247  1052  1347 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:19:38.255   518   936 V SplashScreenExceptionList: SplashScreen checking exception for package de.foxloader.app (target sdk:34) -> false
+12-24 08:19:38.256   833   867 V WindowManagerShell: Transition requested: android.os.BinderProxy@46c9721 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=56725 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cce9746} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{c31ed07 de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:19:38.257   518   936 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.foxloader.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 08:19:38.299   518   533 D CoreBackPreview: Window{1e9ff4e u0 Splash Screen de.foxloader.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc6b97c, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:38.357  2551  2551 I e.foxloader.app: Late-enabling -Xcheck:jni
+12-24 08:19:38.370   518   550 I ActivityManager: Start proc 2551:de.foxloader.app/u0a141 for next-top-activity {de.foxloader.app/de.foxloader.app.MainActivity}
+12-24 08:19:38.448  2551  2551 I e.foxloader.app: Using CollectorTypeCC GC.
+12-24 08:19:38.449  2551  2551 W e.foxloader.app: Unexpected CPU variant for x86: x86_64.
+12-24 08:19:38.449  2551  2551 W e.foxloader.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 08:19:38.553  2551  2551 W ziparchive: Unable to open '/data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/base.dm': No such file or directory
+12-24 08:19:38.555  2551  2551 W ziparchive: Unable to open '/data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/base.dm': No such file or directory
+12-24 08:19:38.576   518   537 V WindowManager: Sent Transition #9 createdAt=12-24 08:19:38.251 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.foxloader.app/.MainActivity } baseActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} topActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} origActivity=null realActivity=ComponentInfo{de.foxloader.app/de.foxloader.app.MainActivity} numActivities=1 lastActiveTime=56725 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5d6fc6b Task{2a353b4 #8 type=standard A=10141:de.foxloader.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{33443c8 de.foxloader.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 08:19:38.577   518   537 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5d6fc6b Task{2a353b4 #8 type=standard A=10141:de.foxloader.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x17bd6e5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{e97fc61 Task{6a9098d #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6e19a7b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 08:19:38.924  2551  2551 D nativeloader: Configuring clns-6 for other apk /data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/lib/x86_64:/data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.foxloader.app
+12-24 08:19:38.951  2551  2551 V GraphicsEnvironment: ANGLE GameManagerService for de.foxloader.app: false
+12-24 08:19:38.952  2551  2551 V GraphicsEnvironment: de.foxloader.app is not listed in per-application setting
+12-24 08:19:38.983  2551  2551 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-24 08:19:39.026  2551  2551 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-24 08:19:39.026  2551  2551 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-24 08:19:39.156  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+12-24 08:19:39.156  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-24 08:19:39.167   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{56f7d37 com.android.cts.priv.ctsshim/10139} BLOCKED
+12-24 08:19:39.167   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{82942a4 com.android.uwb.resources/10125} BLOCKED
+12-24 08:19:39.167   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ab7880d com.android.internal.display.cutout.emulation.corner/10033} BLOCKED
+12-24 08:19:39.167   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{2a713c2 com.android.internal.display.cutout.emulation.double/10007} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{334b5d3 com.android.healthconnect.controller/10119} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{109e510 com.android.health.connect.backuprestore/10120} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{f619809 com.android.internal.systemui.navbar.gestural_wide_back/10045} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{8d6aa0e com.android.virtualmachine.res/10128} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{adc2f com.android.carrierconfig.auto_generated_rro_vendor__/10052} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{f10423c com.android.systemui.emulation.pixel_3_xl/10015} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{482abc5 com.android.systemui.emulation.pixel_4_xl/10039} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b57591a com.android.systemui.emulation.pixel_fold/10013} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{5730c4b com.android.htmlviewer/10089} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{cbd4628 com.android.quicksearchbox/10106} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{2e73f41 com.android.federatedcompute.services/10122} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{f01ece6 com.android.networkstack.tethering.emulator/10028} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{9e42227 com.android.internal.emulation.pixel_3a_xl/10006} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{9b49cd4 com.android.internal.emulation.pixel_6_pro/10010} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{9a78e7d com.android.internal.emulation.pixel_7_pro/10040} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b6ff172 com.android.internal.emulation.pixel_8_pro/10026} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a66b9c3 com.android.internal.emulation.pixel_3a/10047} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a28b240 com.android.internal.emulation.pixel_4a/10000} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{7239579 com.android.internal.emulation.pixel_6a/10044} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{647b2be com.android.internal.emulation.pixel_7a/10022} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{1f12f1f com.android.safetycenter.resources/10137} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{106b26c com.android.simappdialog/10078} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{5bf1035 com.android.connectivity.resources/10135} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{7483cca com.android.internal.display.cutout.emulation.hole/10016} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a839e3b com.android.internal.display.cutout.emulation.tall/10038} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{e28958 com.android.modulemetadata/10097} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{85d7ab1 com.android.internal.systemui.navbar.threebutton/10037} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{1155b96 com.android.wifi.dialog/10132} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{403e317 com.android.contacts/10095} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{fa2e304 com.android.camera2/10105} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{29e10ed com.android.launcher3/10112} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ac39b22 com.android.systemui.auto_generated_rro_vendor__/10054} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{cd999b3 com.android.internal.systemui.navbar.twobutton/10027} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{8ed2b70 com.android.settings.intelligence/10093} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{8d7cee9 com.android.calendar/10101} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{624476e com.android.internal.systemui.navbar.gestural_extra_wide_back/10009} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{84a1e0f com.android.systemui.emulation.pixel_3/10048} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b518e9c com.android.systemui.emulation.pixel_4/10049} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{3d570a5 com.android.systemui.emulation.pixel_5/10046} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ed16c7a com.android.systemui.emulation.pixel_6/10011} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{e948c2b com.android.systemui.emulation.pixel_7/10034} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{c36f888 com.android.systemui.emulation.pixel_8/10043} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{4517221 com.android.printspooler/10077} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{df9d646 com.android.dreams.basic/10086} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{2cdc007 com.android.rkpdapp/10129} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{e871534 com.android.internal.emulation.pixel_3/10008} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{2320f5d com.android.internal.emulation.pixel_4/10036} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{eed10d2 com.android.internal.emulation.pixel_5/10030} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a7c55a3 com.android.internal.emulation.pixel_6/10014} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{81a50a0 com.android.internal.emulation.pixel_7/10005} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{3854459 com.android.internal.emulation.pixel_8/10001} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{67681e com.android.musicfx/10075} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{2f4a8ff com.android.providers.settings.auto_generated_rro_vendor__/10051} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{1e3d6cc com.android.printservice.recommendation/10079} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{73ccd15 com.android.dialer/10096} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{e9de82a com.android.wifi.resources/10131} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{74d61b com.android.theme.font.notoserifsource/10032} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{edd93b8 com.android.internal.display.cutout.emulation.waterfall/10042} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{faa2591 com.android.nearby.halfsheet/10136} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{20a5cf6 com.android.inputmethod.latin/10108} BLOCKED
+12-24 08:19:39.168   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{300b8f7 com.android.internal.systemui.navbar.transparent/10035} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{5b43364 com.android.systemui.emulation.pixel_3a_xl/10025} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{8ba89cd com.android.systemui.emulation.pixel_6_pro/10050} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ef75282 com.android.systemui.emulation.pixel_7_pro/10017} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{cfded93 com.android.systemui.emulation.pixel_8_pro/10020} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{93321d0 com.android.dreams.phototable/10098} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{5f2f5c9 com.android.providers.partnerbookmarks/10084} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{1cc14ce com.android.wallpaper.livepicker/10068} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{78fcfef com.android.cellbroadcastreceiver.module/10134} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b708afc com.android.phone.auto_generated_rro_vendor__/10056} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{42c2585 com.android.apps.tag/10072} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{418afda com.android.imsserviceentitlement/10094} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b37c0b com.android.internal.emulation.pixel_2_xl/10041} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{7b95ae8 com.android.internal.emulation.pixel_3_xl/10004} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{b0e9501 com.android.internal.emulation.pixel_4_xl/10002} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{661efa6 com.android.internal.emulation.pixel_fold/10031} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{f1bcde7 com.android.bookmarkprovider/10088} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{f3d3d94 com.android.systemui.emulation.pixel_3a/10021} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a4e803d com.android.systemui.emulation.pixel_4a/10018} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{aad6032 com.android.systemui.emulation.pixel_6a/10024} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{7cd6183 com.android.systemui.emulation.pixel_7a/10012} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{81495a9 com.android.cts.ctsshim/10140} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{47a9f00 com.android.connectivity.resources.goldfish.overlay/10055} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ea7e339 com.android.music/10102} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{bcd4d7e com.android.hotspot2.osulogin/10133} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{17a92df com.android.internal.systemui.navbar.gestural/10019} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{16aab2c com.android.deskclock/10104} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{a9a79f5 com.android.bluetoothmidiservice/10087} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{d6cc38a com.android.wallpaperpicker/10099} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{19f7dfb com.android.captiveportallogin/10083} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{46d4e18 com.android.internal.systemui.navbar.gestural_narrow_back/10029} BLOCKED
+12-24 08:19:39.169   518  1259 I AppsFilter: interaction: PackageSetting{8248a36 de.foxloader.app/10141} -> PackageSetting{ee5c071 android.auto_generated_rro_vendor__/10053} BLOCKED
+12-24 08:19:39.179  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-24 08:19:39.179  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-24 08:19:39.179  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-24 08:19:39.179  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:19:39.179  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-24 08:19:39.188  2551  2581 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed_new"
+12-24 08:19:39.188  2551  2581 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.foxloader.app/app_webview/variations_seed"
+12-24 08:19:39.197   518   550 I ActivityManager: Start proc 2582:com.android.webview:webview_service/u0a103 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 08:19:39.217   518   550 I ActivityManager: Start proc 2584:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {de.foxloader.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 08:19:39.243  2584  2584 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 08:19:39.276  2551  2621 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/de.foxloader.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-24 08:19:39.276  2551  2621 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.foxloader.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 08:19:39.276  2551  2621 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 08:19:39.276  2551  2621 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/de.foxloader.app/cache/WebView/Default/HTTP Cache/Code Cache/webui_js: No such file or directory (2)
+12-24 08:19:39.276  2551  2621 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 08:19:39.276  2551  2629 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-24 08:19:39.277   518  2000 D ConnectivityService: requestNetwork for uid/pid:10141/2551 activeRequest: null callbackRequest: 53 [NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:19:39.279   518   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.280   518   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.280   518   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.280   518   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.290   518   550 I ActivityManager: Start proc 2637:com.android.webview:webview_apk/u0a103 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-24 08:19:39.306  2551  2551 D Capacitor: Starting BridgeActivity
+12-24 08:19:39.322  2551  2551 D Capacitor: Registering plugin instance: CapacitorCookies
+12-24 08:19:39.328  2551  2551 D Capacitor: Registering plugin instance: WebView
+12-24 08:19:39.330  2551  2551 D Capacitor: Registering plugin instance: CapacitorHttp
+12-24 08:19:39.333  2551  2551 D Capacitor: Registering plugin instance: Loader
+12-24 08:19:39.371   518  2000 D ConnectivityService: requestNetwork for uid/pid:10141/2551 activeRequest: null callbackRequest: 56 [NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 08:19:39.372   518   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.372   518   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.372   518   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.372   518   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: de.foxloader.app UnderlyingNetworks: Null] ]
+12-24 08:19:39.372  2551  2551 D Capacitor: Registering plugin instance: Updater
+12-24 08:19:39.400  2551  2551 W Capacitor: Unable to read file at path public/plugins
+12-24 08:19:39.403  2551  2551 D Capacitor: Loading app at https://localhost
+12-24 08:19:39.429  2551  2551 D Capacitor: App started
+12-24 08:19:39.432  2551  2551 D Capacitor: App resumed
+12-24 08:19:39.443  2551  2587 D Capacitor: Handling local request: https://localhost/
+12-24 08:19:39.468   518  2000 D CoreBackPreview: Window{eb5ea55 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2f5810, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:39.600  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:19:39.747   518   537 W ziparchive: Unable to open '/data/app/~~MkDkDjVDzB4CPA4kKW2lJQ==/de.foxloader.app-tEkL8jPNx53QZsUxHKEv9A==/base.dm': No such file or directory
+12-24 08:19:39.748   518   537 I ActivityTaskManager: Displayed de.foxloader.app/.MainActivity for user 0: +1s491ms
+12-24 08:19:39.764   518  1259 W InputManager-JNI: Input channel object '1e9ff4e Splash Screen de.foxloader.app (client)' was disposed without first being removed with the input manager!
+12-24 08:19:39.765   518  2000 D CoreBackPreview: Window{1e9ff4e u0 Splash Screen de.foxloader.app EXITING}: Setting back callback null
+12-24 08:19:39.864   518  1836 I ImeTracker: de.foxloader.app:5d2b648: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:19:39.864   518  1836 I ImeTracker: de.foxloader.app:5d2b648: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:19:40.207  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673658, pluginId: Loader, methodName: addListener
+12-24 08:19:40.208  2551  2551 V Capacitor: callback: 64673658, pluginId: Loader, methodName: addListener, methodData: {"eventName":"progress"}
+12-24 08:19:40.209  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673659, pluginId: Loader, methodName: addListener
+12-24 08:19:40.209  2551  2551 V Capacitor: callback: 64673659, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grab"}
+12-24 08:19:40.210  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673660, pluginId: Loader, methodName: addListener
+12-24 08:19:40.210  2551  2551 V Capacitor: callback: 64673660, pluginId: Loader, methodName: addListener, methodData: {"eventName":"grabUrl"}
+12-24 08:19:40.211  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673661, pluginId: Loader, methodName: addListener
+12-24 08:19:40.211  2551  2551 V Capacitor: callback: 64673661, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:19:40.212  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673662, pluginId: Loader, methodName: dirs
+12-24 08:19:40.212  2551  2551 V Capacitor: callback: 64673662, pluginId: Loader, methodName: dirs, methodData: {}
+12-24 08:19:40.213  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673663, pluginId: Loader, methodName: addListener
+12-24 08:19:40.213  2551  2551 V Capacitor: callback: 64673663, pluginId: Loader, methodName: addListener, methodData: {"eventName":"browse"}
+12-24 08:19:40.213  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673664, pluginId: Loader, methodName: addListener
+12-24 08:19:40.213  2551  2551 V Capacitor: callback: 64673664, pluginId: Loader, methodName: addListener, methodData: {"eventName":"marks"}
+12-24 08:19:40.214  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673665, pluginId: Loader, methodName: addListener
+12-24 08:19:40.214  2551  2551 V Capacitor: callback: 64673665, pluginId: Loader, methodName: addListener, methodData: {"eventName":"adblock"}
+12-24 08:19:40.215  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673666, pluginId: Loader, methodName: addListener
+12-24 08:19:40.215  2551  2551 V Capacitor: callback: 64673666, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:19:40.216  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673667, pluginId: Loader, methodName: addListener
+12-24 08:19:40.216  2551  2551 V Capacitor: callback: 64673667, pluginId: Loader, methodName: addListener, methodData: {"eventName":"magnet"}
+12-24 08:19:40.217  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673668, pluginId: Loader, methodName: dmConfig
+12-24 08:19:40.217  2551  2551 V Capacitor: callback: 64673668, pluginId: Loader, methodName: dmConfig, methodData: {"parts":8,"maxActive":3,"wifiOnly":false,"autoResume":true,"limit":0,"sched":{"on":false,"from":"01:00","to":"06:00"}}
+12-24 08:19:40.219  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673669, pluginId: Loader, methodName: dmList
+12-24 08:19:40.219  2551  2551 V Capacitor: callback: 64673669, pluginId: Loader, methodName: dmList, methodData: {}
+12-24 08:19:40.219  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673670, pluginId: Loader, methodName: logins
+12-24 08:19:40.219  2551  2551 V Capacitor: callback: 64673670, pluginId: Loader, methodName: logins, methodData: {}
+12-24 08:19:40.220  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673671, pluginId: Loader, methodName: addListener
+12-24 08:19:40.220  2551  2551 V Capacitor: callback: 64673671, pluginId: Loader, methodName: addListener, methodData: {"eventName":"shared"}
+12-24 08:19:40.221  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673672, pluginId: Loader, methodName: getShared
+12-24 08:19:40.221  2551  2551 V Capacitor: callback: 64673672, pluginId: Loader, methodName: getShared, methodData: {}
+12-24 08:19:40.248  2551  2551 I Capacitor/Console: File:  - Line 353 - Msg: undefined
+12-24 08:19:40.276  2551  2586 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-24 08:19:42.606  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673673, pluginId: Loader, methodName: clip
+12-24 08:19:42.607  2551  2551 V Capacitor: callback: 64673673, pluginId: Loader, methodName: clip, methodData: {}
+12-24 08:19:42.818  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673674, pluginId: Loader, methodName: addListener
+12-24 08:19:42.818  2551  2551 V Capacitor: callback: 64673674, pluginId: Loader, methodName: addListener, methodData: {"eventName":"dm"}
+12-24 08:19:43.215  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673675, pluginId: Updater, methodName: info
+12-24 08:19:43.215  2551  2551 V Capacitor: callback: 64673675, pluginId: Updater, methodName: info, methodData: {}
+12-24 08:19:44.612  2551  2721 D ProfileInstaller: Installing profile for de.foxloader.app
+12-24 08:19:44.687  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673676, pluginId: Loader, methodName: addListener
+12-24 08:19:44.687  2551  2551 V Capacitor: callback: 64673676, pluginId: Loader, methodName: addListener, methodData: {"eventName":"previewDownload"}
+12-24 08:19:44.687  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673677, pluginId: Loader, methodName: preview
+12-24 08:19:44.688  2551  2551 V Capacitor: callback: 64673677, pluginId: Loader, methodName: preview, methodData: {"start":0,"items":[{"url":"http:\/\/10.0.2.2:8123\/sep\/master.m3u8","title":"Strom","done":false,"hls":true},{"url":"http:\/\/10.0.2.2:8123\/v.mp4","title":"Bild und Ton","done":false,"audio":"http:\/\/10.0.2.2:8123\/a.m4a"}]}
+12-24 08:19:44.736  2551  2551 W e.foxloader.app: Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (unsupported, reflection, allowed)
+12-24 08:19:44.774  2551  2725 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/master.m3u8'
+12-24 08:19:44.892   518  2000 D CoreBackPreview: Window{6d52dfc u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2a97aa6, mPriority=0, mIsAnimationCallback=false}
+12-24 08:19:45.165   518  1259 I ImeTracker: de.foxloader.app:6a8bcf0b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:19:45.165   518  1259 I ImeTracker: de.foxloader.app:6a8bcf0b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:19:45.306  2551  2730 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v.m3u8'
+12-24 08:19:45.388  2551  2732 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a.m3u8'
+12-24 08:19:45.390  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v000.ts'
+12-24 08:19:45.401  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a000.aac'
+12-24 08:19:45.513  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a001.aac'
+12-24 08:19:45.513  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v001.ts'
+12-24 08:19:45.622  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a002.aac'
+12-24 08:19:45.624  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v002.ts'
+12-24 08:19:45.692  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a003.aac'
+12-24 08:19:45.695  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v003.ts'
+12-24 08:19:45.840  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a004.aac'
+12-24 08:19:45.849  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v004.ts'
+12-24 08:19:46.002  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a005.aac'
+12-24 08:19:46.005  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v005.ts'
+12-24 08:19:46.106  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a006.aac'
+12-24 08:19:46.106  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v006.ts'
+12-24 08:19:46.233  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v007.ts'
+12-24 08:19:46.237  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a007.aac'
+12-24 08:19:46.333  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a008.aac'
+12-24 08:19:46.342  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v008.ts'
+12-24 08:19:46.441  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a009.aac'
+12-24 08:19:46.451  2551  2731 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v009.ts'
+12-24 08:19:46.576  2551  2733 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a010.aac'
+12-24 08:19:46.663  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v000.ts'
+12-24 08:19:46.664  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a000.aac'
+12-24 08:19:46.736  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v001.ts'
+12-24 08:19:46.745  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a001.aac'
+12-24 08:19:46.859  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a002.aac'
+12-24 08:19:46.863  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v002.ts'
+12-24 08:19:46.966  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a003.aac'
+12-24 08:19:46.972  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v003.ts'
+12-24 08:19:47.099  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a004.aac'
+12-24 08:19:47.126  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v004.ts'
+12-24 08:19:47.213  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a005.aac'
+12-24 08:19:47.224  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v005.ts'
+12-24 08:19:47.292  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v006.ts'
+12-24 08:19:47.302  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a006.aac'
+12-24 08:19:47.416  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v007.ts'
+12-24 08:19:47.423  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a007.aac'
+12-24 08:19:47.531  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a008.aac'
+12-24 08:19:47.551  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v008.ts'
+12-24 08:19:47.729  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a009.aac'
+12-24 08:19:47.736  2551  2795 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v009.ts'
+12-24 08:19:47.821  2551  2796 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a010.aac'
+12-24 08:19:47.918  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v000.ts'
+12-24 08:19:47.923  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a000.aac'
+12-24 08:19:48.053  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v001.ts'
+12-24 08:19:48.062  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a001.aac'
+12-24 08:19:48.155  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a002.aac'
+12-24 08:19:48.162  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v002.ts'
+12-24 08:19:48.249  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v003.ts'
+12-24 08:19:48.251  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a003.aac'
+12-24 08:19:48.325  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a004.aac'
+12-24 08:19:48.333  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v004.ts'
+12-24 08:19:48.464  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v005.ts'
+12-24 08:19:48.469  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a005.aac'
+12-24 08:19:48.551  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v006.ts'
+12-24 08:19:48.575  2551  2561 I e.foxloader.app: Background concurrent copying GC freed 120951(6099KB) AllocSpace objects, 83(4816KB) LOS objects, 49% free, 15MB/31MB, paused 64us,18us total 117.361ms
+12-24 08:19:48.606  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a006.aac'
+12-24 08:19:49.111  1052  1052 D CarrierSvcBindHelper: onPackageModified: de.foxloader.app
+12-24 08:19:49.243  1052  1347 D ImsResolver: maybeAddedImsService, packageName: de.foxloader.app
+12-24 08:19:49.781  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a007.aac'
+12-24 08:19:49.790  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v007.ts'
+12-24 08:19:51.779  2551  2867 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/v008.ts'
+12-24 08:19:51.781  2551  2868 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/sep/a008.aac'
+12-24 08:19:53.011  2551  3143 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:53.037  2551  3144 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:53.298  2551  3143 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:53.338  2551  3143 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:53.348  2551  3144 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:53.812  2551  3183 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:53.824  2551  3184 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:53.987  2551  3183 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:54.185  2551  3184 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:54.274  2551  3183 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:55.202  2551  3241 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:55.203  2551  3240 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:55.331  2551  3241 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:19:55.333  2551  3240 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:19:55.469  2551  3240 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:00.670  3514  3514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:00.675  3514  3514 I AndroidRuntime: Using default boot image
+12-24 08:20:00.675  3514  3514 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:00.766  3514  3514 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:00.823  3514  3514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:00.937  2551  3556 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:20:00.957  2551  3555 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:01.917  3514  3514 D AndroidRuntime: Shutting down VM
+12-24 08:20:02.969  3649  3649 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:02.974  3649  3649 I AndroidRuntime: Using default boot image
+12-24 08:20:02.975  3649  3649 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:03.088  3649  3649 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:03.185  3649  3649 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:04.266  3649  3649 D AndroidRuntime: Shutting down VM
+12-24 08:20:05.237  2551  2551 V Capacitor/LoaderPlugin: Notifying listeners for event previewDownload
+12-24 08:20:05.381  2551  3555 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:05.453  2551  3556 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/a.m4a'
+12-24 08:20:05.509  2551  3555 I CapacitorCookies: Getting cookies at: 'http://10.0.2.2:8123/v.mp4'
+12-24 08:20:05.575   518  2338 D CoreBackPreview: Window{6d52dfc u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback null
+12-24 08:20:06.445   518  2338 W InputManager-JNI: Input channel object '6d52dfc de.foxloader.app/de.foxloader.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 08:20:06.631   518  2338 I ImeTracker: de.foxloader.app:c00d308: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:20:06.631   518  2338 I ImeTracker: de.foxloader.app:c00d308: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:06.889  2551  2551 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 64673678, pluginId: Loader, methodName: browse
+12-24 08:20:06.890  2551  2551 V Capacitor: callback: 64673678, pluginId: Loader, methodName: browse, methodData: {"url":"https:\/\/example.com\/","adblock":true,"marks":[],"sites":[]}
+12-24 08:20:06.894  2551  3852 I CapacitorCookies: Getting cookies at: 'https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts'
+12-24 08:20:06.943   518  2338 D CoreBackPreview: Window{67edb75 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a35457, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:07.022  3853  3853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:07.033  3853  3853 I AndroidRuntime: Using default boot image
+12-24 08:20:07.038  3853  3853 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:07.129  3853  3853 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:07.144  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:20:07.204  3853  3853 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:07.362   518  1841 I ImeTracker: de.foxloader.app:e7a11aa8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 08:20:07.362   518  1841 I ImeTracker: de.foxloader.app:e7a11aa8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:09.121  3853  3853 D AndroidRuntime: Shutting down VM
+12-24 08:20:10.026  3878  3878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:10.030  3878  3878 I AndroidRuntime: Using default boot image
+12-24 08:20:10.030  3878  3878 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:10.097  3878  3878 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:10.127  3878  3878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:11.185  3878  3878 D AndroidRuntime: Shutting down VM
+12-24 08:20:12.061  2551  2551 I ImeTracker: de.foxloader.app:fc798a14: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 08:20:12.190   518  2027 D CoreBackPreview: Window{67edb75 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f5aa272, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:12.976  2551  2551 I ImeTracker: de.foxloader.app:fc798a14: onShown
+12-24 08:20:15.742  2551  2551 I ImeTracker: de.foxloader.app:7db4efac: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 08:20:15.805   518  1840 D CoreBackPreview: Window{67edb75 u0 de.foxloader.app/de.foxloader.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9025ed, mPriority=0, mIsAnimationCallback=false}
+12-24 08:20:16.088  3919  3919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:16.098  3919  3919 I AndroidRuntime: Using default boot image
+12-24 08:20:16.098  3919  3919 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:16.198  3919  3919 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:16.272  3919  3919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:16.421  2551  2551 I ImeTracker: de.foxloader.app:d028e67a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 08:20:16.421   518  1259 I ImeTracker: de.foxloader.app:d028e67a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 08:20:16.422  2551  2551 I ImeTracker: de.foxloader.app:7db4efac: onHidden
+12-24 08:20:17.641  3919  3919 D AndroidRuntime: Shutting down VM
+12-24 08:20:18.868  3937  3937 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:18.872  3937  3937 I AndroidRuntime: Using default boot image
+12-24 08:20:18.872  3937  3937 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:18.943  3937  3937 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:18.984  3937  3937 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:21.130  3937  3937 D AndroidRuntime: Shutting down VM
+12-24 08:20:22.012  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:22.013  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:22.025  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:20:23.881  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:23.881  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:23.906  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:20:24.176  2551  2551 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@de.foxloader.app>
+12-24 08:20:25.159  3966  3966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 08:20:25.163  3966  3966 I AndroidRuntime: Using default boot image
+12-24 08:20:25.163  3966  3966 I AndroidRuntime: Leaving lock profiling enabled
+12-24 08:20:25.230  3966  3966 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-24 08:20:25.261  3966  3966 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 08:20:26.312  3966  3966 D AndroidRuntime: Shutting down VM
+12-24 08:20:26.800  2551  2551 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@de.foxloader.app>
+12-24 08:20:27.427  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:27.428  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:27.447  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 08:20:29.404  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:29.413  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:29.615  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:29.657  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:29.843  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:29.963  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:30.146  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:30.245  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:30.969  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:31.455  2551  2663 E chromium: [ERROR:image_reader_gl_owner.cc(290)] number of concurrently acquired images has reached the limit
+12-24 08:20:31.798  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:31.799  2584  2680 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 08:20:31.900  2551  2635 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!

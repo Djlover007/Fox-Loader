@@ -1,0 +1,24 @@
+Android 14 API 34 ABI x86_64
+ok    Neue Version installiert
+
+== Vorschau: Stream mit getrenntem Ton, Bild + Ton, wischen, laden
+ok    Stream laeuft
+ok    Ton laeuft  | 2
+ok    naechstes Video laeuft
+ok    Titel
+  Knoepfe: ["↓ Laden"]
+ok    Laden aus der Vorschau  | 1
+ok    Zurueck schliesst die Vorschau
+  (22 s)
+
+== Vollbild-Video im Browser
+ok    Vollbild
+ok    Zurueck beendet Vollbild
+ok    Video spielt im Vollbild  | 3.196599
+  (25 s)
+
+== Abstuerze
+ok    keine Abstuerze  | 0
+  (1 s)
+
+ALLES GUT
