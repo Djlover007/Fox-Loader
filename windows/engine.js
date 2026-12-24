@@ -214,7 +214,9 @@ class Engine extends EventEmitter {
     if (j.state === 'wait') { j.state = 'pause'; this.changed(j); }
   }
   resume(id, now) {
-    const j = this.find(id); if (!j || (j.state !== 'pause' && j.state !== 'error' && !(now && j.state === 'wait'))) return;
+    const j = this.find(id); if (!j) return;
+    if (j.rt.running && j.rt.stop && j.rt.reason === 'pause') { j.rt.reason = 'wait'; if (now) j.now = true; return; }   // haelt noch an: danach gleich weiter
+    if (j.state !== 'pause' && j.state !== 'error' && !(now && j.state === 'wait')) return;
     j.state = 'wait'; j.error = ''; j.code = 0; j.note = ''; if (now) j.now = true;
     this.changed(j); this.schedule();
   }
@@ -587,7 +589,9 @@ class Engine extends EventEmitter {
     if (t.title) meta.push('-metadata', 'title=' + t.title);
     if (t.artist) meta.push('-metadata', 'artist=' + t.artist);
     if (t.album) meta.push('-metadata', 'album=' + t.album);
-    if (/^https?:/i.test(j.cover)) { try { cover = path.join(dir, 'cover'); await this.fetchWhole(j, j.cover, cover); } catch (e) { cover = ''; if (j.rt.stop) throw new Stop(); } }
+    const cm = /^data:image\/\w+;base64,(.+)$/.exec(j.cover);
+    if (cm) { cover = path.join(dir, 'cover'); fs.writeFileSync(cover, Buffer.from(cm[1], 'base64')); }
+    else if (/^https?:/i.test(j.cover)) { try { cover = path.join(dir, 'cover'); await this.fetchWhole(j, j.cover, cover); } catch (e) { cover = ''; if (j.rt.stop) throw new Stop(); } }
     const a = ['-c:a', 'libmp3lame', '-b:a', '192k', '-id3v2_version', '3'].concat(meta);
     try {
       if (!cover) throw new Error('ohne Cover');

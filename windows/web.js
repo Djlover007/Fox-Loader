@@ -102,13 +102,15 @@ class Web {
   }
   /** Alle Rahmen einer Seite nach Videos durchsuchen (auch fremde iframes). */
   async find(wc) {
-    const out = { title: '', videos: [], frames: [] };
+    const out = { title: '', videos: [], frames: [], cfg: [] };
     let l = []; try { l = wc.mainFrame.framesInSubtree.slice(0, 25); } catch (e) { return out; }
     await Promise.all(l.map(async f => {
       try {
         const r = await Promise.race([f.executeJavaScript(FIND_JS), sleep(3000)]); if (!r) return;
         if (f === wc.mainFrame) out.title = r.t;
         const ref = f.url; r.v.forEach(u => out.videos.push({ url: u, ref })); r.f.forEach(u => { if (/^https?:/.test(u)) out.frames.push(u); });
+        // eingebetteter Vimeo-Player: seine Angaben zu den Videodateien mitnehmen
+        if (/^https:\/\/player\.vimeo\.com\//.test(ref)) { const c = await Promise.race([f.executeJavaScript('window.playerConfig?JSON.stringify(window.playerConfig):""'), sleep(2000)]); if (c) out.cfg.push(c); }
       } catch (e) {}
     }));
     return out;
@@ -188,7 +190,7 @@ class Web {
       await sleep(wait);
       const f = await this.find(wc);
       const h = await Promise.race([wc.executeJavaScript(HTML_JS).catch(() => null), sleep(5000)]) || { u: url, h: '' };
-      return { url: h.u, title: f.title, html: h.h, frames: f.frames, videos: f.videos.map(v => v.url), net: list.concat(f.videos.filter(v => !seen.has(v.url)).map(v => ({ url: v.url, ref: v.ref }))) };
+      return { url: h.u, title: f.title, html: h.h, frames: f.frames, cfg: f.cfg, videos: f.videos.map(v => v.url), net: list.concat(f.videos.filter(v => !seen.has(v.url)).map(v => ({ url: v.url, ref: v.ref }))) };
     } finally { this.watch.delete(id); if (!w.isDestroyed()) w.destroy(); }
   }
 
