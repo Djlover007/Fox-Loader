@@ -21,6 +21,8 @@ Zusätzlich:
 - **Telegram:** öffentliche Kanäle ohne Anmeldung; mit Telegram-Anmeldung (QR-Code) auch eigene private Kanäle, Gruppen und Chats. Gesperrte Chats („Speichern beschränken“) bleiben gesperrt.
 - **Profile (X und Instagram):** Link zu einem Profil einfügen (x.com/name oder instagram.com/name), alle Videos als Raster sehen, auswählen und viele auf einmal laden (Anmeldung in der App nötig)
 - **Vorschau:** Videos vor dem Laden in der App ansehen, nach oben wischen = nächstes Video (auch YouTube/Reddit mit Ton), direkt aus der Vorschau laden
+- **Schon geladen:** Profile zeigen Häkchen an allem, was du schon hast (auch nach Neustart), dazu „Nur neue“
+- **Favoriten beobachten (Glocke):** Meldung bei neuen Videos, auf Wunsch gleich laden; Android prüft auch, wenn die App zu ist (X, öffentliche Telegram-Kanäle), Windows neben der Uhr
 - **Reiter „Profile“:** Favoriten (Stern), zuletzt angesehen, „Folge ich“ von X und Instagram, Telegram-Chats – antippen und die Videos sehen
 - beim Neustart wird das zuletzt Angesehene wieder geöffnet
 - Liste „Meine Downloads“: abspielen, teilen, Post öffnen, löschen
@@ -46,8 +48,13 @@ Nur für den privaten Gebrauch: Videos anderer nicht als eigene wieder hochladen
 - **Jede Datei laden**: ZIP, APK, PDF, ISO, MKV … über „+ Datei laden“, Teilen oder den Browser
 - **Turbo**: eine Datei in bis zu 16 Teilen gleichzeitig (wenn der Server mitmacht)
 - **Pause / Fortsetzen**, auch nach Neustart oder Verbindungsabbruch
+- **Abgelaufene Links**: bricht ein Download mit 403 ab, holt Fox Loader selbst eine frische Adresse und lädt an derselben Stelle weiter
+- **Streams mit getrenntem Ton** (HLS mit eigener Tonspur, Byte-Bereiche) werden komplett zusammengesetzt
 - **Warteschlange** (1–5 gleichzeitig), **Nur WLAN**, Fortschritt mit Tempo und Restzeit
 - **Hintergrund**: läuft mit Benachrichtigung weiter, „Alle pausieren“, Meldung wenn fertig
 - **Browser**: Datei-Downloads der Seite werden übernommen, 🎬-Knopf zeigt erkannte Videos/Streams, lange drücken auf Links/Bilder
 - **Eingebettete Player** (z. B. Bunny.net Stream auf Kurs- und Verkaufsseiten) werden erkannt, mit Titel und allen Qualitäten; Seiten, die sich erst mit JavaScript aufbauen, öffnet Fox Loader unsichtbar und sucht dort weiter
 - **Torrents**: Magnet-Links (Browser, Teilen, Einfügen) und .torrent-Dateien; Dateien einzeln auswählen, Pause/Fortsetzen, Quellen und Tempo; fertige Dateien landen im Download-Ordner bzw. in der Galerie
+
+## Signierschlüssel
+Der alte Schlüssel lag offen im Repo. `signing/fox-sign.sh` signiert die APK zusätzlich mit einem neuen, geheimen Schlüssel aus dem GitHub-Secret `FOX_SIGN` (Schlüsselwechsel mit Lineage: Updates klappen ohne Neuinstallation, ältere Handys unter Android 9 prüfen weiter den alten). Ohne Secret läuft nur ein Probelauf.

@@ -23,7 +23,7 @@ const pkg = (fs.readFileSync(generated, 'utf8').match(/^\s*package\s+([\w.]+)\s*
 if (!pkg) fail('Paketname nicht lesbar');
 console.log('Android-Paket: ' + pkg);
 
-for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java', 'DownloadEngine.java', 'DownloadService.java', 'TorrentHub.java']) {
+for (const f of ['MainActivity.java', 'LoaderPlugin.java', 'UpdatePlugin.java', 'DownloadEngine.java', 'DownloadService.java', 'TorrentHub.java', 'Store.java', 'SchedReceiver.java', 'WatchWorker.java']) {
   const src = fs.readFileSync(f, 'utf8').replace(/^\s*package\s+[\w.]+\s*;/m, 'package ' + pkg + ';');
   fs.writeFileSync(path.join(dir, f), src);
   console.log('kopiert: ' + f);
@@ -41,7 +41,10 @@ const perms = [
   '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
   '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
   '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />',
-  '<uses-permission android:name="android.permission.WAKE_LOCK" />'
+  '<uses-permission android:name="android.permission.WAKE_LOCK" />',
+  '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />',
+  '<uses-permission android:name="android.permission.USE_EXACT_ALARM" />',
+  '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />'
 ];
 const missing = perms.filter(p => !xml.includes(p.match(/android:name="([^"]+)"/)[1]));
 if (missing.length) xml = xml.replace('</manifest>', missing.map(p => '    ' + p + '\n').join('') + '</manifest>');
@@ -118,6 +121,18 @@ if (!xml.includes('DownloadService')) {
     '    <service android:name="' + pkg + '.DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />\n    </application>');
   console.log('Download-Dienst eingetragen');
 }
+// Zeitplan: weckt Fox Loader zur eingestellten Uhrzeit, auch nach einem Neustart des Handys
+if (!xml.includes('SchedReceiver')) {
+  xml = xml.replace('</application>',
+    '    <receiver android:name="' + pkg + '.SchedReceiver" android:exported="false">\n' +
+    '            <intent-filter>\n' +
+    '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n' +
+    '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n' +
+    '                <action android:name="android.intent.action.TIME_SET" />\n' +
+    '                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\n' +
+    '            </intent-filter>\n        </receiver>\n    </application>');
+  console.log('Zeitplan eingetragen');
+}
 if (!xml.includes('usesCleartextTraffic')) xml = xml.replace('<application', '<application\n        android:usesCleartextTraffic="true"');
 fs.writeFileSync(manifest, xml);
 
@@ -163,7 +178,8 @@ if (!g.includes('media3-exoplayer')) {
     "    implementation 'org.libtorrent4j:libtorrent4j:2.1.0-39'\n" +
     "    implementation 'org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-39'\n" +
     "    implementation 'org.libtorrent4j:libtorrent4j-android-arm:2.1.0-39'\n" +
-    "    implementation 'androidx.webkit:webkit:1.11.0'\n");
+    "    implementation 'androidx.webkit:webkit:1.11.0'\n" +
+    "    implementation 'androidx.work:work-runtime:2.9.1'\n");
   if (g2 === g) fail('dependencies { } in build.gradle nicht gefunden');
   g = g2;
   console.log('Vorschau-Player eingetragen');
