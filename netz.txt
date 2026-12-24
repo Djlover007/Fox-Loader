@@ -1,0 +1,82 @@
+X: ✓  (1 s)
+TikTok: ✓  (3 s)
+Instagram: – nur mit Anmeldung  (0 s)
+Facebook: ✓  (1 s)
+Reddit: ✗ Reddit antwortet nicht (HTTP 403).  (0 s)
+YouTube: ✓  (11 s)
+YouTube-Playlist: ✓  (0 s)
+Telegram: ✓  (1 s)
+Vimeo: ✗ Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.  (1 s)
+Pinterest: ✓  (0 s)
+Twitch: ✓  (0 s)
+https://www.youtube.com/playlist?list=PLzH6n4zXuckpKAj1_88VS-8Z6yn9zX_P6
+     {"n":"Information Theory & Coding - Professor Brailsford - Computerphile: 5 Beitraege, zuerst: Compression - Computerphile 458","e":"","l":""}
+https://www.youtube.com/@BlenderStudio
+     {"n":"Blender Studio: 30 Beitraege, zuerst: Western Heavy Metal - Blender Studio Log 34 631","e":"","l":""}
+https://www.tiktok.com/@tiktok
+     {"n":"TikTok: 15 Beitraege, zuerst: what do a bday invite, restaurant recs and a dad’s business  60","e":"","l":""}
+https://www.pinterest.com/pinterest/
+     {"n":"Pinterest: 50 Beitraege, zuerst: test 9.88","e":"","l":""}
+https://www.twitch.tv/twitch/clips
+     {"n":"Twitch: 38 Beitraege, zuerst: I was a youth minister 25","e":"","l":""}
+https://t.me/telegram
+     {"n":"Telegram News: 16 Beitraege, zuerst: Signed Gifts. You can now add your signature and a comment t 12","e":"","l":""}
+https://vimeo.com/76979871
+     {"n":null,"e":"Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.","l":""}
+https://www.youtube.com/watch?v=aqz-KE-bpKQ
+     {"n":"Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film video 1080p/720p/480p/360p/240p/144p + audio MP3/M4A","e":"","l":""}
+https://x.com/starwars/status/665052190608723968
+     {"n":"A new beginning is coming December 18. Watch the official 60 second #TV spot for #StarWars: #TheForceAwakens.\nhttps://amp.twimg.com/v/93ad3568-03d2-47b9-a57b-624b88693acd ","e":"In diesem Beitrag ist kein Video und kein Bild.","l":""}
+https://x.com/captainamerica/status/719944021058060289
+     {"n":"@King0fNerd Are you sure you made the right choice? Find out in theaters. video 720p/360p/180p","e":"","l":""}
+https://x.com/historyinmemes/status/1790637656616943991
+     {"n":"One of the most intense moments in history video 720p/360p/270p","e":"","l":""}
+laden https://vimeo.com/1084537: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+laden https://vimeo.com/22439234 360p HLS +Ton: {"s":"done","g":20561135,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\The Mountain.mp4"}
+laden https://vimeo.com/33951933: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+laden https://vimeo.com/channels/staffpicks/1132937: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+laden https://www.twitch.tv/twitch/clip/FaintLightGullWholeWheat 1080p: {"s":"done","g":16299328,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\EA Play 2016 Live from the Novo Theatre.mp4"}
+laden https://www.pinterest.com/pin/664281013778109217/ 1080p: {"s":"done","g":18403864,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\Pinterest_thandisibanda1984_664281013778109217_1080p.mp4"}
+laden https://www.tiktok.com/@hankgreen1/video/7047596209028074758 Standard: {"s":"done","g":5076682,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\TikTok_hankgreen1_7047596209028074758.mp4"}
+laden https://x.com/captainamerica/status/719944021058060289 360p: {"s":"done","g":184236,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\X_CaptainAmerica_719944021058060289_360p.mp4"}
+laden https://www.youtube.com/watch?v=aqz-KE-bpKQ 480p +Ton: {"s":"done","g":42747765,"u":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\foxsmoke-z2hJ5i\\out\\Videos\\Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film.mp4"}
+Protokoll: 24.12. 08:06 403 old.reddit.com/comments/6rrwyj.json
+24.12. 08:06 YouTube aqz-KE-bpKQ: VISIONOS 1.02: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.65.10: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.43.32: Melde dich an, damit wir sehen, dass du  · IOS 20.10.4: Melde dich an, damit wir sehen, dass du  ·
+24.12. 08:06 403 pipedapi.kavin.rocks/streams/aqz-KE-bpKQ
+24.12. 08:06 410 pipedapi.adminforge.de/streams/aqz-KE-bpKQ
+24.12. 08:06 403 pipedapi.leptons.xyz/streams/aqz-KE-bpKQ
+24.12. 08:06 Netz invidious.privacyredirect.com/api/v1/videos/aqz-KE-bpKQ: Keine Verbindung: Adresse nicht gefunden (kein Internet?)
+24.12. 08:06 403 inv.nadeko.net/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 403 invidious.nerdvpn.de/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 500 api.piped.private.coffee/streams/aqz-KE-bpKQ
+24.12. 08:06 403 yewtu.be/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 Suche vimeo.com/76979871: Dieses Vimeo-Video ist kopiergeschützt (DRM). Das lässt sich nicht laden.
+24.12. 08:06 YouTube aqz-KE-bpKQ: VISIONOS 1.02: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.65.10: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.43.32: Melde dich an, damit wir sehen, dass du  · IOS 20.10.4: Melde dich an, damit wir sehen, dass du  ·
+24.12. 08:06 403 pipedapi.kavin.rocks/streams/aqz-KE-bpKQ
+24.12. 08:06 403 invidious.nerdvpn.de/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 403 pipedapi.leptons.xyz/streams/aqz-KE-bpKQ
+24.12. 08:06 403 yewtu.be/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 Netz invidious.privacyredirect.com/api/v1/videos/aqz-KE-bpKQ: Keine Verbindung: Adresse nicht gefunden (kein Internet?)
+24.12. 08:06 410 pipedapi.adminforge.de/streams/aqz-KE-bpKQ
+24.12. 08:06 403 inv.nadeko.net/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:06 500 api.piped.private.coffee/streams/aqz-KE-bpKQ
+24.12. 08:06 403 cdn.syndication.twimg.com/tweet-result
+24.12. 08:06 403 cdn.syndication.twimg.com/tweet-result
+24.12. 08:06 Netz piped-instances.kavin.rocks/: Keine Verbindung: Zeitüberschreitung
+24.12. 08:07 403 cdn.syndication.twimg.com/tweet-result
+24.12. 08:07 401 player.vimeo.com/video/1084537
+24.12. 08:07 Suche vimeo.com/1084537: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+24.12. 08:08 401 player.vimeo.com/video/33951933
+24.12. 08:08 Suche vimeo.com/33951933: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+24.12. 08:09 401 player.vimeo.com/video/1132937
+24.12. 08:09 Suche vimeo.com/channels/staffpicks/1132937: Vimeo traut deiner Internetverbindung gerade nicht (401). Ohne VPN, in einem anderen Netz oder später klappt es oft.
+24.12. 08:10 403 cdn.syndication.twimg.com/tweet-result
+24.12. 08:10 YouTube aqz-KE-bpKQ: VISIONOS 1.02: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.65.10: Melde dich an, damit wir sehen, dass du  · ANDROID_VR 1.43.32: Melde dich an, damit wir sehen, dass du  · IOS 20.10.4: Melde dich an, damit wir sehen, dass du  ·
+24.12. 08:10 403 pipedapi.kavin.rocks/streams/aqz-KE-bpKQ
+24.12. 08:10 410 pipedapi.adminforge.de/streams/aqz-KE-bpKQ
+24.12. 08:10 403 pipedapi.leptons.xyz/streams/aqz-KE-bpKQ
+24.12. 08:10 Netz invidious.privacyredirect.com/api/v1/videos/aqz-KE-bpKQ: Keine Verbindung: Adresse nicht gefunden (kein Internet?)
+24.12. 08:10 403 yewtu.be/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:10 403 inv.nadeko.net/api/v1/videos/aqz-KE-bpKQ
+24.12. 08:10 500 api.piped.private.coffee/streams/aqz-KE-bpKQ
+24.12. 08:10 403 invidious.nerdvpn.de/api/v1/videos/aqz-KE-bpKQ
