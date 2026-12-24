@@ -64,10 +64,10 @@ jobs:
       matrix:
         include:
           - { name: a34, api: 34, nur: "update,laden" }
-          - { name: b34, api: 34, nur: "browser" }
-          - { name: c34, api: 34, nur: "ordner,zeitplan,glocke" }
-          - { name: d34, api: 34, nur: "netz" }
-          - { name: e34, api: 34, nur: "vollbild" }
+          - { name: b34, api: 34, art: default, nur: "browser" }
+          - { name: c34, api: 34, art: default, nur: "ordner,zeitplan,glocke" }
+          - { name: d34, api: 34, art: default, nur: "netz" }
+          - { name: e34, api: 34, art: default, nur: "vollbild" }
           - { name: a28, api: 28, nur: "update,laden,zeitplan" }
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +91,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          target: ${{ matrix.art || 'google_apis' }}
           arch: x86_64
           profile: pixel_6
           cores: 3
