@@ -159,6 +159,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .err{background:var(--bad-soft);color:var(--bad);border-radius:16px;padding:12px 14px;font-size:14.5px}
 .hist{background:var(--surface);border-radius:18px;padding:10px;display:flex;gap:12px;align-items:center}
 .hist .th{width:76px;height:76px;border-radius:12px;background:var(--surface2) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--muted)}
+.hist .th{position:relative}
+.hist .ck{position:absolute;left:5px;top:5px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.4);border:2px solid #fff;color:#fff;display:grid;place-items:center}
+.hist .ck.on{background:var(--accent);border-color:var(--accent)}
+.hist .ck svg.i{width:14px;height:14px;stroke-width:3}
+.hist[data-act]{cursor:pointer}
+.hist.on{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.hbar{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--surface);border-radius:18px;box-shadow:0 10px 34px var(--shadow);padding:10px 12px 10px 16px;display:flex;gap:8px;align-items:center}
+.hbar span{flex:1;min-width:0;font-size:15px}
+#hres{margin-top:2px}
 .hist .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .hist .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist .tx small{color:var(--muted);font-size:13px}
@@ -285,6 +294,7 @@ img.gone{visibility:hidden}
   .pbar{top:-28px;padding:12px 0}
   .pbar .btn.pri{flex:0 1 auto}
   .toast{left:260px;right:32px;bottom:28px}
+  .hbar{left:260px;right:32px;bottom:24px;max-width:1000px;margin:0 auto}
   .sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(620px,calc(100vw - 40px));max-height:min(86vh,900px);border-radius:24px;padding:22px 24px 24px;transform:translate(-50%,-47%);opacity:0;visibility:hidden;transition:transform .18s ease,opacity .18s ease,visibility 0s .18s;box-shadow:0 24px 70px var(--shadow)}
   .sheet.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .18s ease,opacity .18s ease}
   .sheet .grip{display:none}
@@ -363,7 +373,14 @@ var hist=load('fl-hist',[]);
 var lastWebUrl='';
 var tab='load', cur=null, busy=false, lastErr='', needLogin='', lastClip=load('fl-clip',''), logins={instagram:false,facebook:false,x:false,telegram:!!(load('fl-tg',{}).session)};
 function saveSet(){save('fl-set',set);}
-function saveHist(){while(hist.length>300)hist.pop();save('fl-hist',hist);}
+// Verlauf: bis zu 2000 Einträge; Vorschaubilder nur bei den neuesten, damit der Speicher reicht
+function saveHist(){
+  if(hist.length>2000)hist.length=2000;
+  for(var lim=300;;lim=lim>>1){
+    for(var i=lim;i<hist.length;i++)if(hist[i].thumb&&/^data:/.test(hist[i].thumb))hist[i].thumb='';
+    try{localStorage.setItem('fl-hist',JSON.stringify(hist));return;}catch(e){if(lim<8)return;}
+  }
+}
 
 var tT;function toast(m,ms){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on');},ms||3800);}
 function isNative(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());}catch(e){return false;}}
@@ -2859,6 +2876,7 @@ function markDone(k){
   if(doneList.length>12000)doneList.splice(0,doneList.length-12000).forEach(function(x){delete doneMap[x];});
   clearTimeout(doneT);doneT=setTimeout(function(){save('fl-done',doneList);},400);
 }
+function unmarkQuiet(k){if(!k||!doneMap[k])return;delete doneMap[k];doneList=doneList.filter(function(x){return x!==k;});}
 function unmarkDone(k){if(!k||!doneMap[k])return;delete doneMap[k];doneList=doneList.filter(function(x){return x!==k;});save('fl-done',doneList);}
 
 /* ================= Abgelaufene Links: frische Adresse holen und weiterladen ================= */
@@ -2956,6 +2974,7 @@ function dmRow(j){
     j.state==='pause'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Fortsetzen">'+ic('play')+'</button>':
     j.state==='error'?'<button class="ib sm" data-act="dmresume" data-k="'+j.id+'" aria-label="Neu versuchen">'+ic('retry')+'</button>':'';
   var tor=j.type==='torrent';
+  if(j.state==='wait'&&/Zeitplan/.test(j.note||''))btn='<button class="btn sm" data-act="dmnow" data-k="'+j.id+'">Jetzt laden</button>';
   return '<div class="dmrow st-'+j.state+'" id="dm-'+j.id+'"><div class="dmic">'+ic(tor?'magnet':dmKindIcon(j.kind))+'</div>'+
     '<div class="tx"'+(tor?' data-act="dmtor" data-k="'+j.id+'" role="button" aria-label="Torrent-Details"':'')+'><b>'+esc(dmName(j))+(tor&&j.nfiles>1?' <span class="tfn">'+j.nfiles+' Dateien</span>':'')+'</b><div class="prog"><i style="width:'+(p>=0?p:(run?35:0))+'%"'+(p<0&&run?' class="ind"':'')+'></i></div>'+
     '<small>'+esc(dmStatus(j))+'</small></div>'+
@@ -2989,8 +3008,11 @@ function dmShow(j){
   if(torOpen===j.id)torUpdate(j);
   if(tab==='list'){
     var el=document.getElementById('dm-'+j.id);
-    if(j.state==='removed'||j.state==='done'||!el)renderList();
-    else el.outerHTML=dmRow(j);
+    if(j.state==='removed'||j.state==='done'||!el){
+      var ae=document.activeElement,hf=ae&&ae.id==='hq'?ae.selectionStart:-1,st=$('#main').scrollTop;
+      renderList();$('#main').scrollTop=st;
+      if(hf>=0){var hq=$('#hq');if(hq){hq.focus();try{hq.setSelectionRange(hf,hf);}catch(e){}}}
+    }else el.outerHTML=dmRow(j);
   }
 }
 function dmFinish(j){
@@ -3218,7 +3240,7 @@ if(L){
 }
 
 /* ================= Ansichten ================= */
-function go(t){tab=t;save('fl-tab',t);if(t==='load'&&(lastLater||tgLater)&&!cur&&!busy){var ll=lastLater,tl=tgLater;lastLater=null;tgLater=null;setTimeout(function(){if(tl)tgOpenById(tl.tg,tl.title);else{var u=$('#url');if(u)u.value=ll;lookup(ll);}},0);}Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});render();$('#main').scrollTop=0;}
+function go(t){if(t!=='list'&&hSel){hSel=null;}tab=t;save('fl-tab',t);if(t==='load'&&(lastLater||tgLater)&&!cur&&!busy){var ll=lastLater,tl=tgLater;lastLater=null;tgLater=null;setTimeout(function(){if(tl)tgOpenById(tl.tg,tl.title);else{var u=$('#url');if(u)u.value=ll;lookup(ll);}},0);}Array.prototype.forEach.call(document.querySelectorAll('.bnav button'),function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});render();$('#main').scrollTop=0;histBar();}
 document.getElementById('bnav').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab);});
 function render(){if(tab==='load')renderLoad();else if(tab==='prof')renderProfiles();else renderList();}
 
@@ -3310,23 +3332,60 @@ function renderList(){
   if(!hist.length){
     if(!act.length)h+='<div class="empty">'+ic('film')+'<b>Noch nichts geladen</b><span>Hier erscheinen deine Downloads: Videos, Bilder, Töne, Torrents und jede andere Datei. Laufende Downloads kannst du pausieren und fortsetzen.</span><button class="btn pri" data-act="tab-load">'+ic('down')+'Erstes Video laden</button></div>';
   }else{
-    h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Fertig ('+hist.length+')</p><button class="btn sm" data-act="clearhist">Liste leeren</button></div>';
-    h+='<div class="hists">';
-    hist.forEach(function(x,i){
-      var k=x.kind==='image'?'Bild':x.kind==='audio'?'Ton':x.kind==='file'?'Datei':'Video';
-      var th=/^data:/.test(x.thumb||'')||(x.thumb&&/twimg\.com/.test(x.thumb))?x.thumb:'';
-      h+='<div class="hist"><div class="th" style="'+(th?'background-image:url('+esc(th)+')':'')+'">'+(th?'':ic(dmKindIcon(x.kind)))+'</div>'+
-        '<div class="tx"><b>'+esc(x.name||PLAT[x.p||'x']||'Beitrag')+'</b>'+
-        '<small>'+esc(PLAT[x.p||'x']||'')+' · '+k+(x.q&&!/^(Original|Video|Standard)/.test(x.q)?' · '+esc(x.q):'')+(x.size?' · '+mb(x.size):'')+'<br>'+dateDE(x.t)+'</small>'+
-        '<div class="acts"><button class="ib sm" data-act="play" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Öffnen">'+ic(x.kind==='file'?'file':'play')+'</button>'+
-        '<button class="ib sm" data-act="share" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="'+pc('Teilen','Im Ordner zeigen')+'" title="'+pc('Teilen','Im Ordner zeigen')+'">'+ic(pc('share','folder'))+'</button>'+
-        (x.link?'<button class="ib sm" data-act="post" data-i="'+i+'" aria-label="Beitrag öffnen">'+ic('link')+'</button>':'')+
-        '<button class="ib sm" data-act="del" data-i="'+i+'" aria-label="Löschen">'+ic('trash')+'</button></div></div></div>';
-    });
-    h+='</div>';
+    h+='<div class="row" style="justify-content:space-between;align-items:center"><p class="lbl" style="margin:0">Fertig ('+hist.length+')</p>'+
+      (hSel?'<button class="btn sm" data-act="hseloff">Abbrechen</button>':'<div class="row" style="gap:6px"><button class="btn sm" data-act="hsel">'+ic('check')+'Auswählen</button><button class="btn sm" data-act="clearhist">Liste leeren</button></div>')+'</div>'+
+      '<input type="text" id="hq" placeholder="Downloads durchsuchen …" autocomplete="off" value="'+esc(hQ)+'"><div class="chips" id="hkinds">'+histKinds()+'</div><div id="hres">'+histRows()+'</div>';
   }
   $('#main').innerHTML=h+'</div>';
-  dmBadge();
+  dmBadge();histBar();
+  var q=$('#hq');if(q)q.addEventListener('input',function(){hQ=q.value;hMax=100;histDraw();});
+}
+var hQ='',hKind='',hMax=100,hSel=null;   // Suche, Art, wie viele zeigen, Auswahl (Einträge)
+function histName(x){return x.name||PLAT[x.p||'x']||'Beitrag';}
+function histFind(){
+  var q=hQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return hist.filter(function(x){
+    if(hKind&&(x.kind||'video')!==hKind)return false;
+    if(!q.length)return true;
+    var t=[x.name,x.handle,x.text,PLAT[x.p||'x'],x.q,x.link,dateDE(x.t)].join(' ').toLowerCase();
+    return q.every(function(w){return t.indexOf(w)>=0;});
+  });
+}
+function histKinds(){
+  var n={};hist.forEach(function(x){var k=x.kind||'video';n[k]=(n[k]||0)+1;});
+  return [['','Alle'],['video','Videos'],['audio','Musik'],['image','Bilder'],['file','Dateien']].filter(function(k){return !k[0]||n[k[0]];}).map(function(k){return '<button class="chip" data-act="hkind" data-k="'+k[0]+'" aria-pressed="'+(hKind===k[0])+'">'+k[1]+(k[0]?' '+n[k[0]]:'')+'</button>';}).join('');
+}
+function histRows(){
+  var l=histFind();if(!l.length)return '<div class="empty"><b>Kein Treffer</b></div>';
+  var h='<div class="hists">';
+  l.slice(0,hMax).forEach(function(x){
+    var i=hist.indexOf(x),k=x.kind==='image'?'Bild':x.kind==='audio'?'Ton':x.kind==='file'?'Datei':'Video';
+    var th=/^data:/.test(x.thumb||'')||(x.thumb&&/twimg\.com/.test(x.thumb))?x.thumb:'',on=hSel&&hSel.indexOf(x)>=0;
+    h+='<div class="hist'+(on?' on':'')+'"'+(hSel?' data-act="hpick" data-i="'+i+'" role="checkbox" aria-checked="'+(!!on)+'"':'')+'><div class="th" style="'+(th?'background-image:url('+esc(th)+')':'')+'">'+(th?'':ic(dmKindIcon(x.kind)))+(hSel?'<span class="ck'+(on?' on':'')+'">'+(on?ic('check'):'')+'</span>':'')+'</div>'+
+      '<div class="tx"><b>'+esc(histName(x))+'</b>'+
+      '<small>'+esc(PLAT[x.p||'x']||'')+' · '+k+(x.q&&!/^(Original|Video|Standard)/.test(x.q)?' · '+esc(x.q):'')+(x.size?' · '+mb(x.size):'')+'<br>'+dateDE(x.t)+'</small>'+
+      (hSel?'':'<div class="acts"><button class="ib sm" data-act="play" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="Öffnen">'+ic(x.kind==='file'?'file':x.kind==='image'?'img':'play')+'</button>'+
+      '<button class="ib sm" data-act="share" data-uri="'+esc(x.uri)+'" data-mime="'+esc(x.mime)+'" aria-label="'+pc('Teilen','Im Ordner zeigen')+'" title="'+pc('Teilen','Im Ordner zeigen')+'">'+ic(pc('share','folder'))+'</button>'+
+      (x.link?'<button class="ib sm" data-act="post" data-i="'+i+'" aria-label="Beitrag öffnen">'+ic('link')+'</button>':'')+
+      '<button class="ib sm" data-act="del" data-i="'+i+'" aria-label="Löschen">'+ic('trash')+'</button></div>')+'</div></div>';
+  });
+  h+='</div>';
+  return h+(l.length>hMax?'<button class="btn wide" data-act="hmore" style="margin-top:12px">Weitere '+Math.min(200,l.length-hMax)+' anzeigen</button>':'');
+}
+function histDraw(){var b=$('#hres'),k=$('#hkinds');if(k)k.innerHTML=histKinds();if(b)b.innerHTML=histRows();histBar();}
+function histBar(){
+  var b=$('#hbar');if(!hSel||tab!=='list'){if(b)b.remove();return;}
+  if(!b){b=document.createElement('div');b.id='hbar';b.className='hbar';document.body.appendChild(b);}
+  var sz=hSel.reduce(function(a,x){return a+(x.size||0);},0);
+  b.innerHTML='<span><b>'+hSel.length+'</b> ausgewählt'+(sz?' · '+mb(sz):'')+'</span><button class="btn sm" data-act="hall">Alle</button><button class="btn sm pri" data-act="hdel"'+(hSel.length?'':' disabled')+'>'+ic('trash')+'Löschen</button>';
+}
+async function histDelete(files){
+  var l=hSel||[],bad=0;closeSheet();
+  if(files){toast('Lösche '+l.length+(l.length===1?' Datei …':' Dateien …'),20000);
+    for(var i=0;i<l.length;i++){try{await L.remove({uri:l[i].uri});}catch(e){bad++;}unmarkQuiet(l[i].dk);}
+    save('fl-done',doneList);}
+  hist=hist.filter(function(x){return l.indexOf(x)<0;});hSel=null;saveHist();renderList();
+  toast(files?(l.length-bad)+' gelöscht'+(bad?', '+bad+' waren schon weg':'')+'.':l.length+' aus der Liste genommen.',4000);
 }
 
 /* ================= Einstellungen ================= */
@@ -3460,6 +3519,16 @@ document.addEventListener('click',async function(e){
       '<button class="btn pri wide" data-act="delfile" data-i="'+i+'">'+ic('trash')+'Auch die Datei löschen</button><button class="btn wide" data-act="dellist" data-i="'+i+'">Nur aus der Liste</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'delfile':closeSheet();try{await L.remove({uri:hist[i].uri});}catch(x){toast('Datei ließ sich nicht löschen, sie ist nur aus der Liste raus.');}unmarkDone(hist[i].dk||'');hist.splice(i,1);saveHist();renderList();break;
     case 'dellist':closeSheet();hist.splice(i,1);saveHist();renderList();break;
+    case 'hkind':hKind=b.dataset.k;hMax=100;histDraw();break;
+    case 'hmore':hMax+=200;histDraw();break;
+    case 'hsel':hSel=[];renderList();break;
+    case 'hseloff':hSel=null;renderList();break;
+    case 'hpick':{var hx=hist[i],hi=hSel?hSel.indexOf(hx):-1;if(!hSel||!hx)break;if(hi>=0)hSel.splice(hi,1);else hSel.push(hx);histDraw();break;}
+    case 'hall':{var hl=histFind();hSel=hSel&&hSel.length===hl.length?[]:hl;histDraw();break;}
+    case 'hdel':if(hSel&&hSel.length)openSheet('<h3>'+hSel.length+(hSel.length===1?' Download löschen?':' Downloads löschen?')+'</h3><div class="srow"><small style="color:var(--fg)">Nur aus der Liste nehmen oder auch die Dateien '+pc('auf dem Handy löschen','in den Papierkorb legen')+'?</small></div>'+
+      '<button class="btn pri wide" data-act="hdelfile">'+ic('trash')+'Auch die Dateien löschen</button><button class="btn wide" data-act="hdellist">Nur aus der Liste</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
+    case 'hdelfile':histDelete(true);break;
+    case 'hdellist':histDelete(false);break;
     case 'clearhist':openSheet('<h3>Liste leeren?</h3><div class="srow"><small style="color:var(--fg)">Die Dateien bleiben auf deinem '+pc('Handy','PC')+'.</small></div><button class="btn pri wide" data-act="clearyes">Ja, Liste leeren</button><button class="btn wide" data-act="close">Abbrechen</button>');break;
     case 'clearyes':closeSheet();hist=[];saveHist();renderList();break;
     case 'dmnew':dmNewSheet();break;
@@ -3472,6 +3541,7 @@ document.addEventListener('click',async function(e){
     case 'dmpause':L.dmPause({id:b.dataset.k}).catch(function(){});break;
     case 'dmresume':{var rj=dmJobs[b.dataset.k];if(rj&&rj.state==='error'&&/^(401|403|404|410)$/.test(String(rj.code||0))&&rj.type!=='torrent'){dmFresh[rj.id]=0;dmTryFresh(rj).then(function(okf){if(!okf)toast('Keine frische Adresse gefunden. Öffne den Beitrag neu und tippe dort auf Laden.',5000);});dmShow(rj);break;}
       L.dmResume({id:b.dataset.k}).catch(function(err){if(errText(err)==='storage')toast('Erlaube Fox Loader den Speicher.');});break;}
+    case 'dmnow':L.dmResume({id:b.dataset.k,now:true}).catch(function(err){toast(errText(err));});break;
     case 'dmcancel':{var cj=dmJobs[b.dataset.k];openSheet('<h3>Download abbrechen?</h3><div class="srow"><small style="color:var(--fg)">„'+esc(cj?dmName(cj):'Download')+'“ wird gestoppt und die angefangene Datei gelöscht.</small></div><button class="btn pri wide" data-act="dmcancelyes" data-k="'+esc(b.dataset.k)+'">Ja, abbrechen</button><button class="btn wide" data-act="close">Weiterladen</button>');break;}
     case 'dmcancelyes':closeSheet();torOpen='';L.dmCancel({id:b.dataset.k}).catch(function(){});break;
     case 'dmtor':torSheet(b.dataset.k);break;
