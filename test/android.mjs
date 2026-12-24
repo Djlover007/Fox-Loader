@@ -193,7 +193,7 @@ if (want('vorschau')) await step('Vorschau: Stream mit getrenntem Ton, Bild + To
 });
 
 if (want('vollbild')) await step('Vollbild-Video im Browser', async () => {
-  await app.ev(`window.__b=null;L.browse({url:'https://example.com/',adblock:true,marks:[],sites:[]}).then(function(r){window.__b=r;});1`); await see('Tabs', 10000); await tap(a => a.class === 'android.widget.EditText' && a.b[1] < 400); type(B + '/seite'); key(66); await see('Hallo Fuchs', 10000); const pg = await attach(t => /\/seite$/.test(t.url), 10000);
+  await app.ev(`window.__b=null;L.browse({url:'https://example.com/',adblock:true,marks:[],sites:[]}).then(function(r){window.__b=r;});1`); await see('Tabs', 10000); await tap(a => a.class === 'android.widget.EditText' && a.b[1] < 400); type(B + '/seite?v=1'); key(66); await see('Hallo Fuchs', 10000); const pg = await attach(t => /\/seite\?v=1$/.test(t.url), 10000);
   await pg.ev("document.getElementById('v').requestFullscreen()").catch(e => say('  ' + e.message)); await sleep(1500); T('Vollbild', await pg.ev('!!document.fullscreenElement')); shot('v1-vollbild'); key(4); await sleep(1200); T('Zurueck beendet Vollbild', !(await pg.ev('!!document.fullscreenElement')) && await see('Neu laden', 5000)); shot('v2-danach');
   await pg.ev("document.getElementById('v').requestFullscreen().then(function(){return document.getElementById('v').play()})", 15000).catch(e => say('  ' + e.message)); await sleep(2500); shot('v3-spielt'); T('Video spielt im Vollbild', await pg.ev("document.getElementById('v').currentTime>0.5"), await pg.ev("document.getElementById('v').currentTime")); key(4);
 });

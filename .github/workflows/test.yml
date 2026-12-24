@@ -63,7 +63,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: a34, api: 34, nur: "update,laden" }
+          - { name: a34, api: 34, nur: "update" }
+          - { name: g34, api: 34, art: default, nur: "laden" }
           - { name: b34, api: 34, art: default, nur: "browser" }
           - { name: c34, api: 34, art: default, nur: "ordner,zeitplan,glocke" }
           - { name: d34, api: 34, art: default, nur: "netz" }
